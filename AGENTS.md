@@ -55,6 +55,16 @@ Between one media and the next the player loads the page into a WebView, and unt
 
 A horizontal or vertical bar (1920x56 to 1920x240, 56 to 240 x 1920) is read from a distance, so it shows what is true now and never the forecast days: city and country, icon, temperature with its unit, maximum and minimum (a small up/down triangle each, never `12/27`) and humidity, wind and sun, in that order of priority. What does not fit goes away whole, never cut in the middle; the city and country, the temperature and the logo stay. The forecast days belong to the other formats.
 
+## Template, style and variation: when to create a new template
+
+1. **Theme** is the subject (horoscope, jokes, weather, holidays, social networks).
+2. **Concept** = the idea plus the layout structure. A real change of layout or of the idea (e.g. "shows everything at once" vs "one at a time") means a **new template**. The catalogue grows by concept, not by style.
+3. **Style** = the look of the same layout structure (neo, impact, theme, colours, typography) means **the same template**, picked by a `style` variable. Criterion: same zones with another skin is a style; rearranged zones is a concept.
+4. **Every template is responsive** and covers the sizes in "Validation sizes". A different format never justifies a new template.
+5. **No excess of options**: if the layout stays, one style variable is enough; do not multiply variables to cover what would be another concept.
+6. **Media-domain data stays in the media**, not as a template variable (like `weather.display` in the weather templates). Before changing a template, start from the latest `main`.
+7. The `-neo` / `-impact` suffixes are no longer template names: they are values of `style`. Batches already merged stay as they are; the rule applies from now on.
+
 ## Verifying a change
 
 ```bash

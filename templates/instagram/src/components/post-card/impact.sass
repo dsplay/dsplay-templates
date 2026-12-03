@@ -1,0 +1,89 @@
+.style-impact
+  .blocks
+    position: absolute
+    left: 0
+    top: 0
+    right: 0
+    bottom: 0
+
+  .block
+    box-sizing: border-box
+
+  .text-block
+    .text-inner
+      position: absolute
+      left: 2rem
+      right: 2rem
+      top: 2rem
+      bottom: 2rem
+
+    .wide-text
+      position: absolute
+      left: 2rem
+      right: 2rem
+      top: 0
+      bottom: 0
+      display: flex
+      flex-direction: column
+      justify-content: center
+
+    .wide-user
+      flex: none
+      margin-bottom: 2rem
+
+      .wide-tile
+        flex: none
+        margin-left: 3rem
+
+    .wide-caption
+      position: relative
+      flex: none
+
+  .footer
+    display: flex
+    align-items: center
+    padding: 0 2rem
+
+    .foot-right
+      flex: 1
+      min-width: 0
+      align-self: stretch
+      display: flex
+      flex-direction: column
+      padding: 1.4rem 0
+
+      &.rows-2
+        justify-content: space-between
+
+      &.rows-1
+        justify-content: center
+
+    .row-top
+      display: flex
+      align-items: center
+      justify-content: space-between
+
+      .date
+        flex: 1
+        min-width: 0
+        font-family: Roboto, sans-serif
+        font-weight: 700
+        white-space: nowrap
+        overflow: hidden
+        text-overflow: ellipsis
+        line-height: 1.2
+
+      .logo-tile
+        margin-left: auto
+
+    &.wide-foot
+      flex-direction: column
+      justify-content: center
+      padding: 0
+
+      .date
+        margin-top: 1rem
+        font-family: Roboto, sans-serif
+        font-weight: 700
+        white-space: nowrap
+        line-height: 1.2

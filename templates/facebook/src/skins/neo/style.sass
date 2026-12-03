@@ -1,0 +1,22 @@
+@use "sass:meta"
+
+// Every rule of this skin lives under .style-neo: nothing of it applies to the other style.
+.style-neo
+  font-family: Roboto, 'Helvetica Neue', Arial, sans-serif
+
+  .card
+    box-sizing: border-box
+
+  @include meta.load-css('components/avatar/style')
+  @include meta.load-css('components/bar-h/style')
+  @include meta.load-css('components/bar-v/style')
+  @include meta.load-css('components/chips/style')
+  @include meta.load-css('components/empty/style')
+  @include meta.load-css('components/info/style')
+  @include meta.load-css('components/logo-tile/style')
+  @include meta.load-css('components/media/style')
+  @include meta.load-css('components/name/style')
+  @include meta.load-css('components/post-text/style')
+  @include meta.load-css('components/qr-tile/style')
+  @include meta.load-css('components/scene/style')
+  @include meta.load-css('components/seal/style')

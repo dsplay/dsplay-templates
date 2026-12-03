@@ -1,0 +1,24 @@
+// Roboto 400 and 700 (neo), Oswald 700 (impact) and Roboto 700 (both), latin: woff2 (Chrome 36+, every Android 6 WebView) with woff as the fallback.
+// All faces are in the package; the browser downloads a face only when text uses it, and the Loader waits only for the faces of the active style (app).
+// Real faces embedded: the browser never fakes a bold. No eot/svg/ttf: they only added weight to the package.
+
+/* roboto-regular - latin (neo) */
+@font-face
+  font-family: 'Roboto'
+  font-style: normal
+  font-weight: 400
+  src: local('Roboto'), local('Roboto-Regular'), url('./assets/font/roboto-v20-latin-regular.woff2') format('woff2'), url('./assets/font/roboto-v20-latin-regular.woff') format('woff')
+
+/* roboto-700 - latin (both) */
+@font-face
+  font-family: 'Roboto'
+  font-style: normal
+  font-weight: 700
+  src: local('Roboto Bold'), local('Roboto-Bold'), url('./assets/font/roboto-v20-latin-700.woff2') format('woff2'), url('./assets/font/roboto-v20-latin-700.woff') format('woff')
+
+/* oswald-bold - latin (impact) */
+@font-face
+  font-family: 'Oswald'
+  font-style: normal
+  font-weight: 700
+  src: url('./assets/font/oswald-latin-700-normal.woff2') format('woff2'), url('./assets/font/oswald-latin-700-normal.woff') format('woff')

@@ -35,12 +35,14 @@ The templates (each has its own README with its variables and screen formats):
 | [`document`](templates/document/) | Document Template (the implicit one of the document media types) |
 | [`digital-clock-basic`](templates/digital-clock-basic/) | Digital Clock |
 | [`environment-monitor`](templates/environment-monitor/) | Environment Monitor Template |
+| [`facebook`](templates/facebook/) | Facebook Posts: neo and impact styles, one zip |
 | [`facebook-posts`](templates/facebook-posts/) | Facebook Posts Template |
 | [`flight-information`](templates/flight-information/) | Flight Information Template |
 | [`horizontal-info-bar`](templates/horizontal-info-bar/) | Horizontal Information Bar |
 | [`horoscope`](templates/horoscope/) | Daily Horoscope: eight styles, one zip each |
 | [`hotel-rates`](templates/hotel-rates/) | Hotel Rates Template |
 | [`image`](templates/image/) | Image Template |
+| [`instagram`](templates/instagram/) | Instagram Posts: neo and impact styles, one zip |
 | [`instagram-basic`](templates/instagram-basic/) | Instagram Basic Template |
 | [`instagram-image-only`](templates/instagram-image-only/) | Instagram Image Only Template |
 | [`jokes`](templates/jokes/) | Jokes: four styles, one zip each |
@@ -59,6 +61,7 @@ The templates (each has its own README with its variables and screen formats):
 | [`starter-welcome`](templates/starter-welcome/) | Starter Welcome (onboarding: a welcome slide with a logo slot) |
 | [`tide-sheet`](templates/tide-sheet/) | Tide Sheet Template |
 | [`twitter-basic`](templates/twitter-basic/) | Twitter Basic Template |
+| [`twitter`](templates/twitter/) | X (Twitter) Posts: neo and impact styles, one zip |
 | [`voice-ai`](templates/voice-ai/) | Voice AI Template |
 | [`weather-forecast`](templates/weather-forecast/) | Weather Forecast Template |
 | [`world-clocks-analog`](templates/world-clocks-analog/) | World Clocks (analog) Template |
