@@ -30,56 +30,36 @@
   background: #555
 
 .film-body
-  padding: 1.4em 1.6em 1.6em
-  position: relative
+  display: flex
+  align-items: center
+  padding: 1.2em 1.4em
+
+// the title takes what the QR code leaves, so the two never overlap
+.film-text
+  -webkit-flex: 1 1 0
+  flex: 1 1 0
+  min-width: 0
 
 .film-title
   font-family: Oswald, sans-serif
-  font-size: 4.2em
+  font-size: 3.8em
   line-height: 1.1
   max-height: 2.2em
   overflow: hidden
 
 .film-meta
   margin-top: 0.4em
-  font-size: 2.3em
+  font-size: 2.2em
   color: #9aa3b8
-
-.film-sessions
-  margin-top: 0.8em
-  min-height: 7em
-
-.session
-  display: inline-block
-  margin: 0 0.8em 0.8em 0
-  padding: 0.4em 0.8em
-  border-radius: 0.6em
-  background: #232a45
-  font-size: 2.6em
-  line-height: 1.2
-
-  b
-    display: block
-    font-family: Roboto Bold, sans-serif
-
-  small
-    display: block
-    font-size: 0.55em
-    color: #9aa3b8
-
-.session-more
-  color: #9aa3b8
-  line-height: 2
 
 .film-tickets
-  position: absolute
-  right: 1.2em
-  bottom: 1.2em
+  -webkit-flex: 0 0 auto
+  flex: 0 0 auto
+  margin-left: 1.2em
   width: 8.4em
   text-align: center
   font-size: 2em
-  color: #fff
-  text-shadow: 0 0 0.4em #000
+  color: #9aa3b8
 
 .film-qr
   width: 8.4em
