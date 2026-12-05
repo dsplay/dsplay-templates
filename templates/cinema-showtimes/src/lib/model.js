@@ -1,70 +1,60 @@
 /**
- * What the player gateway answers for a Cinema showtimes media (`cinema-showtimes/1`), read defensively: a field that is missing or of the wrong
- * kind becomes a neutral value, and a film with no title is dropped. The screen never throws on a half-filled answer.
+ * What the player gateway answers for a Cinema showtimes media (`cinema-showtimes/2`): the films now playing in a city, each with the page where its tickets are sold, and the logos the
+ * screen wears. Read defensively: a field that is missing or of the wrong kind becomes a neutral value, and a film with no title is dropped. The screen never throws on a half-filled answer.
  */
 
 const text = (value) => (typeof value === 'string' && value.trim() ? value.trim() : '');
-
-const readSession = (raw) => {
-  const time = text(raw && raw.time);
-  if (!time) return null;
-  return {
-    time,
-    tags: Array.isArray(raw.tags) ? raw.tags.map(text).filter(Boolean) : [],
-  };
-};
+const color = (value) => (/^#[0-9a-f]{3,8}$/i.test(text(value)) ? value : '');
+const url = (value) => (/^https?:\/\//i.test(text(value)) ? text(value) : '');
 
 const readFilm = (raw) => {
   const title = text(raw && raw.title);
   if (!title) return null;
-  const sessions = (Array.isArray(raw.sessions) ? raw.sessions : []).map(readSession).filter(Boolean);
-  if (sessions.length === 0) return null;
   return {
     id: text(raw.id) || title,
     title,
-    poster: text(raw.poster),
-    banner: text(raw.banner),
+    poster: url(raw.poster),
+    banner: url(raw.banner),
     genres: Array.isArray(raw.genres) ? raw.genres.map(text).filter(Boolean) : [],
     rating: text(raw.rating),
-    ratingColor: /^#[0-9a-f]{3,8}$/i.test(text(raw.ratingColor)) ? raw.ratingColor : '',
+    ratingColor: color(raw.ratingColor),
     durationMin: Number.isFinite(raw.durationMin) && raw.durationMin > 0 ? raw.durationMin : 0,
-    ticketUrl: text(raw.ticketUrl),
-    sessions,
+    ticketUrl: url(raw.ticketUrl),
   };
 };
 
-/** The answer as the screen uses it: the cinema, the day and the films that have at least one session. */
+/** A brand as the answer gives it: a name, a logo (a white mark) and the color of the plate it is drawn on; null when it has neither a name nor a logo. */
+const readBrand = (raw) => {
+  const brand = raw && typeof raw === 'object' ? raw : {};
+  const name = text(brand.name);
+  const logo = url(brand.logo);
+  if (!name && !logo) return null;
+  return { name, logo, color: color(brand.color) || '#000000' };
+};
+
+/** The answer as the screen uses it: the city, the films, the cinema chain and the ticket seller, the seller only when it is not the chain itself. */
 export function readCinema(result) {
   const data = result && typeof result === 'object' ? result : {};
-  const theater = data.theater && typeof data.theater === 'object' ? data.theater : {};
+  const chain = readBrand(data.chain);
+  const seller = readBrand(data.ticketSite);
+  const sellerIsChain = chain && seller && chain.name && chain.name.toLowerCase() === seller.name.toLowerCase();
   return {
-    theaterName: text(theater.name),
-    cityName: text(theater.city),
-    day: /^\d{4}-\d{2}-\d{2}$/.test(text(data.day)) ? data.day : '',
-    isToday: data.isToday !== false,
+    cityName: text(data.city && data.city.name),
+    chain,
+    ticketSite: sellerIsChain ? null : seller,
     films: (Array.isArray(data.films) ? data.films : []).map(readFilm).filter(Boolean),
   };
 }
 
-/** How many films a page holds: the screen's shape decides (a tall screen lists fewer, bigger cards). */
-export const perPageOf = (screenFormat) => (screenFormat === 'landscape' ? 3 : 2);
+/** The most films a page holds: the screen's shape decides (a tall screen lists fewer, bigger cards). */
+export const maxPerPageOf = (screenFormat) => (screenFormat === 'landscape' ? 4 : 2);
 
-export const pagesOf = (count, perPage) => Math.max(1, Math.ceil(count / perPage));
+export const pagesOf = (count, maxPerPage) => Math.max(1, Math.ceil(count / maxPerPage));
 
-/** The films of the page this play shows: the page `iteration % pages`, so each play of the media turns the page. */
-export function pageOf(films, iteration, perPage) {
-  const pages = pagesOf(films.length, perPage);
+/** The films of the page this play shows: the page `iteration % pages`, so each play of the media turns the page. The films are spread evenly (six on a four-wide screen are two pages of three). */
+export function pageOf(films, iteration, maxPerPage) {
+  const pages = pagesOf(films.length, maxPerPage);
+  const perPage = Math.max(1, Math.ceil(films.length / pages));
   const index = (((Number.isFinite(iteration) ? iteration : 0) % pages) + pages) % pages;
   return { index, pages, films: films.slice(index * perPage, index * perPage + perPage) };
-}
-
-/** `dd/MM` from `YYYY-MM-DD` (no Intl: the old Android WebView has none). */
-export const dayAndMonth = (day) => (day ? `${day.slice(8, 10)}/${day.slice(5, 7)}` : '');
-
-/** The weekday index (0 = Sunday) of `YYYY-MM-DD`, computed in UTC so the player's time zone cannot move it. */
-export const weekdayOf = (day) => (day ? new Date(Date.UTC(Number(day.slice(0, 4)), Number(day.slice(5, 7)) - 1, Number(day.slice(8, 10)))).getUTCDay() : 0);
-
-/** The sessions a card lists and how many more there are: a card that lists them all would overflow. */
-export function visibleSessions(sessions, max) {
-  return { shown: sessions.slice(0, max), more: Math.max(0, sessions.length - max) };
 }

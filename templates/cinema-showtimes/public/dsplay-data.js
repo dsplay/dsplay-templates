@@ -8,41 +8,30 @@ var dsplay_config = {
 };
 
 var dsplay_media = {
-    // What the DSPLAY player gateway answers for a Cinema showtimes media ("cinema-showtimes/1"); the player puts it here as `result`, with how many
+    // What the DSPLAY player gateway answers for a Cinema showtimes media ("cinema-showtimes/2"); the player puts it here as `result`, with how many
     // times this media was played (`iteration`: each play turns the page) and how long it stays on screen (`duration`, ms).
     // To try another page from the dev server add ?iteration=N to the URL.
     duration: 30000,
     iteration: 0,
     result: {
-        "schema": "cinema-showtimes/1",
+        "schema": "cinema-showtimes/2",
         "source": "ingresso",
-        "theater": { "name": "Cinema Belas Artes", "city": "São Paulo" },
-        "day": "2026-12-04",
-        "isToday": true,
+        "city": { "name": "São Paulo" },
+        "chain": { "name": "Cinemark", "logo": "https://ingresso-a.akamaihd.net/prd/img/cinema/avatar/avatarcorporation_1.svg", "color": "#DD0000" },
+        "ticketSite": { "name": "Ingresso.com", "logo": "https://ingresso-a.akamaihd.net/catalog/img/ingresso-logo-v1-desktop-final.svg", "color": "#1f1f1f" },
         "films": [
-            { "id": "29919", "title": "Jogos Vorazes: Amanhecer Na Colheita", "originalTitle": "The Hunger Games - Sunrise On The Reaping",
-              "poster": "https://ingresso-a.akamaihd.net/prd/img/movie/jogos-vorazes-amanhecer-na-colheita/e2aa2ec6-035a-41bf-834a-389a9dd01f4b.webp",
-              "banner": null, "genres": ["Ação", "Aventura"], "rating": "16 anos", "ratingColor": "#EC1D25", "durationMin": 159,
-              "ticketUrl": "https://www.ingresso.com/filme/jogos-vorazes-amanhecer-na-colheita?city=sao-paulo&partnership=home#cinema=cinema-belas-artes",
-              "sessions": [
-                { "time": "17:20", "tags": ["Dolby Atmos", "Dublado"], "room": "Sala 4" },
-                { "time": "20:30", "tags": ["Legendado"], "room": "Sala 4" },
-                { "time": "21:45", "tags": ["Dublado"], "room": "Sala 2" } ] },
-            { "id": "30636", "title": "100 Dias", "originalTitle": null,
-              "poster": "https://ingresso-a.akamaihd.net/prd/img/movie/100-dias/566367c3-5e8b-4330-b1c9-57cf7faca732.webp",
-              "banner": "https://festivaldorio.s3.amazonaws.com/2026/site/ingresso_com/ingresso_filme/100dias_f01cor_2026118598.jpg",
-              "genres": ["Aventura", "Drama"], "rating": "12 anos", "ratingColor": "#F5A623", "durationMin": 116,
-              "ticketUrl": "https://www.ingresso.com/filme/100-dias?city=sao-paulo&partnership=home#cinema=cinema-belas-artes",
-              "sessions": [
-                { "time": "18:00", "tags": ["Nacional"], "room": "Sala 1" },
-                { "time": "20:10", "tags": ["Nacional"], "room": "Sala 1" } ] },
-            { "id": "2185", "title": "O Menino E O Mundo", "originalTitle": "O Menino e o Mundo", "poster": null, "banner": null,
-              "genres": ["Animação"], "rating": "Livre", "ratingColor": "#1AA84B", "durationMin": 80,
-              "ticketUrl": "https://www.ingresso.com/filme/o-menino-e-o-mundo?city=sao-paulo&partnership=home#cinema=cinema-belas-artes",
-              "sessions": [ { "time": "19:00", "tags": ["Nacional"], "room": "Sala 3" } ] },
-            { "id": "1", "title": "A Paixão De Cristo (Relançamento)", "originalTitle": null, "poster": null, "banner": null,
-              "genres": ["Drama"], "rating": "14 anos", "ratingColor": "#F26B21", "durationMin": 127, "ticketUrl": null,
-              "sessions": [ { "time": "15:30", "tags": ["Legendado"], "room": "Sala 3" } ] }
+            { "id": "29919", "title": "Jogos Vorazes: Amanhecer Na Colheita", "poster": "https://ingresso-a.akamaihd.net/prd/img/movie/jogos-vorazes-amanhecer-na-colheita/e2aa2ec6-035a-41bf-834a-389a9dd01f4b.webp", "banner": "https://ingresso-a.akamaihd.net/prd/img/movie/jogos-vorazes-amanhecer-na-colheita/6ae0b7e6-6bf1-418b-9f9c-d9f5f1679f5f.webp", "genres": ["Ação", "Aventura"], "rating": "16 anos", "ratingColor": "#EC1D25", "durationMin": 159,
+              "ticketUrl": "https://www.ingresso.com/filme/jogos-vorazes-amanhecer-na-colheita?city=sao-paulo&partnership=home" },
+            { "id": "32983", "title": "Enfeitiçadas: Bem-Vindos A Hexe", "poster": "https://ingresso-a.akamaihd.net/prd/img/movie/enfeiticadas-bem-vindos-a-hexe/32420f84-f27f-486e-88f0-2f9ce20e2b56.webp", "banner": "https://ingresso-a.akamaihd.net/prd/img/movie/enfeiticadas-bem-vindos-a-hexe/d3ddd26a-3abf-45b5-929a-4a19fbcf7c76.webp", "genres": ["Animação"], "rating": "10 anos", "ratingColor": "#0095DA", "durationMin": 103,
+              "ticketUrl": "https://www.ingresso.com/filme/enfeiticadas-bem-vindos-a-hexe?city=sao-paulo&partnership=home" },
+            { "id": "30651", "title": "Entrando Numa Grande Fria", "poster": "https://ingresso-a.akamaihd.net/prd/img/movie/entrando-numa-grande-fria/af61855d-32f9-4064-94d9-f05d9f82224e.webp", "banner": "https://ingresso-a.akamaihd.net/prd/img/movie/entrando-numa-grande-fria/909d8bc4-2d66-4466-8586-784fe964bb84.webp", "genres": ["Comédia"], "rating": "12 anos", "ratingColor": "#FBC115", "durationMin": 105,
+              "ticketUrl": "https://www.ingresso.com/filme/entrando-numa-grande-fria?city=sao-paulo&partnership=home" },
+            { "id": "34541", "title": "Homem-Aranha: Um (Novo) Novo Dia (Versão Estendida)", "poster": "https://ingresso-a.akamaihd.net/prd/img/movie/homem-aranha-um-novo-novo-dia-versao-estendida/578a5893-54ab-427c-bab5-2e265daaf5ac.webp", "banner": "https://ingresso-a.akamaihd.net/prd/img/movie/homem-aranha-um-novo-novo-dia-versao-estendida/d6c32e27-c45b-4cb4-b46a-7b3dfd11491a.webp", "genres": ["Ação", "Aventura", "Fantasia", "Ficção Científica"], "rating": "12 anos", "ratingColor": "#FBC115", "durationMin": 151,
+              "ticketUrl": "https://www.ingresso.com/filme/homem-aranha-um-novo-novo-dia-versao-estendida?city=sao-paulo&partnership=home" },
+            { "id": "31958", "title": "O Nascimento De Cristo: Zero D.C", "poster": "https://ingresso-a.akamaihd.net/prd/img/movie/o-nascimento-de-cristo-zero-d-c/4107e0c6-365c-4e3f-9715-baa41f5f3412.webp", "banner": "https://ingresso-a.akamaihd.net/prd/img/movie/o-nascimento-de-cristo-zero-d-c/3f9bb918-0ed9-4a3e-922c-6ba871c81c77.webp", "genres": ["Drama", "Suspense"], "rating": "12 anos", "ratingColor": "#FBC115", "durationMin": 105,
+              "ticketUrl": "https://www.ingresso.com/filme/o-nascimento-de-cristo-zero-d-c?city=sao-paulo&partnership=home" },
+            { "id": "31536", "title": "Noite Ainda Mais Infeliz", "poster": "https://ingresso-a.akamaihd.net/prd/img/movie/noite-ainda-mais-infeliz/00e1008c-0b36-481b-90e5-1ba7ec2a52c0.webp", "banner": "https://ingresso-a.akamaihd.net/prd/img/movie/noite-ainda-mais-infeliz/14188c0a-9904-4358-9733-f47a088b52f9.webp", "genres": ["Ação", "Comédia"], "rating": "16 anos", "ratingColor": "#EC1D25", "durationMin": 110,
+              "ticketUrl": "https://www.ingresso.com/filme/noite-ainda-mais-infeliz?city=sao-paulo&partnership=home" }
         ]
     },
 };

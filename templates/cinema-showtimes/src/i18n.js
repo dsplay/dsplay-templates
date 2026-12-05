@@ -1,49 +1,31 @@
 import i18n from 'i18next';
 import LanguageDetector from 'i18next-browser-languagedetector';
 
-// The film texts (titles, genres, the age rating, the session labels) come from the answer as the source wrote them; only the template's own words are here.
+// The film texts (titles, genres, the age rating) come from the answer as the source wrote them; only the template's own words are here.
 const WORDS = {
   en: {
-    Today: 'Today',
     Tickets: 'Tickets',
     min: 'min',
     Cinema: 'Cinema',
-    'No sessions left today': 'No sessions left today',
-    Sunday: 'Sunday',
-    Monday: 'Monday',
-    Tuesday: 'Tuesday',
-    Wednesday: 'Wednesday',
-    Thursday: 'Thursday',
-    Friday: 'Friday',
-    Saturday: 'Saturday',
+    'Now playing': 'Now playing',
+    'Tickets at': 'Buy at',
+    'No films showing': 'No films showing',
   },
   pt: {
-    Today: 'Hoje',
     Tickets: 'Ingressos',
     min: 'min',
     Cinema: 'Cinema',
-    'No sessions left today': 'Não há mais sessões hoje',
-    Sunday: 'Domingo',
-    Monday: 'Segunda',
-    Tuesday: 'Terça',
-    Wednesday: 'Quarta',
-    Thursday: 'Quinta',
-    Friday: 'Sexta',
-    Saturday: 'Sábado',
+    'Now playing': 'Em cartaz',
+    'Tickets at': 'Compre no',
+    'No films showing': 'Nenhum filme em cartaz',
   },
   es: {
-    Today: 'Hoy',
     Tickets: 'Entradas',
     min: 'min',
     Cinema: 'Cine',
-    'No sessions left today': 'No quedan funciones hoy',
-    Sunday: 'Domingo',
-    Monday: 'Lunes',
-    Tuesday: 'Martes',
-    Wednesday: 'Miércoles',
-    Thursday: 'Jueves',
-    Friday: 'Viernes',
-    Saturday: 'Sábado',
+    'Now playing': 'En cartelera',
+    'Tickets at': 'Compra en',
+    'No films showing': 'Ninguna película en cartelera',
   },
 };
 
