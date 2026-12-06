@@ -1,0 +1,264 @@
+@import ../../styles/mixins
+
+// cards (landscape and square screens): the poster whole at the left, the film's text and QR code at the right
+.spot-film
+  position: relative
+  display: flex
+  -webkit-flex: 1 1 0
+  flex: 1 1 0
+  min-width: 0
+  min-height: 0
+
+.spot-poster
+  position: relative
+  -webkit-flex: 0 0 auto
+  flex: 0 0 auto
+  width: 30%
+  background-position: center
+  background-size: contain
+  background-repeat: no-repeat
+
+.spot-rating
+  position: absolute
+  top: 0.6em
+  left: 0.6em
+  padding: 0.3em 0.7em
+  font-family: Roboto Bold, sans-serif
+  font-size: 3em
+  border-radius: 0.4em
+  background: #555
+
+.spot-info
+  display: flex
+  flex-direction: column
+  justify-content: center
+  -webkit-flex: 1 1 0
+  flex: 1 1 0
+  min-width: 0
+  padding: 0 0 0 5em
+
+.spot-title
+  font-family: Oswald, sans-serif
+  font-size: 9.6em
+  line-height: 1.08
+
+.spot-meta
+  margin-top: 0.6em
+
+.spot-synopsis
+  margin: 0.2em 0 0
+  max-height: 5.4em
+  overflow: hidden
+  font-size: 3.2em
+  line-height: 1.35
+  color: rgba(255, 255, 255, 0.82)
+
+.spot-cast
+  margin: 0.6em 0 0
+  max-height: 2.8em
+  overflow: hidden
+  font-size: 3em
+  line-height: 1.35
+  color: rgba(255, 255, 255, 0.7)
+
+.spot-cast-label
+  margin-right: 0.6em
+  font-family: Roboto Bold, sans-serif
+  color: #fff
+
+.spot-chip
+  display: inline-block
+  margin: 0 0.6em 0.6em 0
+  padding: 0.3em 0.9em
+  font-size: 3em
+  border-radius: 2em
+  background: rgba(255, 255, 255, 0.14)
+
+.spot-tickets
+  display: flex
+  align-items: center
+  margin-top: 1.4em
+
+.spot-qr
+  -webkit-flex: 0 0 auto
+  flex: 0 0 auto
+  width: 17em
+  height: 17em
+  background: #fff
+  border-radius: 1em
+  overflow: hidden
+
+  canvas, img
+    width: 100% !important
+    height: 100% !important
+    display: block
+
+.spot-tickets-title
+  margin-left: 1.8em
+  font-family: Oswald, sans-serif
+  font-size: 5em
+
+@include keyframes(spot-in)
+  from
+    opacity: 0
+    @include transform(translateY(5vmin))
+  to
+    opacity: 1
+    @include transform(translateY(0))
+
+// the entrance starts from dsplay-ready, so nothing plays under the loader; each part follows the one before
+.dsplay-ready .spot-poster
+  @include animation(spot-in 0.9s cubic-bezier(0.22, 0.61, 0.36, 1) both)
+
+.dsplay-ready .spot-title
+  @include animation(spot-in 0.9s cubic-bezier(0.22, 0.61, 0.36, 1) 0.15s both)
+
+.dsplay-ready .spot-meta
+  @include animation(spot-in 0.9s cubic-bezier(0.22, 0.61, 0.36, 1) 0.3s both)
+
+.dsplay-ready .spot-synopsis, .dsplay-ready .spot-cast
+  @include animation(spot-in 0.9s cubic-bezier(0.22, 0.61, 0.36, 1) 0.4s both)
+
+.dsplay-ready .spot-tickets
+  @include animation(spot-in 0.9s cubic-bezier(0.22, 0.61, 0.36, 1) 0.5s both)
+
+// wide (a zone): a row, the poster small, the text in the middle, the QR code at the right edge
+.main-wide
+  .spot-poster
+    width: 32vmin
+
+  .spot-info
+    flex-direction: row
+    align-items: center
+    flex-wrap: wrap
+    padding: 0 0 0 6vmin
+
+  .spot-title
+    -webkit-flex: 1 1 0
+    flex: 1 1 0
+    min-width: 0
+    font-size: 17vmin
+
+  .spot-meta, .spot-synopsis, .spot-cast
+    display: none
+
+  .spot-tickets
+    margin: 0 0 0 6vmin
+
+  .spot-qr
+    width: 36vmin
+    height: 36vmin
+
+  .spot-tickets-title
+    display: none
+
+  .spot-rating
+    top: 2vmin
+    left: 2vmin
+    font-size: 6vmin
+
+// strip: one line, no QR code, no chips: the poster small, the title, the length
+.main-strip
+  .spot-poster
+    width: 60vmin
+
+  .spot-info
+    flex-direction: row
+    align-items: center
+    padding: 0 0 0 8vmin
+
+  .spot-title
+    -webkit-flex: 1 1 0
+    flex: 1 1 0
+    min-width: 0
+    font-size: 48vmin
+
+  .spot-meta
+    margin: 0 0 0 8vmin
+    white-space: nowrap
+
+  .spot-chip
+    margin: 0 0 0 4vmin
+    font-size: 24vmin
+
+  .spot-chip + .spot-chip
+    display: none
+
+  .spot-tickets, .spot-synopsis, .spot-cast
+    display: none
+
+  .spot-rating
+    top: 6vmin
+    left: 6vmin
+    font-size: 24vmin
+
+// tall: only the poster, whole, with its rating; the title when the bar is wide enough to read it
+.main-tall
+  .spot-film
+    flex-direction: column
+
+  .spot-poster
+    -webkit-flex: 1 1 0
+    flex: 1 1 0
+    width: 100%
+
+  .spot-info
+    -webkit-flex: 0 0 auto
+    flex: 0 0 auto
+    padding: 4vmin 0 0
+
+  .spot-title
+    font-size: 11vmin
+
+  .spot-meta, .spot-tickets, .spot-synopsis, .spot-cast
+    display: none
+
+  .spot-rating
+    top: 2vmin
+    left: 2vmin
+    font-size: 11vmin
+
+// stack (a portrait screen): the poster on top, the text and the QR code below
+.main-stack
+  .spot-film
+    flex-direction: column
+
+  .spot-poster
+    -webkit-flex: 1 1 0
+    flex: 1 1 0
+    width: 100%
+    min-height: 0
+
+  .spot-info
+    -webkit-flex: 0 0 auto
+    flex: 0 0 auto
+    padding: 4vmin 0 0
+
+  .spot-title
+    font-size: 11vmin
+
+  .spot-synopsis, .spot-cast
+    display: none
+
+  .spot-meta
+    margin-top: 2vmin
+
+  .spot-chip
+    margin: 0 2vmin 2vmin 0
+    font-size: 4.2vmin
+
+  .spot-tickets
+    margin-top: 3vmin
+
+  .spot-qr
+    width: 24vmin
+    height: 24vmin
+
+  .spot-tickets-title
+    margin-left: 4vmin
+    font-size: 7vmin
+
+  .spot-rating
+    top: 2vmin
+    left: 2vmin
+    font-size: 5vmin
