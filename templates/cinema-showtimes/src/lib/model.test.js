@@ -40,8 +40,8 @@ describe('readCinema', () => {
 });
 
 describe('paging', () => {
-  it('lists up to four films on a landscape page and two on the others', () => {
-    expect(maxPerPageOf('landscape')).toBe(4);
+  it('lists up to three films on a landscape page and two on the others', () => {
+    expect(maxPerPageOf('landscape')).toBe(3);
     expect(maxPerPageOf('square')).toBe(2);
     expect([[1080, 1920], [720, 1280], [480, 800], [412, 960], [768, 1024]].map(([w, h]) => maxPerPageOf('portrait', w, h))).toEqual([3, 3, 3, 3, 2]);
   });

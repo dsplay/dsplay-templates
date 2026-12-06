@@ -72,7 +72,7 @@ describe('App', () => {
     await i18n.changeLanguage('pt');
     render(<App />);
     const titles = () => screen.queryAllByText(/^Filme \d$/).map((el) => el.textContent);
-    // 30 s, 8 films, 4 a page: three pages (3, 3, 2) of 9.5 s each after 1.5 s of assembling
+    // 30 s, 8 films, 3 a page: three pages (3, 3, 2) of 9.5 s each after 1.5 s of assembling
     expect(titles()).toEqual(['Filme 1', 'Filme 2', 'Filme 3']);
     await act(async () => { vi.advanceTimersByTime(1500 + 9500 - 100); });
     expect(titles()).toEqual(['Filme 1', 'Filme 2', 'Filme 3']);

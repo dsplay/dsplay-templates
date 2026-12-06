@@ -62,7 +62,7 @@ export function layoutOf(w, h) {
 const clamp = (value, min, max) => Math.min(max, Math.max(min, Math.floor(value)));
 
 /**
- * The most films a page holds. `cards`: a landscape screen lists four, a square one two (bigger cards). The other layouts fit the count to the room: in `wide` a card takes about 135 units
+ * The most films a page holds. `cards`: a landscape screen lists three, a square one two (bigger cards). The other layouts fit the count to the room: in `wide` a card takes about 135 units
  * of the shorter side after the 80 of the header, in `strip` a film takes about 400 after 330 of header, in `tall` a poster takes about 130 after 140 of header.
  */
 export function maxPerPageOf(screenFormat, w = 1920, h = 1080) {
@@ -72,7 +72,7 @@ export function maxPerPageOf(screenFormat, w = 1920, h = 1080) {
   if (layout === 'strip') return clamp((ratio * 100 - 330) / 400, 1, 8);
   if (layout === 'tall') return clamp((100 / ratio - 140) / 130, 1, 8);
   if (layout === 'stack') return ratio < 0.65 ? 3 : 2;
-  return screenFormat === 'landscape' ? 4 : 2;
+  return screenFormat === 'landscape' ? 3 : 2;
 }
 
 export const pagesOf = (count, maxPerPage) => Math.max(1, Math.ceil(count / maxPerPage));
@@ -96,7 +96,7 @@ export function planPages(count, maxPerPage, durationMs) {
   const total = Number.isFinite(durationMs) && durationMs > 0 ? durationMs : 30000;
   const usable = Math.max(total - ASSEMBLY_MS, MIN_PAGE_MS);
   const fewest = pagesOf(count, maxPerPage);
-  // one page needs no turning; more are at most twice what the room needs, so a page never shrinks to a lone card on a screen made for four
+  // one page needs no turning; more are at most twice what the room needs, so a page never shrinks to a lone card on a screen made for three
   const most = fewest === 1 ? 1 : Math.max(fewest, Math.min(count, Math.floor(usable / MIN_PAGE_MS), fewest * 2));
   let pages = fewest;
   while (pages < most && usable / pages > pageCapOf(Math.ceil(count / pages))) pages += 1;
