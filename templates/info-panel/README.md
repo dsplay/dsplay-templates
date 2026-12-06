@@ -42,6 +42,7 @@ Only looks. What the panel shows is in the media.
 | `currency_box_color` | color | Background color behind each currency value. |
 | `currency_text_color` | color | Text color of each currency value. |
 | `rss_logo_box_color` | color | Background color behind the news icon (the "N"). The feed's own logo has no box, unless this is set. |
+| `sponsor_logo` | image | The logo, uploaded in the media so it is downloaded with it and shows offline. Wins over the address a media saved in the logo widget before (`widgets.logo.url`, online only). |
 | `sponsor_logo_box_color` | color | Background color behind the logo (white by default). |
 
 > Remember to also register these as Template Vars (same name and type) when configuring this template in the DSPLAY CMS.

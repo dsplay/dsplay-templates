@@ -202,7 +202,7 @@ function tickerOf(type, data, ctx, newsMax) {
  * The panel: `order` is the list of what is drawn left to right (or top to bottom), with `rot` where the rotating area sits (where the first rotating widget was put); `slides` are the
  * showings of the rotating widgets, at most MAX_SLOTS turns; `ticker` is every line of them for a marquee; `quotes`, `weather`, `logo` and `clock` are the fixed widgets' data. Returns null when the answer is not a panel's.
  */
-export function readPanel(media, { lng = 'en', iteration = 0, now = new Date() } = {}) {
+export function readPanel(media, { lng = 'en', iteration = 0, now = new Date(), logoUrl = '' } = {}) {
   const body = bodyOf(media);
   if (!body) return null;
   const fixed = Array.isArray(body.fixed) ? body.fixed : [];
@@ -240,8 +240,9 @@ export function readPanel(media, { lng = 'en', iteration = 0, now = new Date() }
       if (!quotes.length) return;
       widgets.quotes = quotes;
     } else if (type === 'logo') {
-      if (!text(data.url)) return;
-      widgets.logo = { url: data.url };
+      const url = logoUrl || text(data.url);
+      if (!url) return;
+      widgets.logo = { url };
     } else return;
     order.push(type);
   });
