@@ -30,6 +30,14 @@ describe('readPanel', () => {
     expect(panel.order).toEqual(['clock', 'weather', 'quotes', 'rot', 'logo']);
   });
 
+  it('draws the logo from the media file, which wins over the address saved in the widget, and works with no address at all', () => {
+    expect(readPanel(answer(), { now: NOW, logoUrl: 'https://cdn/x/sponsor.png' }).widgets.logo).toEqual({ url: 'https://cdn/x/sponsor.png' });
+    const bare = answer();
+    bare.result.widgets.logo.data = {};
+    expect(readPanel(bare, { now: NOW }).widgets.logo).toBeUndefined();
+    expect(readPanel(bare, { now: NOW, logoUrl: 'sponsor.png' }).widgets.logo).toEqual({ url: 'sponsor.png' });
+  });
+
   it('turns every rotating widget into a slide, a joke taking two turns', () => {
     const panel = readPanel(answer(), { lng: 'pt', now: NOW });
     expect(panel.slides.map((s) => s.type)).toEqual(['news', 'holiday', 'countdown', 'joke', 'horoscope']);

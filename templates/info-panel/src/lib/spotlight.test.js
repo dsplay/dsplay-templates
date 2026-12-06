@@ -145,3 +145,14 @@ describe('chartPoints', () => {
     expect(chartPoints(undefined)).toBe('');
   });
 });
+
+describe('readSpotlight logo file', () => {
+  it('takes the logo from the media file when the widget carries no address, in the loop and pinned', () => {
+    const body = answer();
+    body.result.widgets.logo.data = {};
+    const slides = readSpotlight(body, { now: NOW, logoUrl: 'sponsor.png' }).slides;
+    expect(slides.find((s) => s.isLogo)).toMatchObject({ url: 'sponsor.png' });
+    expect(readSpotlight(body, { now: NOW }).slides.some((s) => s.isLogo)).toBe(false);
+    expect(readSpotlight(body, { now: NOW, pin: true, logoUrl: 'sponsor.png' }).pinned.logo).toEqual({ url: 'sponsor.png' });
+  });
+});

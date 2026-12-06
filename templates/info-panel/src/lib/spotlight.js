@@ -194,14 +194,14 @@ const horoscopeSlide = (data, ctx) => {
   };
 };
 
-const logoSlide = (data) => (text(data.url) ? { kind: 'logo', isLogo: true, url: data.url, line: '' } : null);
+const logoSlide = (url) => (url ? { kind: 'logo', isLogo: true, url, line: '' } : null);
 
 /**
  * The spotlight: `slides` (each lasts 8 s, in the order of the answer), the `pinned` clock and logo when the template pins them to the top bar (they then leave the loop), and the
  * dots' count. Returns null when the answer is not a panel's.
  */
 export function readSpotlight(media, {
-  lng = 'en', iteration = 0, now = new Date(), pin = false,
+  lng = 'en', iteration = 0, now = new Date(), pin = false, logoUrl = '',
 } = {}) {
   const body = bodyOf(media);
   if (!body) return null;
@@ -217,7 +217,7 @@ export function readSpotlight(media, {
     const type = typeOfId(id);
     const data = widget.data || {};
     if (pin && (type === 'clock' || type === 'logo')) {
-      pinned[type] = type === 'clock' ? { hour12: data.hour12 === true, timezone: text(data.timezone) } : text(data.url) ? { url: data.url } : null;
+      pinned[type] = type === 'clock' ? { hour12: data.hour12 === true, timezone: text(data.timezone) } : logoUrl || text(data.url) ? { url: logoUrl || data.url } : null;
       return;
     }
     if (type === 'alerts') {
@@ -233,7 +233,7 @@ export function readSpotlight(media, {
     else if (type === 'jokes') slide = jokeSlide(data, ctx);
     else if (type === 'horoscope') slide = horoscopeSlide(data, ctx);
     else if (type === 'clock') slide = clockSlide(data, ctx);
-    else if (type === 'logo') slide = logoSlide(data);
+    else if (type === 'logo') slide = logoSlide(logoUrl || text(data.url));
     if (slide) slides.push({ ...slide, key: id, delay: `${slides.length * 8}s` });
   });
   return { slides: slides.slice(0, 11), pinned };

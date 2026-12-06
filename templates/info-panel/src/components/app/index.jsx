@@ -9,6 +9,7 @@ import { readSpotlight } from '../../lib/spotlight';
 import buildTheme, { neoCss } from '../../lib/neo-theme';
 import { PANEL_MAX_PHASE, SPOT_MAX_PHASE, useRotation } from '../../lib/rotation';
 import { lngOf } from '../../lib/strings';
+import usableImage from '../../lib/usable-image';
 import {
   Clock, Weather, Quotes, Logo, Slide, Ticker,
 } from '../widgets';
@@ -107,11 +108,13 @@ function App() {
   const quoteBox = boxOf(useTemplateVal('currency_box_color'), useTemplateVal('currency_text_color'));
   const newsBox = boxOf(useTemplateVal('rss_logo_box_color'));
   const logoBox = boxOf(useTemplateVal('sponsor_logo_box_color'));
+  // the logo is a file of the media (it travels in the zip, so it shows offline); an old media keeps its address in the widget
+  const logoUrl = usableImage(useTemplateVal('sponsor_logo'));
 
   const iteration = media && media.iteration;
-  const panel = spotlightFamily ? null : readPanel(media, { lng, iteration });
+  const panel = spotlightFamily ? null : readPanel(media, { lng, iteration, logoUrl });
   const rotation = useRotation({ phases: panel ? panel.slides.map((s) => s.slots) : [], duration: media && media.duration, max: maxPhase, hold: !revealed });
-  const spotlight = spotlightFamily ? readSpotlight(media, { lng, iteration, pin }) : null;
+  const spotlight = spotlightFamily ? readSpotlight(media, { lng, iteration, pin, logoUrl }) : null;
   const flat = isFlat(format);
   // the neo styles (neomorphism) take their colors from a theme: light, dark, or the operator's own background (`bg_color`) with its text color
   const neo = style === 'neo' || style === 'neo-ticker';
