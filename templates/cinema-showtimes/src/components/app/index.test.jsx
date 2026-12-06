@@ -1,7 +1,9 @@
 import {
   describe, it, expect, afterEach, vi,
 } from 'vitest';
-import { render, cleanup, screen } from '@testing-library/react';
+import {
+  render, cleanup, screen, act,
+} from '@testing-library/react';
 import App from '.';
 import i18n from '../../i18n';
 
@@ -15,11 +17,14 @@ vi.mock('@dsplay/react-template-utils', async (importOriginal) => {
     QrCode: () => <div data-testid="qr" />,
     useScreenInfo: () => ({ screenFormat: 'landscape' }),
     useConfig: () => ({ locale: 'pt_br' }),
-    useMedia: () => ({ iteration: 0, result: answer.value }),
+    useMedia: () => ({ duration: 30000, result: answer.value }),
   };
 });
 
-afterEach(cleanup);
+afterEach(() => {
+  cleanup();
+  vi.useRealTimers();
+});
 
 const films = [
   { id: '1', title: 'Filme A', rating: '12 anos', durationMin: 120, genres: ['Ação'], ticketUrl: 'https://example.com/a' },
@@ -58,5 +63,24 @@ describe('App', () => {
     await i18n.changeLanguage('pt');
     render(<App />);
     expect(screen.getByText('Nenhum filme em cartaz')).toBeTruthy();
+  });
+
+  it('turns the pages by itself, every page the same time, and shows every film in one play', async () => {
+    vi.useFakeTimers();
+    const eight = Array.from({ length: 8 }, (_, n) => ({ id: String(n), title: `Filme ${n + 1}`, ticketUrl: `https://example.com/${n}` }));
+    answer.value = { city: { name: 'Campinas' }, films: eight };
+    await i18n.changeLanguage('pt');
+    render(<App />);
+    const titles = () => screen.queryAllByText(/^Filme \d$/).map((el) => el.textContent);
+    // 30 s, 8 films, 4 a page: three pages (3, 3, 2) of 9.5 s each after 1.5 s of assembling
+    expect(titles()).toEqual(['Filme 1', 'Filme 2', 'Filme 3']);
+    await act(async () => { vi.advanceTimersByTime(1500 + 9500 - 100); });
+    expect(titles()).toEqual(['Filme 1', 'Filme 2', 'Filme 3']);
+    await act(async () => { vi.advanceTimersByTime(200); });
+    expect(titles()).toEqual(['Filme 4', 'Filme 5', 'Filme 6']);
+    await act(async () => { vi.advanceTimersByTime(9500); });
+    expect(titles()).toEqual(['Filme 7', 'Filme 8']);
+    await act(async () => { vi.advanceTimersByTime(60000); });
+    expect(titles()).toEqual(['Filme 7', 'Filme 8']);
   });
 });

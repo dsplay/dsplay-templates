@@ -77,10 +77,37 @@ export function maxPerPageOf(screenFormat, w = 1920, h = 1080) {
 
 export const pagesOf = (count, maxPerPage) => Math.max(1, Math.ceil(count / maxPerPage));
 
-/** The films of the page this play shows: the page `iteration % pages`, so each play of the media turns the page. The films are spread evenly (six on a four-wide screen are two pages of three). */
-export function pageOf(films, iteration, maxPerPage) {
-  const pages = pagesOf(films.length, maxPerPage);
-  const perPage = Math.max(1, Math.ceil(films.length / pages));
-  const index = (((Number.isFinite(iteration) ? iteration : 0) % pages) + pages) % pages;
-  return { index, pages, films: films.slice(index * perPage, index * perPage + perPage) };
+// What is spent before the first page is readable: the fonts, the first layout and the posters (the title settles about 300 ms after the fonts).
+export const ASSEMBLY_MS = 1500;
+// A page is read in at least this long, whatever the media duration says.
+export const MIN_PAGE_MS = 5000;
+// The longest a page stays: a base to take in the screen plus a share for each film on it, never more than the ceiling.
+const PAGE_BASE_MS = 6000;
+const PAGE_PER_FILM_MS = 2000;
+const PAGE_CEILING_MS = 14000;
+export const pageCapOf = (filmsOnPage) => Math.min(PAGE_CEILING_MS, PAGE_BASE_MS + PAGE_PER_FILM_MS * filmsOnPage);
+
+/**
+ * How the media's whole duration is split over its pages, so that every film is shown once per play and every page stays the same time: `slotMs` is the time of each page, the same for all of
+ * them, after `ASSEMBLY_MS` has been spent assembling the first. The pages start at what the room allows (`maxPerPage` films); when that would keep a page longer than its ceiling (a few films
+ * on a long media) the films are spread over more pages, up to twice as many, as long as no page falls under `MIN_PAGE_MS`. Too many films for the duration still all show, each page shorter.
+ */
+export function planPages(count, maxPerPage, durationMs) {
+  const total = Number.isFinite(durationMs) && durationMs > 0 ? durationMs : 30000;
+  const usable = Math.max(total - ASSEMBLY_MS, MIN_PAGE_MS);
+  const fewest = pagesOf(count, maxPerPage);
+  // one page needs no turning; more are at most twice what the room needs, so a page never shrinks to a lone card on a screen made for four
+  const most = fewest === 1 ? 1 : Math.max(fewest, Math.min(count, Math.floor(usable / MIN_PAGE_MS), fewest * 2));
+  let pages = fewest;
+  while (pages < most && usable / pages > pageCapOf(Math.ceil(count / pages))) pages += 1;
+  return { pages, slotMs: usable / pages };
+}
+
+/** The films of page `index` when `films` are spread over `pages` pages: the sizes differ by one film at most (six films over four pages are 2, 2, 1, 1). */
+export function pageOf(films, index, pages) {
+  const base = Math.floor(films.length / pages);
+  const extra = films.length % pages;
+  const at = Math.min(Math.max(0, Math.floor(index) || 0), pages - 1);
+  const start = at * base + Math.min(at, extra);
+  return { index: at, pages, films: films.slice(start, start + base + (at < extra ? 1 : 0)) };
 }

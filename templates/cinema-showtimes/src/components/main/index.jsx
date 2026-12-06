@@ -1,9 +1,9 @@
-import { useMemo } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useMedia, useScreenInfo } from '@dsplay/react-template-utils';
 import Empty from '../empty';
 import Film from '../film';
-import { layoutOf, maxPerPageOf, pageOf, readCinema } from '../../lib/model';
+import { ASSEMBLY_MS, layoutOf, maxPerPageOf, pageOf, planPages, readCinema } from '../../lib/model';
 import './style.sass';
 
 /** A brand's logo (a white mark) on the plate color the source gives it. */
@@ -16,16 +16,32 @@ function Brand({ brand, className }) {
 }
 
 /**
- * One page of the films now playing: the answer is `media.result` (`cinema-showtimes/2`), the page is `iteration % pages` so every play of the media turns it. The cinema chain's logo
+ * The films now playing: the answer is `media.result` (`cinema-showtimes/2`). Every play shows all of them, page after page, the media's duration split evenly (`planPages`). The cinema chain's logo
  * sits at the left of the header and the ticket seller's at the right (when it is not the chain itself). A faint, blurred poster of the page's first film fills the background.
  */
 function Main() {
   const { t } = useTranslation();
-  const { result, iteration } = useMedia();
+  const { result, duration } = useMedia();
   const { screenFormat, w, h } = useScreenInfo();
   const layout = layoutOf(w, h);
   const cinema = useMemo(() => readCinema(result), [result]);
-  const page = pageOf(cinema.films, iteration, maxPerPageOf(screenFormat, w, h));
+  const { pages, slotMs } = useMemo(() => planPages(cinema.films.length, maxPerPageOf(screenFormat, w, h), duration), [cinema.films.length, screenFormat, w, h, duration]);
+  const [index, setIndex] = useState(0);
+  const page = pageOf(cinema.films, index, pages);
+
+  // the first page leaves once it has assembled and had its slot, each next one after its own: the last ends with the media
+  useEffect(() => {
+    if (pages < 2) return undefined;
+    let shown = 0;
+    let timer;
+    const next = () => {
+      shown += 1;
+      setIndex(shown);
+      if (shown < pages - 1) timer = setTimeout(next, slotMs);
+    };
+    timer = setTimeout(next, ASSEMBLY_MS + slotMs);
+    return () => clearTimeout(timer);
+  }, [pages, slotMs]);
 
   if (page.films.length === 0) return <Empty cityName={cinema.cityName} />;
 
@@ -51,7 +67,7 @@ function Main() {
         {page.pages > 1 && <span className="main-page">{`${page.index + 1}/${page.pages}`}</span>}
         {!sellerAfterFilms && seller}
       </header>
-      <div className="main-films">
+      <div className="main-films fade-in" key={page.index}>
         {page.films.map((film) => <Film key={film.id} film={film} />)}
       </div>
       {sellerAfterFilms && seller}
