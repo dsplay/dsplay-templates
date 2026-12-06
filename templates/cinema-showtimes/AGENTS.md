@@ -21,10 +21,13 @@ public/dsplay-data.js     <-- a realistic answer for the dev server
 
 | Layout | When (width / height) | What it draws |
 |---|---|---|
-| `cards` | the usual screens: landscape, portrait, square | header (chain, title, page, seller), films as poster cards with the QR code; 4 a page on landscape, 2 on the others |
+| `cards` | landscape and square screens | header (chain, title, page, seller), films as poster cards with the QR code; 4 a page on landscape, 2 on square |
+| `stack` | portrait, narrower than 4:5 | the films in rows (poster whole at the left, title, length and QR code at the right); 3 a page under 0.65, else 2 |
 | `wide` | zones, 2.3:1 to 7:1 (1920x540, 1920x480) | the header a column at the left, each film a card in a row with its QR code under the title; 1 to 3 a page |
 | `strip` | thin horizontal bars, 7:1 and thinner (1920x240 to 1920x56) | one line: chain plate, title and city, the films (small poster, rating, title), the seller's logo; no QR code, no meta line, no page number |
 | `tall` | vertical bars, 1:4 and thinner (240x1920 to 56x1920) | the chain's plate, a column of posters with the rating, the seller's logo at the bottom; the titles only from 200 px wide |
+
+The poster is always drawn whole (`background-size: contain`), never cropped.
 
 Every change is checked with `npm run size-matrix` (root) at all the reference sizes, see the root `AGENTS.md`.
 

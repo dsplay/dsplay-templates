@@ -42,13 +42,14 @@ describe('readCinema', () => {
 describe('paging', () => {
   it('lists up to four films on a landscape page and two on the others', () => {
     expect(maxPerPageOf('landscape')).toBe(4);
-    expect(maxPerPageOf('portrait')).toBe(2);
     expect(maxPerPageOf('square')).toBe(2);
+    expect([[1080, 1920], [720, 1280], [480, 800], [412, 960], [768, 1024]].map(([w, h]) => maxPerPageOf('portrait', w, h))).toEqual([3, 3, 3, 3, 2]);
   });
 
   it('picks the layout from the proportions of every reference size', () => {
     const layouts = {
-      cards: [[1920, 1080], [1366, 768], [1280, 720], [1024, 768], [800, 480], [3840, 2160], [1080, 1920], [768, 1024], [720, 1280], [480, 800], [1080, 1080], [1920, 945], [1508, 960], [412, 960]],
+      cards: [[1920, 1080], [1366, 768], [1280, 720], [1024, 768], [800, 480], [3840, 2160], [1080, 1080], [1920, 945], [1508, 960]],
+      stack: [[1080, 1920], [768, 1024], [720, 1280], [480, 800], [412, 960]],
       wide: [[1920, 540], [1920, 480]],
       strip: [[1920, 240], [1920, 120], [1920, 81], [1920, 56]],
       tall: [[240, 1920], [120, 1920], [81, 1920], [56, 1920]],

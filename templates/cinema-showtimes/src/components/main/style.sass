@@ -328,3 +328,58 @@
 
   .main-tall .film-meta, .main-tall .film-tickets
     display: none
+
+// stack (portrait): the films in rows, the poster whole at the left, the title, the length and the QR code at the right
+.main-stack
+  .main-films
+    flex-direction: column
+
+  .film
+    -webkit-flex: 1 1 0
+    flex: 1 1 0
+    flex-direction: row
+    margin: 0 1.2vmin 2.4vmin
+    border-radius: 2.4vmin
+
+  .film-poster
+    -webkit-flex: 0 0 44%
+    flex: 0 0 44%
+
+  .film-rating
+    top: 1.6vmin
+    left: 1.6vmin
+    font-size: 4vmin
+
+  .film-body
+    -webkit-flex: 1 1 0
+    flex: 1 1 0
+    min-width: 0
+    flex-direction: column
+    align-items: stretch
+    justify-content: space-between
+    padding: 3vmin
+
+  .film-text
+    -webkit-flex: 0 1 auto
+    flex: 0 1 auto
+
+  .film-title
+    font-size: 5.6vmin
+
+  .film-meta
+    margin-top: 1vmin
+    font-size: 3.4vmin
+
+  .film-tickets
+    margin: 0
+    width: auto
+    font-size: 3vmin
+    display: flex
+    align-items: center
+
+  .film-qr
+    -webkit-flex: 0 0 auto
+    flex: 0 0 auto
+    width: 15vmin
+    height: 15vmin
+    margin-right: 2vmin
