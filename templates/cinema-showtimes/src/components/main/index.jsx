@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { useMedia, useScreenInfo } from '@dsplay/react-template-utils';
 import Empty from '../empty';
 import Film from '../film';
-import { maxPerPageOf, pageOf, readCinema } from '../../lib/model';
+import { layoutOf, maxPerPageOf, pageOf, readCinema } from '../../lib/model';
 import './style.sass';
 
 /** A brand's logo (a white mark) on the plate color the source gives it. */
@@ -22,16 +22,25 @@ function Brand({ brand, className }) {
 function Main() {
   const { t } = useTranslation();
   const { result, iteration } = useMedia();
-  const { screenFormat } = useScreenInfo();
+  const { screenFormat, w, h } = useScreenInfo();
+  const layout = layoutOf(w, h);
   const cinema = useMemo(() => readCinema(result), [result]);
-  const page = pageOf(cinema.films, iteration, maxPerPageOf(screenFormat));
+  const page = pageOf(cinema.films, iteration, maxPerPageOf(screenFormat, w, h));
 
   if (page.films.length === 0) return <Empty cityName={cinema.cityName} />;
 
   const backdrop = page.films[0].banner || page.films[0].poster;
+  const seller = cinema.ticketSite && (
+    <div className="main-seller">
+      <span className="main-seller-label">{t('Tickets at')}</span>
+      <Brand brand={cinema.ticketSite} className="main-seller-logo" />
+    </div>
+  );
+  // in a bar the header is a line (or a column of one plate): the seller's logo closes it after the films instead of sitting inside it
+  const sellerAfterFilms = layout === 'strip' || layout === 'tall';
 
   return (
-    <div className="main">
+    <div className={`main main-${layout}`}>
       {backdrop && <div className="main-backdrop" style={{ backgroundImage: `url("${backdrop}")` }} />}
       <header className="main-header">
         {cinema.chain && <Brand brand={cinema.chain} className="main-chain" />}
@@ -40,16 +49,12 @@ function Main() {
           {cinema.cityName && <span className="main-city">{cinema.cityName}</span>}
         </div>
         {page.pages > 1 && <span className="main-page">{`${page.index + 1}/${page.pages}`}</span>}
-        {cinema.ticketSite && (
-          <div className="main-seller">
-            <span className="main-seller-label">{t('Tickets at')}</span>
-            <Brand brand={cinema.ticketSite} className="main-seller-logo" />
-          </div>
-        )}
+        {!sellerAfterFilms && seller}
       </header>
       <div className="main-films">
         {page.films.map((film) => <Film key={film.id} film={film} />)}
       </div>
+      {sellerAfterFilms && seller}
     </div>
   );
 }

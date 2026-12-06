@@ -4,7 +4,7 @@
 
 A [React](https://reactjs.org/) [HTML-based template](https://developers.dsplay.tv/docs/html-templates) for the [DSPLAY - Digital Signage](https://dsplay.tv/) platform, made for the **Films now playing** media (the type is still called Cinema showtimes in the code): the films now playing in a city, the poster, the age rating, the length, the genres and a QR code per film that opens its page to buy a ticket. The header wears the logo of the cinema chain the media is for and, when it is not the chain itself, the logo of the ticket seller.
 
-It fetches nothing and holds no key: DSPLAY's player gateway answers the media with the `cinema-showtimes/2` document, the player hands it to the template as `media.result` and the template draws it. Each play of the media turns the page (up to 4 films a page on a landscape screen, 2 on the others, spread evenly over the pages).
+It fetches nothing and holds no key: DSPLAY's player gateway answers the media with the `cinema-showtimes/2` document, the player hands it to the template as `media.result` and the template draws it. Each play of the media turns the page (up to 4 films a page on a landscape screen, 2 on the others, spread evenly over the pages; zones, thin horizontal bars and vertical bars have layouts of their own, see AGENTS.md).
 
 > Built with [Vite](https://vitejs.dev/), requires Node.js 22.22.2+, 24.15.0+, or 26+. Only players that speak the gateway protocol play this media type.
 

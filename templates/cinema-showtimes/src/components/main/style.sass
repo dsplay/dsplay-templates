@@ -26,6 +26,7 @@
   margin: 0 1.2em 1.6em
 
 .brand
+  box-sizing: border-box
   display: flex
   align-items: center
   justify-content: center
@@ -83,3 +84,302 @@
   -webkit-flex: 1 1 0
   flex: 1 1 0
   min-height: 0
+
+// Everything below is in vmin, never em: an em inside a larger font compounds. 1vmin is 1% of the shorter side (the height in a zone or a horizontal bar, the width in a vertical bar).
+
+// wide (a zone, 3:1 to 7:1): the header is a column at the left, each film a card in a row with its QR code below the title
+.main-wide
+  flex-direction: row
+  padding: 6vmin 5vmin
+
+  .main-header
+    -webkit-flex: 0 0 auto
+    flex: 0 0 auto
+    flex-direction: column
+    align-items: stretch
+    justify-content: space-between
+    width: 62vmin
+    margin: 0 6vmin 0 0
+
+  .main-chain
+    height: 22vmin
+    width: 100%
+    margin: 0
+    padding: 3vmin 5vmin
+
+  .main-now
+    display: block
+    font-size: 15vmin
+
+  .main-city
+    display: block
+    margin: 0
+    font-size: 8vmin
+
+  .main-page
+    margin: 0
+    font-size: 6vmin
+
+  .main-seller
+    display: block
+    font-size: 5vmin
+
+  .main-seller-label
+    display: block
+    margin: 0 0 1vmin
+
+  .main-seller-logo
+    height: 14vmin
+    width: 100%
+    padding: 2vmin 4vmin
+
+  .film
+    flex-direction: row
+    margin: 0 3vmin
+    border-radius: 3vmin
+
+  .film-poster
+    -webkit-flex: 0 0 auto
+    flex: 0 0 auto
+    width: 58vmin
+
+  .film-rating
+    top: 3vmin
+    left: 3vmin
+    font-size: 8vmin
+
+  .film-body
+    -webkit-flex: 1 1 0
+    flex: 1 1 0
+    min-width: 0
+    flex-direction: column
+    align-items: stretch
+    justify-content: space-between
+    padding: 4vmin
+
+  .film-text
+    -webkit-flex: 0 1 auto
+    flex: 0 1 auto
+
+  .film-title
+    font-size: 11vmin
+
+  .film-meta
+    margin-top: 1vmin
+    font-size: 6.4vmin
+
+  .film-tickets
+    margin: 0
+    width: auto
+    font-size: 5vmin
+    display: flex
+    align-items: center
+
+  .film-qr
+    -webkit-flex: 0 0 auto
+    flex: 0 0 auto
+    width: 24vmin
+    height: 24vmin
+    margin-right: 2vmin
+
+// strip (a thin horizontal bar, 7:1 and thinner): one line, header then the films then the seller, only what is true now: no QR code, no meta line, no page number
+.main-strip
+  flex-direction: row
+  align-items: center
+  padding: 8vmin 10vmin
+
+  .main-backdrop
+    display: none
+
+  .main-header
+    -webkit-flex: 0 0 auto
+    flex: 0 0 auto
+    height: 100%
+    margin: 0 8vmin 0 0
+
+  .main-chain
+    height: 100%
+    width: 120vmin
+    margin: 0 8vmin 0 0
+    padding: 12vmin 14vmin
+
+  .main-title
+    -webkit-flex: 0 0 auto
+    flex: 0 0 auto
+    display: flex
+    flex-direction: column
+    justify-content: center
+
+  .main-now
+    font-size: 36vmin
+    line-height: 1
+
+  .main-city
+    margin: 4vmin 0 0
+    font-size: 22vmin
+    line-height: 1
+
+  .main-page
+    display: none
+
+  .main-seller
+    -webkit-flex: 0 0 auto
+    flex: 0 0 auto
+    margin-left: 6vmin
+    height: 100%
+
+  .main-seller-label
+    display: none
+
+  .main-seller-logo
+    height: 100%
+    width: 130vmin
+    padding: 14vmin 14vmin
+
+  .main-films
+    height: 100%
+
+  .film
+    flex-direction: row
+    margin: 0 3vmin
+    border-radius: 8vmin
+
+  .film-poster
+    -webkit-flex: 0 0 auto
+    flex: 0 0 auto
+    width: 58vmin
+
+  .film-rating
+    top: 3vmin
+    left: 3vmin
+    padding: 0.1em 0.4em
+    font-size: 11vmin
+    white-space: nowrap
+
+  .film-body
+    -webkit-flex: 1 1 0
+    flex: 1 1 0
+    min-width: 0
+    padding: 0 7vmin
+
+  .film-title
+    font-size: 26vmin
+    line-height: 1.05
+
+  .film-meta, .film-tickets
+    display: none
+
+// tall (a vertical bar, 1:4 and thinner): the chain's plate, a column of posters and, at the bottom, the ticket seller's logo; the titles only when the bar is wide enough to read them
+.main-tall
+  padding: 8vmin
+
+  .main-backdrop
+    display: none
+
+  .main-header
+    flex-direction: column
+    margin: 0 0 6vmin
+
+  .main-chain
+    width: 100%
+    height: 60vmin
+    margin: 0
+    padding: 8vmin 10vmin
+
+  .main-title, .main-page
+    display: none
+
+  .main-seller
+    width: 100%
+    margin-top: 6vmin
+
+  .main-seller-label
+    display: none
+
+  .main-seller-logo
+    width: 100%
+    height: 40vmin
+    padding: 8vmin 10vmin
+
+  .main-films
+    flex-direction: column
+
+  .film
+    margin: 0 0 6vmin
+    border-radius: 6vmin
+
+  .film-rating
+    top: 3vmin
+    left: 3vmin
+    padding: 0.1em 0.4em
+    font-size: 11vmin
+    white-space: nowrap
+
+  .film-body
+    display: none
+
+  .film-title
+    font-size: 9vmin
+
+@media (min-width: 200px)
+  .main-tall .film-body
+    display: block
+    padding: 3vmin 4vmin
+
+  .main-tall .film-meta, .main-tall .film-tickets
+    display: none
+
+// stack (portrait): the films in rows, the poster whole at the left, the title, the length and the QR code at the right
+.main-stack
+  .main-films
+    flex-direction: column
+
+  .film
+    -webkit-flex: 1 1 0
+    flex: 1 1 0
+    flex-direction: row
+    margin: 0 1.2vmin 2.4vmin
+    border-radius: 2.4vmin
+
+  .film-poster
+    -webkit-flex: 0 0 44%
+    flex: 0 0 44%
+
+  .film-rating
+    top: 1.6vmin
+    left: 1.6vmin
+    font-size: 4vmin
+
+  .film-body
+    -webkit-flex: 1 1 0
+    flex: 1 1 0
+    min-width: 0
+    flex-direction: column
+    align-items: stretch
+    justify-content: space-between
+    padding: 3vmin
+
+  .film-text
+    -webkit-flex: 0 1 auto
+    flex: 0 1 auto
+
+  .film-title
+    font-size: 5.6vmin
+
+  .film-meta
+    margin-top: 1vmin
+    font-size: 3.4vmin
+
+  .film-tickets
+    margin: 0
+    width: auto
+    font-size: 3vmin
+    display: flex
+    align-items: center
+
+  .film-qr
+    -webkit-flex: 0 0 auto
+    flex: 0 0 auto
+    width: 15vmin
+    height: 15vmin
+    margin-right: 2vmin

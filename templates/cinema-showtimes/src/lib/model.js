@@ -46,8 +46,34 @@ export function readCinema(result) {
   };
 }
 
-/** The most films a page holds: the screen's shape decides (a tall screen lists fewer, bigger cards). */
-export const maxPerPageOf = (screenFormat) => (screenFormat === 'landscape' ? 4 : 2);
+/**
+ * The layout a screen gets, chosen from its proportions (width / height): `cards` for the usual screens, `wide` for a zone (3:1 to 7:1: the header becomes a column at the left and each film a
+ * card in a row), `stack` for the portrait screens (the films in rows, poster at the left), `strip` for a thin horizontal bar (7:1 and thinner: one line, no QR code) and `tall` for a vertical bar (1:4 and thinner: a column of posters).
+ */
+export function layoutOf(w, h) {
+  const ratio = w / h;
+  if (ratio >= 7) return 'strip';
+  if (ratio >= 2.3) return 'wide';
+  if (ratio <= 0.25) return 'tall';
+  if (ratio < 0.8) return 'stack';
+  return 'cards';
+}
+
+const clamp = (value, min, max) => Math.min(max, Math.max(min, Math.floor(value)));
+
+/**
+ * The most films a page holds. `cards`: a landscape screen lists four, a square one two (bigger cards). The other layouts fit the count to the room: in `wide` a card takes about 135 units
+ * of the shorter side after the 80 of the header, in `strip` a film takes about 400 after 330 of header, in `tall` a poster takes about 130 after 140 of header.
+ */
+export function maxPerPageOf(screenFormat, w = 1920, h = 1080) {
+  const layout = layoutOf(w, h);
+  const ratio = w / h;
+  if (layout === 'wide') return clamp((ratio * 100 - 80) / 135, 1, 3);
+  if (layout === 'strip') return clamp((ratio * 100 - 330) / 400, 1, 8);
+  if (layout === 'tall') return clamp((100 / ratio - 140) / 130, 1, 8);
+  if (layout === 'stack') return ratio < 0.65 ? 3 : 2;
+  return screenFormat === 'landscape' ? 4 : 2;
+}
 
 export const pagesOf = (count, maxPerPage) => Math.max(1, Math.ceil(count / maxPerPage));
 

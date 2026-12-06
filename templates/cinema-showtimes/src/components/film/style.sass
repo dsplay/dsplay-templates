@@ -14,9 +14,10 @@
   -webkit-flex: 1 1 0
   flex: 1 1 0
   min-height: 0
-  background-color: #222840
+  background-color: #0e111c
   background-position: center
-  background-size: cover
+  // the whole poster, never cropped: what the box does not cover shows the card's dark plate
+  background-size: contain
   background-repeat: no-repeat
 
 .film-rating
@@ -44,8 +45,6 @@
   font-family: Oswald, sans-serif
   font-size: 3.8em
   line-height: 1.1
-  max-height: 2.2em
-  overflow: hidden
 
 .film-meta
   margin-top: 0.4em

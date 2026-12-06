@@ -37,7 +37,7 @@ A template must render, with nothing cut off, nothing outside the screen and no 
 | Horizontal bars | 1920x240, 1920x120, **1920x81**, **1920x56** |
 | Vertical bars | 240x1920, 120x1920, 81x1920, 56x1920 |
 
-How to check: run the template's dev server and open it at each size in Chrome (a viewport of exactly that size), with the longest realistic texts and with the `empty`/`outdated` scenarios of its `public/dsplay-data.js`. The pass criteria are the ones above plus: the entrance starts from `dsplay-ready`, the data is never fully static (an idle motion), and no loader screen is drawn. Android 4.4 / Chrome 45 is checked on a real device when one is available; say plainly when it was not.
+The same list lives in `tools/reference-sizes.mjs` (a test, `npm run test:repo`, fails when it and this table differ) and in the product repo's `docs/reference-screen-sizes.md`. **Fast way:** start the template's dev server (`npm start --workspace=templates/<name>`) and run `npm run size-matrix`: one page opens the template at all of these sizes at once, each in an iframe of the exact size (`?group=Zones` for one group, `?only=1920x56` for one size at full scale, `?q=iteration=1` to turn a page). How to check, by hand: run the template's dev server and open it at each size in Chrome (a viewport of exactly that size), with the longest realistic texts and with the `empty`/`outdated` scenarios of its `public/dsplay-data.js`. The pass criteria are the ones above plus: the entrance starts from `dsplay-ready`, the data is never fully static (an idle motion), and no loader screen is drawn. Android 4.4 / Chrome 45 is checked on a real device when one is available; say plainly when it was not.
 
 ## Test data
 
