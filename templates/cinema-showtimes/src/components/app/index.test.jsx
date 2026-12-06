@@ -65,6 +65,14 @@ describe('App', () => {
     expect(screen.getByText('Nenhum filme em cartaz')).toBeTruthy();
   });
 
+  it('keeps the size of a full page for a short one: the missing slots are invisible cards around the films', async () => {
+    answer.value = { city: { name: 'Campinas' }, films: films.slice(0, 1) };
+    await i18n.changeLanguage('pt');
+    const { container } = render(<App />);
+    const cards = [...container.querySelectorAll('.main-films > .film')].map((el) => el.classList.contains('film-slot'));
+    expect(cards).toEqual([true, false, true]);
+  });
+
   it('turns the pages by itself, every page the same time, and shows every film in one play', async () => {
     vi.useFakeTimers();
     const eight = Array.from({ length: 8 }, (_, n) => ({ id: String(n), title: `Filme ${n + 1}`, ticketUrl: `https://example.com/${n}` }));

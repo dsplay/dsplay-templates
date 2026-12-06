@@ -87,18 +87,9 @@
   flex: 1 1 0
   min-height: 0
 
-// cards: a card is always one slot wide (a third, or a half), so a page with fewer films keeps the same size and sits in the middle instead of stretching
-.main-cards .main-films
-  -webkit-justify-content: center
-  justify-content: center
-
-.main-cards .main-films.of-3 .film
-  -webkit-flex: 0 0 calc(33.333% - 2.4em)
-  flex: 0 0 calc(33.333% - 2.4em)
-
-.main-cards .main-films.of-2 .film
-  -webkit-flex: 0 0 calc(50% - 2.4em)
-  flex: 0 0 calc(50% - 2.4em)
+// a page with fewer films than a full one keeps the size of a full page's cards: empty slots (invisible cards) share the rest, so the films sit in the middle instead of stretching
+.film-slot
+  visibility: hidden
 
 // a new page: its films rise in one after the other (the page is a new element each time, so the animation replays)
 .dsplay-ready .main-films .film

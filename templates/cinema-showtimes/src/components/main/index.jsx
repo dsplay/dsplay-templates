@@ -53,6 +53,9 @@ function Main() {
       <Brand brand={cinema.ticketSite} className="main-seller-logo" />
     </div>
   );
+  // a short page keeps the size of a full page's cards: the missing slots are invisible cards, half before the films and half after
+  const emptySlots = Math.max(0, Math.floor(perPage) - page.films.length);
+  const slotsBefore = Math.floor(emptySlots / 2);
   // in a bar the header is a line (or a column of one plate): the seller's logo closes it after the films instead of sitting inside it
   const sellerAfterFilms = layout === 'strip' || layout === 'tall';
 
@@ -68,8 +71,10 @@ function Main() {
         {page.pages > 1 && <span className="main-page">{`${page.index + 1}/${page.pages}`}</span>}
         {!sellerAfterFilms && seller}
       </header>
-      <div className={`main-films of-${perPage}`} key={page.index}>
+      <div className="main-films" key={page.index}>
+        {Array.from({ length: slotsBefore }, (_, i) => <div key={`before-${i}`} className="film film-slot" />)}
         {page.films.map((film) => <Film key={film.id} film={film} />)}
+        {Array.from({ length: emptySlots - slotsBefore }, (_, i) => <div key={`after-${i}`} className="film film-slot" />)}
       </div>
       {sellerAfterFilms && seller}
     </div>
