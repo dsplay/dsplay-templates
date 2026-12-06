@@ -25,7 +25,8 @@ function Main() {
   const { screenFormat, w, h } = useScreenInfo();
   const layout = layoutOf(w, h);
   const cinema = useMemo(() => readCinema(result), [result]);
-  const { pages, slotMs } = useMemo(() => planPages(cinema.films.length, maxPerPageOf(screenFormat, w, h), duration), [cinema.films.length, screenFormat, w, h, duration]);
+  const perPage = maxPerPageOf(screenFormat, w, h);
+  const { pages, slotMs } = useMemo(() => planPages(cinema.films.length, perPage, duration), [cinema.films.length, perPage, duration]);
   const [index, setIndex] = useState(0);
   const page = pageOf(cinema.films, index, pages);
 
@@ -67,7 +68,7 @@ function Main() {
         {page.pages > 1 && <span className="main-page">{`${page.index + 1}/${page.pages}`}</span>}
         {!sellerAfterFilms && seller}
       </header>
-      <div className="main-films" key={page.index}>
+      <div className={`main-films of-${perPage}`} key={page.index}>
         {page.films.map((film) => <Film key={film.id} film={film} />)}
       </div>
       {sellerAfterFilms && seller}
