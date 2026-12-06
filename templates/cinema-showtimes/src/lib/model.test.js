@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import {
-  readCinema, maxPerPageOf, pagesOf, pageOf,
+  readCinema, maxPerPageOf, layoutOf, pagesOf, pageOf,
 } from './model';
 
 const film = (n, extra = {}) => ({ id: String(n), title: `Film ${n}`, ...extra });
@@ -44,6 +44,22 @@ describe('paging', () => {
     expect(maxPerPageOf('landscape')).toBe(4);
     expect(maxPerPageOf('portrait')).toBe(2);
     expect(maxPerPageOf('square')).toBe(2);
+  });
+
+  it('picks the layout from the proportions of every reference size', () => {
+    const layouts = {
+      cards: [[1920, 1080], [1366, 768], [1280, 720], [1024, 768], [800, 480], [3840, 2160], [1080, 1920], [768, 1024], [720, 1280], [480, 800], [1080, 1080], [1920, 945], [1508, 960], [412, 960]],
+      wide: [[1920, 540], [1920, 480]],
+      strip: [[1920, 240], [1920, 120], [1920, 81], [1920, 56]],
+      tall: [[240, 1920], [120, 1920], [81, 1920], [56, 1920]],
+    };
+    Object.entries(layouts).forEach(([layout, sizes]) => sizes.forEach(([w, h]) => expect([w, h, layoutOf(w, h)]).toEqual([w, h, layout])));
+  });
+
+  it('fits the count to the room in a zone or a bar and always shows at least one film', () => {
+    expect([[1920, 540], [1920, 480]].map(([w, h]) => maxPerPageOf('landscape', w, h))).toEqual([2, 2]);
+    expect([[1920, 240], [1920, 120], [1920, 81], [1920, 56]].map(([w, h]) => maxPerPageOf('landscape', w, h))).toEqual([1, 3, 5, 7]);
+    expect([[240, 1920], [120, 1920], [81, 1920], [56, 1920]].map(([w, h]) => maxPerPageOf('portrait', w, h))).toEqual([5, 8, 8, 8]);
   });
 
   it('spreads the films evenly over the pages, turns the page on each play and wraps', () => {

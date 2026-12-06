@@ -18,3 +18,24 @@
 .empty-text
   font-size: 4em
   color: #9aa3b8
+
+// a thin horizontal bar: the two lines side by side, as large as the bar allows
+@media (min-aspect-ratio: 7/1)
+  .empty
+    flex-direction: row
+
+  .empty-title
+    margin: 0 8vmin 0 0
+    font-size: 36vmin
+
+  .empty-text
+    font-size: 22vmin
+
+// a vertical bar: the shorter side is the width, so the lines are drawn larger than usual
+@media (max-aspect-ratio: 1/4)
+  .empty-title
+    margin-bottom: 4vmin
+    font-size: 16vmin
+
+  .empty-text
+    font-size: 10vmin
