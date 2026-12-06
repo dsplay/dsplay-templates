@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import {
-  readCinema, maxPerPageOf, layoutOf, pagesOf, pageOf,
+  readCinema, maxPerPageOf, layoutOf, pagesOf, pageOf, planPages, pageCapOf, ASSEMBLY_MS, MIN_PAGE_MS,
 } from './model';
 
 const film = (n, extra = {}) => ({ id: String(n), title: `Film ${n}`, ...extra });
@@ -63,16 +63,45 @@ describe('paging', () => {
     expect([[240, 1920], [120, 1920], [81, 1920], [56, 1920]].map(([w, h]) => maxPerPageOf('portrait', w, h))).toEqual([5, 8, 8, 8]);
   });
 
-  it('spreads the films evenly over the pages, turns the page on each play and wraps', () => {
+  it('spreads the films over the pages so that their sizes differ by one film at most', () => {
     const six = [1, 2, 3, 4, 5, 6].map((n) => film(n));
     expect(pagesOf(6, 4)).toBe(2);
-    expect(pageOf(six, 0, 4).films.map((f) => f.id)).toEqual(['1', '2', '3']);
-    expect(pageOf(six, 1, 4).films.map((f) => f.id)).toEqual(['4', '5', '6']);
-    expect(pageOf(six, 2, 4).index).toBe(0);
-    expect(pageOf(six, -1, 4).index).toBe(1);
-    const five = six.slice(0, 5);
-    expect(pageOf(five, 2, 2).films.map((f) => f.id)).toEqual(['5']);
-    expect(pageOf([], 4, 3)).toMatchObject({ index: 0, pages: 1, films: [] });
-    expect(pageOf(five, undefined, 2).index).toBe(0);
+    expect([0, 1].map((i) => pageOf(six, i, 2).films.map((f) => f.id))).toEqual([['1', '2', '3'], ['4', '5', '6']]);
+    expect([0, 1, 2, 3].map((i) => pageOf(six, i, 4).films.length)).toEqual([2, 2, 1, 1]);
+    expect(pageOf(six, 9, 2).index).toBe(1);
+    expect(pageOf(six, -1, 2).index).toBe(0);
+    expect(pageOf(six, undefined, 2).index).toBe(0);
+    expect(pageOf([], 0, 1)).toMatchObject({ index: 0, pages: 1, films: [] });
+  });
+
+  it('splits the media duration evenly over the pages, after the first one has assembled', () => {
+    // 6 films, 4 a page, 30 s: two pages would stay 14 s, three of two films 9.5 s, under their ceiling
+    const plan = planPages(6, 4, 30000);
+    expect(plan.pages).toBe(3);
+    expect(plan.slotMs).toBeCloseTo((30000 - ASSEMBLY_MS) / 3);
+    expect(ASSEMBLY_MS + plan.pages * plan.slotMs).toBeCloseTo(30000);
+    expect(plan.slotMs).toBeLessThanOrEqual(pageCapOf(2));
+  });
+
+  it('keeps the room-sized pages when the time per page is fine, and spreads a little more on a long media', () => {
+    expect(planPages(8, 4, 30000)).toMatchObject({ pages: 3 });
+    expect(planPages(8, 4, 20000).pages).toBe(2);
+    // films that fit one page are never turned, however long the media
+    expect(planPages(3, 4, 12000).pages).toBe(1);
+    expect(planPages(3, 4, 60000).pages).toBe(1);
+    // 6 films on a minute: the pages go from 2 to 4 (no more than twice), the time still split evenly
+    const long = planPages(6, 4, 60000);
+    expect(long.pages).toBe(4);
+    expect(long.slotMs).toBeCloseTo((60000 - ASSEMBLY_MS) / 4);
+  });
+
+  it('never makes a page shorter than the minimum unless the films need it, and always shows every film', () => {
+    expect(planPages(12, 4, 30000).slotMs).toBeGreaterThanOrEqual(MIN_PAGE_MS);
+    // twelve films, 4 a page, a 10 s media: three pages are all that can be shown, each shorter than the minimum
+    const tight = planPages(12, 4, 10000);
+    expect(tight.pages).toBe(3);
+    expect(tight.slotMs).toBeLessThan(MIN_PAGE_MS);
+    expect(planPages(5, 4, undefined).pages).toBeGreaterThanOrEqual(2);
+    expect(planPages(0, 4, 30000)).toMatchObject({ pages: 1 });
   });
 });
