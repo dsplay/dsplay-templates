@@ -1,4 +1,4 @@
-import { QrCode } from '@dsplay/react-template-utils';
+import { FittedText, QrCode } from '@dsplay/react-template-utils';
 import { useTranslation } from 'react-i18next';
 import './style.sass';
 
@@ -25,7 +25,7 @@ function Film({ film }) {
       </div>
       <div className="film-body">
         <div className="film-text">
-          <div className="film-title">{film.title}</div>
+          <div className="film-title"><FittedText as="div" text={film.title} max={1} min={0.5} lines={2} /></div>
           {meta && <div className="film-meta">{meta}</div>}
         </div>
         {film.ticketUrl && (
