@@ -67,7 +67,7 @@ function Main() {
         {page.pages > 1 && <span className="main-page">{`${page.index + 1}/${page.pages}`}</span>}
         {!sellerAfterFilms && seller}
       </header>
-      <div className="main-films fade-in" key={page.index}>
+      <div className="main-films" key={page.index}>
         {page.films.map((film) => <Film key={film.id} film={film} />)}
       </div>
       {sellerAfterFilms && seller}
