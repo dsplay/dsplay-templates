@@ -7,6 +7,9 @@ import { createPages } from '../../utils/utils';
 import { useInterval } from '../../hooks/use-interval';
 import { useStyles, StylesContext } from '../../contexts/styles-context';
 
+// Kept out of the share of the media's duration: the page loads before this clock starts, so without it the last page is cut short.
+const END_RESERVE_MS = 2500;
+
 function Container() {
   const {
     result: {
@@ -42,7 +45,7 @@ function Container() {
 
   let pageDuration = duration;
   if (pages.length > 1) {
-    pageDuration = Math.floor(duration / (pages.length * loopCount));
+    pageDuration = Math.floor((duration - END_RESERVE_MS) / (pages.length * loopCount));
   }
 
   const styles = useStyles();
