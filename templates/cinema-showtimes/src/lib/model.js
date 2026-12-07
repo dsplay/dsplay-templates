@@ -81,31 +81,16 @@ export const pagesOf = (count, maxPerPage) => Math.max(1, Math.ceil(count / maxP
 export const ASSEMBLY_MS = 1500;
 // A page is read in at least this long, whatever the media duration says.
 export const MIN_PAGE_MS = 5000;
-// The longest a page stays: a base to take in the screen plus a share for each film on it, never more than the ceiling.
-const PAGE_BASE_MS = 6000;
-const PAGE_PER_FILM_MS = 2000;
-const PAGE_CEILING_MS = 14000;
-export const pageCapOf = (filmsOnPage) => Math.min(PAGE_CEILING_MS, PAGE_BASE_MS + PAGE_PER_FILM_MS * filmsOnPage);
 
 /**
  * How the media's whole duration is split over its pages, so that every film is shown once per play and every page stays the same time: `slotMs` is the time of each page, the same for all of
- * them, after `ASSEMBLY_MS` has been spent assembling the first. The pages start at what the room allows (`maxPerPage` films); when that would keep a page longer than its ceiling (a few films
- * on a long media) the films are spread over more pages, but only into a number of pages that gives each the same count of films, and at least two (four films are two pages of two, never 2, 1, 1 or four lone
- * cards), up to twice as many pages, as long as no page falls under `MIN_PAGE_MS`; without such a number the page just stays longer. Too many films for the duration still all show, each page shorter.
+ * them, after `ASSEMBLY_MS` has been spent assembling the first. The pages are as few as the room allows (`maxPerPage` films each, the last ones one film fewer when the count does not divide):
+ * a page is never emptied to make it shorter, a screen made for three films never shows two, so a few films on a long media just stay longer. Too many films for the duration still all show, each page shorter.
  */
 export function planPages(count, maxPerPage, durationMs) {
   const total = Number.isFinite(durationMs) && durationMs > 0 ? durationMs : 30000;
   const usable = Math.max(total - ASSEMBLY_MS, MIN_PAGE_MS);
-  const fewest = pagesOf(count, maxPerPage);
-  // one page needs no turning; more are at most twice what the room needs, so a page never shrinks to a lone card on a screen made for three
-  const most = fewest === 1 ? 1 : Math.max(fewest, Math.min(count, Math.floor(usable / MIN_PAGE_MS), fewest * 2));
-  let pages = fewest;
-  while (pages < most && usable / pages > pageCapOf(Math.ceil(count / pages))) {
-    let next = pages + 1;
-    while (next <= most && (count % next !== 0 || count / next < 2)) next += 1;
-    if (next > most) break;
-    pages = next;
-  }
+  const pages = pagesOf(count, maxPerPage);
   return { pages, slotMs: usable / pages };
 }
 
