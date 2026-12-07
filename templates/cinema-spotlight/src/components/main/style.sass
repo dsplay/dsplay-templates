@@ -211,18 +211,34 @@
     height: 13vmin
     margin-right: 3vmin
 
+  // a narrow column: "Now playing" on one line with the city under it, the seller as its logo alone
+  .main-title
+    display: flex
+    flex-direction: column
+
   .main-now
-    font-size: 9vmin
+    font-size: 8vmin
+    line-height: 1.05
+    white-space: nowrap
 
   .main-city
-    margin-left: 2vmin
-    font-size: 4.6vmin
+    margin-left: 0
+    font-size: 4.2vmin
 
   .main-page
-    font-size: 4vmin
+    -webkit-flex: 0 0 auto
+    flex: 0 0 auto
+    margin-left: 2vmin
+    font-size: 3.6vmin
 
   .main-seller
+    -webkit-flex: 0 0 auto
+    flex: 0 0 auto
+    margin-left: 2vmin
     font-size: 3.6vmin
+
+  .main-seller-label
+    display: none
 
 @include keyframes(drift)
   from
