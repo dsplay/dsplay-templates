@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import {
-  readCinema, maxPerPageOf, layoutOf, pagesOf, pageOf, planPages, ASSEMBLY_MS, MIN_PAGE_MS,
+  readCinema, maxPerPageOf, layoutOf, pagesOf, pageOf, planPages, ASSEMBLY_MS, END_RESERVE_MS, MIN_PAGE_MS,
 } from './model';
 
 const film = (n, extra = {}) => ({ id: String(n), title: `Film ${n}`, ...extra });
@@ -78,8 +78,9 @@ describe('paging', () => {
     // 6 films, 3 a page, 30 s: two full pages, never three of two
     const plan = planPages(6, 3, 30000);
     expect(plan.pages).toBe(2);
-    expect(plan.slotMs).toBeCloseTo((30000 - ASSEMBLY_MS) / 2);
-    expect(ASSEMBLY_MS + plan.pages * plan.slotMs).toBeCloseTo(30000);
+    expect(plan.slotMs).toBeCloseTo((30000 - ASSEMBLY_MS - END_RESERVE_MS) / 2);
+    // the pages end END_RESERVE_MS before the media does: that is the last page's reserve against a slow load
+    expect(ASSEMBLY_MS + plan.pages * plan.slotMs + END_RESERVE_MS).toBeCloseTo(30000);
     // films that fit one page are never turned, however long the media
     expect(planPages(3, 4, 12000).pages).toBe(1);
     expect(planPages(3, 4, 60000).pages).toBe(1);

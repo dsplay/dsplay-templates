@@ -79,17 +79,20 @@ export const pagesOf = (count, maxPerPage) => Math.max(1, Math.ceil(count / maxP
 
 // What is spent before the first page is readable: the fonts, the first layout and the posters (the title settles about 300 ms after the fonts).
 export const ASSEMBLY_MS = 1500;
+// Kept at the end of the media for its last page: the player counts the media's duration from when it starts showing it, and the page loads (zip, scripts, React) before the template's own clock starts, so
+// without a reserve the last page is cut short by the time the load took. The last page stays its slot plus this, and a slow load eats the reserve instead of the page.
+export const END_RESERVE_MS = 2500;
 // A page is read in at least this long, whatever the media duration says.
 export const MIN_PAGE_MS = 5000;
 
 /**
  * How the media's whole duration is split over its pages, so that every film is shown once per play and every page stays the same time: `slotMs` is the time of each page, the same for all of
- * them, after `ASSEMBLY_MS` has been spent assembling the first. The pages are as few as the room allows (`maxPerPage` films each, the last ones one film fewer when the count does not divide):
+ * them, after `ASSEMBLY_MS` has been spent assembling the first and with `END_RESERVE_MS` kept for the end. The pages are as few as the room allows (`maxPerPage` films each, the last ones one film fewer when the count does not divide):
  * a page is never emptied to make it shorter, a screen made for three films never shows two, so a few films on a long media just stay longer. Too many films for the duration still all show, each page shorter.
  */
 export function planPages(count, maxPerPage, durationMs) {
   const total = Number.isFinite(durationMs) && durationMs > 0 ? durationMs : 30000;
-  const usable = Math.max(total - ASSEMBLY_MS, MIN_PAGE_MS);
+  const usable = Math.max(total - ASSEMBLY_MS - END_RESERVE_MS, MIN_PAGE_MS);
   const pages = pagesOf(count, maxPerPage);
   return { pages, slotMs: usable / pages };
 }

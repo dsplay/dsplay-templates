@@ -62,6 +62,9 @@ export function layoutOf(w, h) {
 
 // What is spent before the first page is readable: the fonts, the first layout and the posters (the title settles about 300 ms after the fonts).
 export const ASSEMBLY_MS = 1500;
+// Kept at the end of the media for its last film: the player counts the media's duration from when it starts showing it, and the page loads before the template's own clock starts, so without a reserve
+// the last film is cut short by the time the load took.
+export const END_RESERVE_MS = 2500;
 // One film is on screen at a time and is read in at least this long.
 export const SPOTLIGHT_MIN_MS = 5000;
 
@@ -71,7 +74,7 @@ export const SPOTLIGHT_MIN_MS = 5000;
  */
 export function planSpotlight(films, durationMs) {
   const total = Number.isFinite(durationMs) && durationMs > 0 ? durationMs : 30000;
-  const usable = Math.max(total - ASSEMBLY_MS, SPOTLIGHT_MIN_MS);
+  const usable = Math.max(total - ASSEMBLY_MS - END_RESERVE_MS, SPOTLIGHT_MIN_MS);
   const shown = films.slice(0, Math.max(1, Math.min(films.length, Math.floor(usable / SPOTLIGHT_MIN_MS))));
   return { films: shown, slotMs: usable / Math.max(1, shown.length) };
 }

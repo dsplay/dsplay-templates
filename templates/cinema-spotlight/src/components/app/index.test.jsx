@@ -32,6 +32,9 @@ const films = [
 ];
 const ingresso = { name: 'Ingresso.com', logo: 'https://cdn/ingresso.svg', color: '#1f1f1f' };
 
+// 30 s, minus 1.5 s of assembling and the 2.5 s reserve kept at the end, shared by 4 pages
+const SLOT = (30000 - 1500 - 2500) / 4;
+
 describe('App', () => {
   it('shows the city, both logos, the films and a QR code per film, and no session times', async () => {
     answer.value = { city: { name: 'São Paulo' }, chain: { name: 'Cinemark', logo: 'https://cdn/1.svg', color: '#DD0000' }, ticketSite: ingresso, films };
@@ -73,15 +76,15 @@ describe('App', () => {
     await i18n.changeLanguage('pt');
     render(<App />);
     const titles = () => screen.queryAllByText(/^Filme \d$/).map((el) => el.textContent);
-    // 30 s, 4 films: each stays 7.125 s after 1.5 s of assembling
+    // 30 s, 4 films: each stays 6.5 s after 1.5 s of assembling, with 2.5 s kept for the end
     expect(titles()).toEqual(['Filme 1']);
-    await act(async () => { vi.advanceTimersByTime(1500 + 7125 - 100); });
+    await act(async () => { vi.advanceTimersByTime(1500 + SLOT - 100); });
     expect(titles()).toEqual(['Filme 1']);
     await act(async () => { vi.advanceTimersByTime(200); });
     expect(titles()).toEqual(['Filme 2']);
-    await act(async () => { vi.advanceTimersByTime(7125); });
+    await act(async () => { vi.advanceTimersByTime(SLOT); });
     expect(titles()).toEqual(['Filme 3']);
-    await act(async () => { vi.advanceTimersByTime(7125); });
+    await act(async () => { vi.advanceTimersByTime(SLOT); });
     expect(titles()).toEqual(['Filme 4']);
     await act(async () => { vi.advanceTimersByTime(60000); });
     expect(titles()).toEqual(['Filme 4']);

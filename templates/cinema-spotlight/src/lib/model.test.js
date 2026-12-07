@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { readCinema, layoutOf, planSpotlight, ASSEMBLY_MS, SPOTLIGHT_MIN_MS } from './model';
+import { readCinema, layoutOf, planSpotlight, ASSEMBLY_MS, END_RESERVE_MS, SPOTLIGHT_MIN_MS } from './model';
 
 const film = (n, extra = {}) => ({ id: String(n), title: `Film ${n}`, ...extra });
 const ingresso = { name: 'Ingresso.com', logo: 'https://cdn/ingresso.svg', color: '#1f1f1f' };
@@ -56,7 +56,7 @@ describe('planSpotlight', () => {
   it('gives every film the same time, after the first one has assembled', () => {
     const plan = planSpotlight(films.slice(0, 3), 30000);
     expect(plan.films).toHaveLength(3);
-    expect(plan.slotMs).toBe((30000 - ASSEMBLY_MS) / 3);
+    expect(plan.slotMs).toBe((30000 - ASSEMBLY_MS - END_RESERVE_MS) / 3);
   });
 
   it('leaves out the least important films when each could not stay the minimum', () => {
