@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import paginate, { zonesPerPage, pageInterval, pagePeriodMs } from './paginate';
+import paginate, { zonesPerPage, pageInterval, pagePeriodMs, END_RESERVE_MS } from './paginate';
 
 const list = (n) => Array.from({ length: n }, (_, i) => i + 1);
 const sizes = (n, per = 4) => paginate(list(n), per).map((p) => p.length);
@@ -36,24 +36,24 @@ describe('page settings', () => {
 
 describe('pagePeriodMs (every page the same share of the media, under the cap)', () => {
   it('splits a short media into equal pages in one turn', () => {
-    expect(pagePeriodMs(25000, 2, 20)).toBe(12500);
-    expect(pagePeriodMs(15000, 2, 20)).toBe(7500);
-    expect(pagePeriodMs(15000, 4, 20)).toBe(3750);
+    expect(pagePeriodMs(25000, 2, 20)).toBe((25000 - END_RESERVE_MS) / 2);
+    expect(pagePeriodMs(15000, 2, 20)).toBe((15000 - END_RESERVE_MS) / 2);
+    expect(pagePeriodMs(15000, 4, 20)).toBe((15000 - END_RESERVE_MS) / 4);
   });
 
   it('adds whole turns of all the pages until each stays under the cap', () => {
-    expect(pagePeriodMs(60000, 2, 20)).toBe(15000); // 2 turns
-    expect(pagePeriodMs(120000, 2, 20)).toBe(20000); // 3 turns
-    expect(pagePeriodMs(120000, 3, 20)).toBe(20000); // 2 turns
-    expect(pagePeriodMs(90000, 2, 20)).toBe(15000); // 3 turns
+    expect(pagePeriodMs(60000, 2, 20)).toBe((60000 - END_RESERVE_MS) / 4); // 2 turns
+    expect(pagePeriodMs(120000, 2, 20)).toBeCloseTo((120000 - END_RESERVE_MS) / 6, 6); // 3 turns
+    expect(pagePeriodMs(120000, 3, 20)).toBeCloseTo((120000 - END_RESERVE_MS) / 6, 6); // 2 turns
+    expect(pagePeriodMs(90000, 2, 20)).toBeCloseTo((90000 - END_RESERVE_MS) / 6, 6); // 3 turns
   });
 
-  it('always fills the media with whole turns and never passes the cap', () => {
+  it('always fills the media, less the end reserve, with whole turns and never passes the cap', () => {
     [10000, 15000, 25000, 30000, 45000, 60000, 75000, 100000, 180000].forEach((duration) => {
       [2, 3, 4].forEach((pages) => {
         const period = pagePeriodMs(duration, pages, 20);
         expect(period).toBeLessThanOrEqual(20000);
-        expect((duration / period) % pages).toBeCloseTo(0, 6);
+        expect(((duration - END_RESERVE_MS) / period) % pages).toBeCloseTo(0, 6);
       });
     });
   });

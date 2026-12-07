@@ -111,18 +111,18 @@ describe('the pages and the cross-fade', () => {
     expect(container.querySelectorAll('.page')).toHaveLength(1);
   });
 
-  it("the pages share the media's duration: 60 s, 2 pages, a 20 s cap = 15 s each (the cross-fade included)", () => {
+  it("the pages share the media's duration: 60 s less the 2.5 s end reserve, 2 pages, a 20 s cap = 14.375 s each (the cross-fade included)", () => {
     resize(1080, 1920);
     media = { duration: 60000 };
     template = cities(8, { page_interval: '20' });
     const { container } = render(<Main format="portrait" />);
-    act(() => { vi.advanceTimersByTime(14199); });
+    act(() => { vi.advanceTimersByTime(13574); });
     expect(container.querySelector('.page-leaving')).toBeNull();
     act(() => { vi.advanceTimersByTime(1); });
     expect(container.querySelector('.page-leaving')).not.toBeNull();
     act(() => { vi.advanceTimersByTime(800); });
-    // the second page stays the same 15 s, then the first comes back
-    act(() => { vi.advanceTimersByTime(14199); });
+    // the second page stays the same 14.375 s, then the first comes back
+    act(() => { vi.advanceTimersByTime(13574); });
     expect(container.querySelector('.page-leaving')).toBeNull();
     act(() => { vi.advanceTimersByTime(1); });
     expect(container.querySelector('.page-leaving')).not.toBeNull();
