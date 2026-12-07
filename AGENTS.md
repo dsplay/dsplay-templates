@@ -47,6 +47,10 @@ The same list lives in `tools/reference-sizes.mjs` (a test, `npm run test:repo`,
 
 The temperature unit is chosen in the Weather media, not in the template. The platform answers with `weather.display`: `unit` (`C`/`F`), `current.temp/min/max` already converted, `current.sunrise/sunset` in the location's clock and up to five forecast days. The template only writes them, with the unit letter (never converts, never has a `unit` variable). Without `weather.display` it falls back to the Celsius `weather.current` / `weather.forecast`, which stay as the older templates read them.
 
+## Multi-page templates keep a reserve at the end
+
+A template that splits the media's duration over pages (films, posts, cities, items) must not hand out the whole duration. The player counts the duration from when it starts showing the media, and the page loads (zip, scripts, React) before the template's own timers start, so the last page loses whatever the load took and shows shorter than the others. Keep `END_RESERVE_MS` (2.5 s, the `cinema-*` templates' `lib/model.js`) out of the share: the pages end that long before the media does, and the last page simply stays until the player cuts it. A slow load then eats the reserve, not the page. A test pins that the pages plus the reserve add up to the duration.
+
 ## First paint: never a white screen
 
 Between one media and the next the player loads the page into a WebView, and until the first frame is drawn the screen shows whatever the WebView has. The template's `index.html` therefore paints the page itself before any script or font loads: an inline `<style>html, body { margin: 0; background: <default color> }</style>` in the `<head>`, and, right after `/dsplay-data.js`, a small inline script that reads `window.dsplay_template` (the media's variables) and sets the same color the app will draw (the theme's base, the operator's `background_color`, the plate color, the weather family color). Colors stored by the CMS come without `#`: add it. The script is wrapped in `try/catch` so the default color stays when anything is odd. Every template has it; a new one starts from the `weather-neo` `index.html`.
