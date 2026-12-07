@@ -11,6 +11,9 @@ import noneBackground from '../../assets/image/noneBackground.png';
 import './style.sass';
 import '../../entrance.css';
 
+// Kept out of the share of the media's duration: the page loads before this clock starts, so without it the last page is cut short.
+const END_RESERVE_MS = 2500;
+
 function App() {
   const media = useMedia();
   const { locale } = useConfig();
@@ -40,7 +43,7 @@ function App() {
     itemsPerPage = 9;
   }
   const numberOfPages = Math.ceil(media.targets.length / itemsPerPage);
-  const pageDuration = (media.duration - 1000) / numberOfPages;
+  const pageDuration = (media.duration - END_RESERVE_MS) / numberOfPages;
   const timePage = pageDuration > maxPageTimeMilliseconds ? maxPageTimeMilliseconds : pageDuration;
 
   const timeoutInterval = timePage;
