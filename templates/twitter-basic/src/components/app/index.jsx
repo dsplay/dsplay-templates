@@ -9,6 +9,9 @@ import Posts from '../posts';
 import i18n from '../../i18n';
 import useBodyBackground from '../../hooks/use-body-background';
 
+// Kept out of the share of the media's duration: the page loads before this clock starts, so without it the last page is cut short.
+const END_RESERVE_MS = 2500;
+
 // fonts to preload
 // @font-face's must be defined in fonts.css or another in-use style file
 const fonts = [
@@ -66,7 +69,7 @@ function Content() {
   } = useMedia();
 
   const selectedPosts = posts.slice(0, postCount);
-  const pageDuration = Math.floor((duration - 500) / Math.max(1, selectedPosts.length));
+  const pageDuration = Math.floor((duration - END_RESERVE_MS) / Math.max(1, selectedPosts.length));
 
   return (
     <div className={`App${banner ? ' banner' : ''}`}>
