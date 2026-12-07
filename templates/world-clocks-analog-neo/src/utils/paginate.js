@@ -23,10 +23,13 @@ export function pageInterval(value) {
   return Math.min(MAX_PAGE_INTERVAL, Math.max(MIN_PAGE_INTERVAL, value));
 }
 
+// Kept out of the share: the page loads before the template's clock starts, so without it the last page is cut short.
+export const END_RESERVE_MS = 2500;
+
 /**
- * How long each page stays (fade included), so the pages share the media's duration equally: the media's duration is cut in
- * whole turns of all the pages, as few as keep every page under the cap. 60 s and 2 pages with a 20 s cap: 2 turns, 15 s each;
- * 25 s: one turn, 12.5 s each. Without a usable duration (or one page) the cap itself.
+ * How long each page stays (fade included), so the pages share the media's duration, less `END_RESERVE_MS`, equally: the media's duration is cut in
+ * whole turns of all the pages, as few as keep every page under the cap. 60 s and 2 pages with a 20 s cap: 2 turns, 14.4 s each;
+ * 25 s: one turn, 11.25 s each. Without a usable duration (or one page) the cap itself.
  * @param {number} durationMs the media's duration
  * @param {number} pageCount
  * @param {number} capSeconds
@@ -35,8 +38,9 @@ export function pageInterval(value) {
 export function pagePeriodMs(durationMs, pageCount, capSeconds) {
   const cap = capSeconds * 1000;
   if (!Number.isFinite(durationMs) || durationMs <= 0 || pageCount < 2) return cap;
-  const turns = Math.max(1, Math.ceil(durationMs / (pageCount * cap)));
-  return durationMs / (pageCount * turns);
+  const usable = Math.max(durationMs - END_RESERVE_MS, 0);
+  const turns = Math.max(1, Math.ceil(usable / (pageCount * cap)));
+  return usable / (pageCount * turns);
 }
 
 /**
