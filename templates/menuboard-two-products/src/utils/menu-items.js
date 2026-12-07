@@ -6,6 +6,8 @@ export const PROMO_COUNT = 2;
 export const DEFAULT_DURATION_MS = 15000;
 /** The shortest an item stays on a banner: any shorter and it cannot be read. */
 export const MIN_ITEM_MS = 800;
+// Kept out of the share: the page loads before the banner's clock starts, so without it the last item is cut short.
+export const END_RESERVE_MS = 2500;
 
 /** A template value is filled when it is not empty or blank. */
 export function isFilled(value) {
@@ -31,10 +33,10 @@ export function bannerSequence(promos, rows) {
 }
 
 /**
- * How long each item of a banner stays: the media's whole duration shared by its items, so the last
- * one leaves as the media ends. Never below MIN_ITEM_MS.
+ * How long each item of a banner stays: the media's duration, less `END_RESERVE_MS`, shared by its items, so the last
+ * one stays until the media ends. Never below MIN_ITEM_MS.
  */
 export function itemDuration(totalMs, count) {
   const total = Number(totalMs) > 0 ? Number(totalMs) : DEFAULT_DURATION_MS;
-  return Math.max(MIN_ITEM_MS, Math.floor(total / Math.max(1, count)));
+  return Math.max(MIN_ITEM_MS, Math.floor((total - END_RESERVE_MS) / Math.max(1, count)));
 }

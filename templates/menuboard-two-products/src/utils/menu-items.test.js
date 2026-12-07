@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import {
-  bannerSequence, filledPromos, filledRows, isFilled, itemDuration, DEFAULT_DURATION_MS, MIN_ITEM_MS,
+  bannerSequence, filledPromos, filledRows, isFilled, itemDuration, DEFAULT_DURATION_MS, END_RESERVE_MS, MIN_ITEM_MS,
 } from './menu-items';
 
 describe('menu items', () => {
@@ -21,14 +21,14 @@ describe('menu items', () => {
     expect(sequence.map((item) => `${item.kind}:${item.name}`)).toEqual(['promo:Burger', 'row:Fries']);
   });
 
-  it('shares the media duration among the items, so the last one leaves as the media ends', () => {
-    expect(itemDuration(30000, 12)).toBe(2500);
-    expect(itemDuration(15000, 3)).toBe(5000);
+  it('shares the media duration less the end reserve among the items, so the last one stays until the media ends', () => {
+    expect(itemDuration(30000, 12)).toBe(Math.floor((30000 - END_RESERVE_MS) / 12));
+    expect(itemDuration(15000, 3)).toBe(Math.floor((15000 - END_RESERVE_MS) / 3));
   });
 
   it('never goes below the shortest readable time, and falls back without a duration', () => {
     expect(itemDuration(3000, 12)).toBe(MIN_ITEM_MS);
-    expect(itemDuration(undefined, 3)).toBe(DEFAULT_DURATION_MS / 3);
-    expect(itemDuration(10000, 0)).toBe(10000);
+    expect(itemDuration(undefined, 3)).toBe(Math.floor((DEFAULT_DURATION_MS - END_RESERVE_MS) / 3));
+    expect(itemDuration(10000, 0)).toBe(10000 - END_RESERVE_MS);
   });
 });
