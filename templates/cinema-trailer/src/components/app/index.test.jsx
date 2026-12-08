@@ -90,10 +90,16 @@ describe('App', () => {
     expect(complete).toHaveBeenCalledTimes(1);
   });
 
-  it('gives up on a trailer that never starts, but not on one that does', async () => {
+  it('waits for a trailer that is still loading, however long, and gives up only on an error or when offline', async () => {
     vi.useFakeTimers();
     await setup();
-    await act(async () => { vi.advanceTimersByTime(16000); });
+    await act(async () => { vi.advanceTimersByTime(120000); });
+    expect(screen.getByTestId('trailer')).toBeTruthy();
+    act(() => player.props.onError(150));
+    expect(screen.queryByTestId('trailer')).toBeNull();
+    cleanup();
+    await setup();
+    act(() => { window.dispatchEvent(new Event('offline')); });
     expect(screen.queryByTestId('trailer')).toBeNull();
     cleanup();
     await setup();

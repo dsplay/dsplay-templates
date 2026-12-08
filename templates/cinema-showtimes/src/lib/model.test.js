@@ -1,5 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import {
+  premiereLabel,
   readCinema, maxPerPageOf, layoutOf, pagesOf, pageOf, planPages, ASSEMBLY_MS, END_RESERVE_MS, MIN_PAGE_MS,
 } from './model';
 
@@ -99,5 +100,27 @@ describe('paging', () => {
     expect(tight.slotMs).toBeLessThan(MIN_PAGE_MS);
     expect(planPages(5, 4, undefined).pages).toBe(2);
     expect(planPages(0, 4, 30000)).toMatchObject({ pages: 1 });
+  });
+});
+
+describe('coming soon', () => {
+  const soon = { title: 'Soon', comingSoon: true, premiere: '2026-12-17' };
+
+  it('reads the premiere date and flags the films that are not out yet', () => {
+    const { films, comingSoon } = readCinema({ films: [soon, { title: 'Out' }] });
+    expect(films[0]).toMatchObject({ comingSoon: true, premiere: '2026-12-17' });
+    expect(films[1]).toMatchObject({ comingSoon: false, premiere: '' });
+    expect(comingSoon).toBe(false);
+  });
+
+  it('is a coming-soon screen only when every film is coming', () => {
+    expect(readCinema({ films: [soon, { ...soon, title: 'Soon 2' }] }).comingSoon).toBe(true);
+    expect(readCinema({ films: [] }).comingSoon).toBe(false);
+  });
+
+  it('ignores a premiere that is not a date and writes a short day and month', () => {
+    expect(readCinema({ films: [{ title: 'A', premiere: 'soon' }] }).films[0].premiere).toBe('');
+    expect(premiereLabel('2026-12-17', 'pt')).toMatch(/17/);
+    expect(premiereLabel('', 'pt')).toBe('');
   });
 });

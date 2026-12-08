@@ -1,5 +1,6 @@
 import { FittedText, QrCode } from '@dsplay/react-template-utils';
 import { useTranslation } from 'react-i18next';
+import { premiereLabel } from '../../lib/model';
 import './style.sass';
 
 const QR_OPTIONS = {
@@ -13,8 +14,8 @@ const QR_OPTIONS = {
 
 /** One film: its poster with the age rating, its title with the length and the genres, and, beside them, the QR code that opens its page to buy a ticket. */
 function Film({ film }) {
-  const { t } = useTranslation();
-  const meta = [film.durationMin ? `${film.durationMin} ${t('min')}` : '', film.genres.slice(0, 2).join(' · ')].filter(Boolean).join(' · ');
+  const { t, i18n } = useTranslation();
+  const meta = [premiereLabel(film.premiere, i18n.language) && `${t('Premiere')} ${premiereLabel(film.premiere, i18n.language)}`, film.durationMin ? `${film.durationMin} ${t('min')}` : '', film.genres.slice(0, 2).join(' · ')].filter(Boolean).join(' · ');
 
   return (
     <div className="film">
