@@ -53,19 +53,6 @@ describe('layout', () => {
 describe('trailer', () => {
   const id = 'c6pRE7JfJkY';
 
-  it('keeps the caption language the answer asks for, when it is a language code', () => {
-    const cinema = readCinema({ films: [
-      film(1, { trailer: { provider: 'youtube', id, captions: 'pt' } }),
-      film(2, { trailer: { provider: 'youtube', id, captions: 'pt-BR' } }),
-      film(3, { trailer: { provider: 'youtube', id, captions: 'portuguese' } }),
-    ] });
-    expect(cinema.films.map((f) => f.trailer)).toEqual([
-      { provider: 'youtube', id, captions: 'pt' },
-      { provider: 'youtube', id, captions: 'pt-BR' },
-      { provider: 'youtube', id },
-    ]);
-  });
-
   it('reads a YouTube trailer with a well-formed id and nothing else', () => {
     const cinema = readCinema({ films: [
       film(1, { trailer: { provider: 'youtube', id } }),

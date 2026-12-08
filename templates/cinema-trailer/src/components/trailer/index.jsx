@@ -27,7 +27,7 @@ function loadYouTubeApi() {
  * A YouTube video playing muted and filling its box, through the IFrame API. `onDuration(ms)` once the video's own length is known, `onTime(ms)` about every second while it plays,
  * `onState(name)` on every state change, `onEnded()` when it ends and `onError(code)` when it cannot play (removed, private, embedding off, no network).
  */
-function Trailer({ videoId, captions, onDuration, onTime, onState, onEnded, onError }) {
+function Trailer({ videoId, onDuration, onTime, onState, onEnded, onError }) {
   const host = useRef(null);
   const callbacks = useRef({});
   useEffect(() => {
@@ -39,9 +39,9 @@ function Trailer({ videoId, captions, onDuration, onTime, onState, onEnded, onEr
     let timer;
     let gone = false;
     const call = (name, ...args) => callbacks.current[name] && callbacks.current[name](...args);
-    // a subtitled or dubbed trailer already speaks the country's language: the device's own caption setting must not add an auto-generated track on top
+    // the lower third covers the bottom of the picture, so a caption track would sit hidden behind it; and a trailer chosen for the country's language is already subtitled or dubbed:
+    // the device's own caption setting must not add an auto-generated track on top
     const captionsOff = (target) => {
-      if (captions) return;
       try {
         target.unloadModule('captions');
         target.unloadModule('cc');
@@ -60,8 +60,6 @@ function Trailer({ videoId, captions, onDuration, onTime, onState, onEnded, onEr
         height: '100%',
         playerVars: {
           autoplay: 1, mute: 1, controls: 0, playsinline: 1, rel: 0, modestbranding: 1, iv_load_policy: 3, disablekb: 1, fs: 0,
-          // an original trailer asks for captions in the country's language; they show only when the video has such a track
-          ...(captions ? { cc_load_policy: 1, cc_lang_pref: captions, hl: captions } : {}),
         },
         events: {
           onReady: (event) => {
@@ -88,7 +86,7 @@ function Trailer({ videoId, captions, onDuration, onTime, onState, onEnded, onEr
       clearInterval(timer);
       if (player && player.destroy) player.destroy();
     };
-  }, [videoId, captions]);
+  }, [videoId]);
 
   return <div className="trailer"><div ref={host} className="trailer-frame" /></div>;
 }

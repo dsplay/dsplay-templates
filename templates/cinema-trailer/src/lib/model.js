@@ -7,12 +7,10 @@ const text = (value) => (typeof value === 'string' && value.trim() ? value.trim(
 const color = (value) => (/^#[0-9a-f]{3,8}$/i.test(text(value)) ? value : '');
 const url = (value) => (/^https?:\/\//i.test(text(value)) ? text(value) : '');
 
-/** The film's trailer as the answer gives it: only a YouTube video with a well-formed id, null otherwise. `captions` is the language the answer asks the video's captions in (an original trailer), when it is a language code. */
+/** The film's trailer as the answer gives it: only a YouTube video with a well-formed id, null otherwise. */
 const readTrailer = (raw) => {
   const id = text(raw && raw.id);
-  if (!raw || raw.provider !== 'youtube' || !/^[\w-]{11}$/.test(id)) return null;
-  const captions = text(raw.captions);
-  return /^[a-z]{2}(-[A-Z]{2})?$/.test(captions) ? { provider: 'youtube', id, captions } : { provider: 'youtube', id };
+  return raw && raw.provider === 'youtube' && /^[\w-]{11}$/.test(id) ? { provider: 'youtube', id } : null;
 };
 
 const readFilm = (raw) => {
