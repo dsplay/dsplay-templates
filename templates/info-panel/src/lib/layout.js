@@ -23,6 +23,15 @@ export function formatOf(width, height) {
   return 'fmt-tall';
 }
 
+/**
+ * True when the tile formats have a single widget to draw: no rotating text, no logo and one fixed widget (the clock, say). That widget then takes the whole panel instead of the
+ * narrow column made for a stack of them, and is drawn bigger (the `solo` class in style.sass).
+ */
+export function isSolo(format, { order = [], slides = [], widgets = {} } = {}) {
+  if (isFlat(format) || slides.length > 0 || widgets.logo) return false;
+  return order.filter((key) => key !== 'rot' && key !== 'logo').length === 1;
+}
+
 /** True for the formats that lay the widgets out in one list (the strips and the two banners), false for the ones that group them in tiles. */
 export const isFlat = (format) => /fmt-(slim|band|tall)/.test(format);
 
