@@ -39,6 +39,16 @@ function Trailer({ videoId, captions, onDuration, onTime, onState, onEnded, onEr
     let timer;
     let gone = false;
     const call = (name, ...args) => callbacks.current[name] && callbacks.current[name](...args);
+    // a subtitled or dubbed trailer already speaks the country's language: the device's own caption setting must not add an auto-generated track on top
+    const captionsOff = (target) => {
+      if (captions) return;
+      try {
+        target.unloadModule('captions');
+        target.unloadModule('cc');
+      } catch {
+        // an older player without the module: nothing to turn off
+      }
+    };
     loadYouTubeApi().then((YT) => {
       if (gone || !host.current) return;
       const names = {
@@ -56,11 +66,13 @@ function Trailer({ videoId, captions, onDuration, onTime, onState, onEnded, onEr
         events: {
           onReady: (event) => {
             event.target.mute();
+            captionsOff(event.target);
             event.target.playVideo();
           },
           onStateChange: (event) => {
             call('onState', names[event.data] || String(event.data));
             if (event.data === 1) {
+              captionsOff(event.target);
               const seconds = event.target.getDuration();
               if (seconds > 0) call('onDuration', seconds * 1000);
               if (!timer) timer = setInterval(() => call('onTime', event.target.getCurrentTime() * 1000), 1000);
