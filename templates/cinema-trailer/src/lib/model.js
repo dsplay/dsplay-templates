@@ -79,8 +79,6 @@ export function layoutOf(w, h) {
 
 // How long the poster page stays when a film has no trailer or its trailer cannot play, before the media ends.
 export const FALLBACK_MS = 15000;
-// A trailer that has not started playing this long after the page loaded is given up on (no network, embedding blocked, removed).
-export const STARTUP_MS = 15000;
 
 /**
  * The film this play shows: the films that have a trailer, one per play in turn (`iteration` counts the plays of this media). With no trailer in the answer at all, the same turn over every

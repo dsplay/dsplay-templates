@@ -4,7 +4,7 @@ import { QrCode, useMedia, useScreenInfo } from '@dsplay/react-template-utils';
 import Empty from '../empty';
 import Spotlight from '../spotlight';
 import Trailer from '../trailer';
-import { layoutOf, pickFilm, premiereLabel, readCinema, FALLBACK_MS, STARTUP_MS } from '../../lib/model';
+import { layoutOf, pickFilm, premiereLabel, readCinema, FALLBACK_MS } from '../../lib/model';
 import './style.sass';
 
 const QR_OPTIONS = {
@@ -50,11 +50,12 @@ function VideoPage({ film, cinema, layout, onFailed }) {
   const { t, i18n } = useTranslation();
   const [playing, setPlaying] = useState(false);
 
-  // a trailer that has not started in time (no network, blocked, removed) is given up on: the poster page takes over
+  // A trailer that is still loading is waited for, however long it takes; the poster page takes over only when the player reports an error or the browser says it is offline.
   useEffect(() => {
     if (playing) return undefined;
-    const timer = setTimeout(onFailed, STARTUP_MS);
-    return () => clearTimeout(timer);
+    if (navigator.onLine === false) onFailed();
+    window.addEventListener('offline', onFailed);
+    return () => window.removeEventListener('offline', onFailed);
   }, [playing, onFailed]);
 
   const onState = useCallback((state) => {

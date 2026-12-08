@@ -5,7 +5,7 @@ const API_URL = 'https://www.youtube.com/iframe_api';
 
 /** Loads the YouTube IFrame API once and resolves with `window.YT`. */
 function loadYouTubeApi() {
-  return new Promise((resolve) => {
+  return new Promise((resolve, reject) => {
     if (window.YT && window.YT.Player) {
       resolve(window.YT);
       return;
@@ -18,6 +18,11 @@ function loadYouTubeApi() {
     if (!document.querySelector(`script[src="${API_URL}"]`)) {
       const script = document.createElement('script');
       script.src = API_URL;
+      // a script that cannot be fetched (no network) is an error, not a trailer that is still loading
+      script.onerror = () => {
+        script.remove();
+        reject(new Error('YouTube API unavailable'));
+      };
       document.head.appendChild(script);
     }
   });
@@ -68,7 +73,7 @@ function Trailer({ videoId, onDuration, onTime, onState, onEnded, onError }) {
           onError: (event) => call('onError', event.data),
         },
       });
-    });
+    }).catch(() => call('onError', 'api'));
     return () => {
       gone = true;
       clearInterval(timer);
