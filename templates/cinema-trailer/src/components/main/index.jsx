@@ -64,7 +64,7 @@ function VideoPage({ film, cinema, layout, onFailed }) {
   const backdrop = film.banner || film.poster;
   return (
     <div className={`video-main video-main-${layout}`} style={backdrop ? { backgroundImage: `url("${backdrop}")` } : undefined}>
-      <Trailer videoId={film.trailer.id} onState={onState} onEnded={complete} onError={onFailed} />
+      <Trailer videoId={film.trailer.id} captions={film.trailer.captions} onState={onState} onEnded={complete} onError={onFailed} />
       <div className="video-lower">
         <div className="video-info">
           <div className="video-kicker">{[t('Trailer'), cinema.cityName].filter(Boolean).join(' · ')}</div>

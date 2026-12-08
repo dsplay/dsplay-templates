@@ -27,7 +27,7 @@ function loadYouTubeApi() {
  * A YouTube video playing muted and filling its box, through the IFrame API. `onDuration(ms)` once the video's own length is known, `onTime(ms)` about every second while it plays,
  * `onState(name)` on every state change, `onEnded()` when it ends and `onError(code)` when it cannot play (removed, private, embedding off, no network).
  */
-function Trailer({ videoId, onDuration, onTime, onState, onEnded, onError }) {
+function Trailer({ videoId, captions, onDuration, onTime, onState, onEnded, onError }) {
   const host = useRef(null);
   const callbacks = useRef({});
   useEffect(() => {
@@ -50,6 +50,8 @@ function Trailer({ videoId, onDuration, onTime, onState, onEnded, onError }) {
         height: '100%',
         playerVars: {
           autoplay: 1, mute: 1, controls: 0, playsinline: 1, rel: 0, modestbranding: 1, iv_load_policy: 3, disablekb: 1, fs: 0,
+          // an original trailer asks for captions in the country's language; they show only when the video has such a track
+          ...(captions ? { cc_load_policy: 1, cc_lang_pref: captions, hl: captions } : {}),
         },
         events: {
           onReady: (event) => {
@@ -74,7 +76,7 @@ function Trailer({ videoId, onDuration, onTime, onState, onEnded, onError }) {
       clearInterval(timer);
       if (player && player.destroy) player.destroy();
     };
-  }, [videoId]);
+  }, [videoId, captions]);
 
   return <div className="trailer"><div ref={host} className="trailer-frame" /></div>;
 }
