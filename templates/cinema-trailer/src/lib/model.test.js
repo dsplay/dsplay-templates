@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { readCinema, layoutOf, pickFilm } from './model';
+import { premiereLabel, readCinema, layoutOf, pickFilm } from './model';
 
 const film = (n, extra = {}) => ({ id: String(n), title: `Film ${n}`, ...extra });
 const ingresso = { name: 'Ingresso.com', logo: 'https://cdn/ingresso.svg', color: '#1f1f1f' };
@@ -84,5 +84,27 @@ describe('pickFilm', () => {
     expect(pickFilm(films, undefined).id).toBe('1');
     expect(pickFilm(films, -3).id).toBe('1');
     expect(pickFilm(films, 1.9).id).toBe('2');
+  });
+});
+
+describe('coming soon', () => {
+  const soon = { title: 'Soon', comingSoon: true, premiere: '2026-12-17' };
+
+  it('reads the premiere date and flags the films that are not out yet', () => {
+    const { films, comingSoon } = readCinema({ films: [soon, { title: 'Out' }] });
+    expect(films[0]).toMatchObject({ comingSoon: true, premiere: '2026-12-17' });
+    expect(films[1]).toMatchObject({ comingSoon: false, premiere: '' });
+    expect(comingSoon).toBe(false);
+  });
+
+  it('is a coming-soon screen only when every film is coming', () => {
+    expect(readCinema({ films: [soon, { ...soon, title: 'Soon 2' }] }).comingSoon).toBe(true);
+    expect(readCinema({ films: [] }).comingSoon).toBe(false);
+  });
+
+  it('ignores a premiere that is not a date and writes a short day and month', () => {
+    expect(readCinema({ films: [{ title: 'A', premiere: 'soon' }] }).films[0].premiere).toBe('');
+    expect(premiereLabel('2026-12-17', 'pt')).toMatch(/17/);
+    expect(premiereLabel('', 'pt')).toBe('');
   });
 });

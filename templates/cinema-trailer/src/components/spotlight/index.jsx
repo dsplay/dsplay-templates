@@ -1,5 +1,6 @@
 import { FittedText, QrCode } from '@dsplay/react-template-utils';
 import { useTranslation } from 'react-i18next';
+import { premiereLabel } from '../../lib/model';
 import './style.sass';
 
 const QR_OPTIONS = {
@@ -13,7 +14,7 @@ const QR_OPTIONS = {
 
 /** One film on its own: the poster whole, the title as large as the room allows, the age rating, the length and the genres, the synopsis and the cast when the source has them, and the QR code that opens its page to buy a ticket. */
 function Spotlight({ film }) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
 
   return (
     <div className="spot-film">
@@ -25,6 +26,7 @@ function Spotlight({ film }) {
       <div className="spot-info">
         <div className="spot-title"><FittedText as="div" text={film.title} max={1} min={0.4} lines={3} /></div>
         <div className="spot-meta">
+          {film.premiere && <span className="spot-chip">{`${t('Premiere')} ${premiereLabel(film.premiere, i18n.language)}`}</span>}
           {film.durationMin > 0 && <span className="spot-chip">{`${film.durationMin} ${t('min')}`}</span>}
           {film.genres.slice(0, 3).map((genre) => <span key={genre} className="spot-chip">{genre}</span>)}
         </div>

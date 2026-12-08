@@ -4,7 +4,7 @@ import { QrCode, useMedia, useScreenInfo } from '@dsplay/react-template-utils';
 import Empty from '../empty';
 import Spotlight from '../spotlight';
 import Trailer from '../trailer';
-import { layoutOf, pickFilm, readCinema, FALLBACK_MS, STARTUP_MS } from '../../lib/model';
+import { layoutOf, pickFilm, premiereLabel, readCinema, FALLBACK_MS, STARTUP_MS } from '../../lib/model';
 import './style.sass';
 
 const QR_OPTIONS = {
@@ -34,7 +34,7 @@ function PosterPage({ film, cinema, layout }) {
       {backdrop && <div className="main-backdrop" style={{ backgroundImage: `url("${backdrop}")` }} />}
       <header className="main-header">
         <div className="main-title">
-          <span className="main-now">{t('Now playing')}</span>
+          <span className="main-now">{t(cinema.comingSoon ? 'Coming soon' : 'Now playing')}</span>
           {cinema.cityName && <span className="main-city">{cinema.cityName}</span>}
         </div>
       </header>
@@ -47,7 +47,7 @@ function PosterPage({ film, cinema, layout }) {
 
 /** The trailer filling the region, with the film's name, rating, length and the QR code to its tickets on a gradient at the bottom. */
 function VideoPage({ film, cinema, layout, onFailed }) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const [playing, setPlaying] = useState(false);
 
   // a trailer that has not started in time (no network, blocked, removed) is given up on: the poster page takes over
@@ -71,6 +71,7 @@ function VideoPage({ film, cinema, layout, onFailed }) {
           <div className="video-title">{film.title}</div>
           <div className="video-meta">
             {film.rating && <span className="video-rating" style={film.ratingColor ? { backgroundColor: film.ratingColor } : undefined}>{film.rating}</span>}
+            {film.premiere && <span className="video-chip">{`${t('Premiere')} ${premiereLabel(film.premiere, i18n.language)}`}</span>}
             {film.durationMin > 0 && <span className="video-chip">{`${film.durationMin} ${t('min')}`}</span>}
             {film.genres.slice(0, 2).map((genre) => <span key={genre} className="video-chip">{genre}</span>)}
           </div>

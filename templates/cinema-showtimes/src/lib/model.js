@@ -7,6 +7,12 @@ const text = (value) => (typeof value === 'string' && value.trim() ? value.trim(
 const color = (value) => (/^#[0-9a-f]{3,8}$/i.test(text(value)) ? value : '');
 const url = (value) => (/^https?:\/\//i.test(text(value)) ? text(value) : '');
 
+/** A premiere date (YYYY-MM-DD) as a short day and month in the screen's language, e.g. "17 dez"; empty when there is none. */
+export const premiereLabel = (premiere, language) => {
+  const date = premiere ? new Date(`${premiere}T12:00:00`) : null;
+  return date && !Number.isNaN(date.getTime()) ? date.toLocaleDateString(language || 'en', { day: 'numeric', month: 'short' }) : '';
+};
+
 const readFilm = (raw) => {
   const title = text(raw && raw.title);
   if (!title) return null;
@@ -20,6 +26,8 @@ const readFilm = (raw) => {
     ratingColor: color(raw.ratingColor),
     durationMin: Number.isFinite(raw.durationMin) && raw.durationMin > 0 ? raw.durationMin : 0,
     ticketUrl: url(raw.ticketUrl),
+    comingSoon: raw.comingSoon === true,
+    premiere: /^\d{4}-\d{2}-\d{2}$/.test(text(raw.premiere)) ? text(raw.premiere) : '',
   };
 };
 
@@ -38,11 +46,13 @@ export function readCinema(result) {
   const chain = readBrand(data.chain);
   const seller = readBrand(data.ticketSite);
   const sellerIsChain = chain && seller && chain.name && chain.name.toLowerCase() === seller.name.toLowerCase();
+  const films = (Array.isArray(data.films) ? data.films : []).map(readFilm).filter(Boolean);
   return {
     cityName: text(data.city && data.city.name),
     chain,
     ticketSite: sellerIsChain ? null : seller,
-    films: (Array.isArray(data.films) ? data.films : []).map(readFilm).filter(Boolean),
+    films,
+    comingSoon: films.length > 0 && films.every((film) => film.comingSoon),
   };
 }
 
