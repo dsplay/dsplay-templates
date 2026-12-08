@@ -1000,6 +1000,30 @@ body
 .st-classic.fmt-portrait .fx .w,
 .st-classic.fmt-tall .fx .w
   background: rgba(255,255,255,.16)
+// one widget alone in a tile format (the clock of a media that has nothing else on): it takes the whole panel, drawn at a size that fills it instead of the column's
+.ip.solo .fx
+  width: 100%
+  height: 100%
+  padding: 1.2em
+.ip.solo .fx .w
+  flex: 1
+  max-height: none
+  margin: 0
+  justify-content: center
+.ip.solo .wk-clock .clock
+  width: 100%
+  flex-direction: column
+  align-items: center
+  justify-content: center
+.ip.solo .wk-clock .date
+  font-size: 1.6em
+  margin-bottom: .2em
+.ip.solo.fmt-landscape .wk-clock .time
+  font-size: 11em
+.ip.solo.fmt-square .wk-clock .time
+  font-size: 8em
+.ip.solo.fmt-portrait .wk-clock .time
+  font-size: 6.4em
 // ---------- style 2: terminal (finance, dark, mono numerals) ----------
 .st-terminal
   color: #d7e3f4

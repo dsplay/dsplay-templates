@@ -2,7 +2,7 @@ import { useContext, useEffect, useState } from 'react';
 import {
   Loader, LoaderContext, useConfig, useMedia, useTemplateVal,
 } from '@dsplay/react-template-utils';
-import { formatOf, isFlat, spotFormatOf } from '../../lib/layout';
+import { formatOf, isFlat, isSolo, spotFormatOf } from '../../lib/layout';
 import { fillOf, scaleOf } from '../../lib/scale';
 import { readPanel } from '../../lib/model';
 import { readSpotlight } from '../../lib/spotlight';
@@ -175,7 +175,7 @@ function App() {
     }
   }
 
-  const rootClass = `ip ${format} st-${style}${neo ? ' st-neo' : ''} ${flat ? 'flat' : ''} ${panel && panel.widgets.logo ? 'withlogo' : 'nologo'}`;
+  const rootClass = `ip ${format} st-${style}${neo ? ' st-neo' : ''} ${flat ? 'flat' : ''}${panel && isSolo(format, panel) ? ' solo' : ''} ${panel && panel.widgets.logo ? 'withlogo' : 'nologo'}`;
   if (spotlightFamily) {
     return (
       <Loader reveal fonts={FONTS[style]}>

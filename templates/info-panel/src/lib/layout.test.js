@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { formatOf, isFlat, spotFormatOf } from './layout';
+import { formatOf, isFlat, isSolo, spotFormatOf } from './layout';
 
 describe('formatOf', () => {
   it('knows the formats of the design', () => {
@@ -28,5 +28,21 @@ describe('spotFormatOf', () => {
     expect([[1920, 480], [1920, 320], [1920, 240], [1920, 192], [1920, 81], [1920, 1080], [1080, 1080], [1080, 1920], [320, 1080]].map(([w, h]) => spotFormatOf(w, h))).toEqual([
       'sf-band b4', 'sf-band b6', 'sf-band b8', 'sf-band b10', 'sf-slim', 'sf-landscape', 'sf-square', 'sf-portrait', 'sf-tall',
     ]);
+  });
+});
+
+describe('isSolo', () => {
+  const clock = { order: ['clock'], slides: [], widgets: { clock: {} } };
+
+  it('is a single fixed widget alone in a tile format', () => {
+    expect(['fmt-landscape', 'fmt-square', 'fmt-portrait'].every((f) => isSolo(f, clock))).toBe(true);
+  });
+
+  it('is not when the strips draw it, or when anything else is on the panel', () => {
+    expect(isSolo('fmt-band', clock)).toBe(false);
+    expect(isSolo('fmt-landscape', { ...clock, order: ['clock', 'weather'] })).toBe(false);
+    expect(isSolo('fmt-landscape', { ...clock, slides: [{ type: 'news' }] })).toBe(false);
+    expect(isSolo('fmt-landscape', { ...clock, widgets: { logo: { url: 'https://x/logo.png' } } })).toBe(false);
+    expect(isSolo('fmt-landscape', { order: [], slides: [], widgets: {} })).toBe(false);
   });
 });
