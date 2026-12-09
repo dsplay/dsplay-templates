@@ -53,7 +53,7 @@ function Main() {
       <header className="main-header">
         {cinema.chain && <Brand brand={cinema.chain} className="main-chain" />}
         <div className="main-title">
-          <span className="main-now">{t(cinema.comingSoon ? 'Coming soon' : 'Now playing')}</span>
+          <span className="main-now">{t(film.comingSoon ? 'Coming soon' : 'Now playing')}</span>
           {cinema.cityName && <span className="main-city">{cinema.cityName}</span>}
         </div>
         {films.length > 1 && <span className="main-page">{`${Math.min(index, films.length - 1) + 1}/${films.length}`}</span>}

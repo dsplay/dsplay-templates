@@ -69,6 +69,19 @@ describe('App', () => {
     expect(screen.getByText('Nenhum filme em cartaz')).toBeTruthy();
   });
 
+  it('says "Em breve" while a coming film is on screen and "Em cartaz" while a playing one is', async () => {
+    vi.useFakeTimers();
+    const playing = { id: 'p', title: 'Filme Cartaz', ticketUrl: 'https://example.com/p' };
+    const soon = (n) => ({ id: `s${n}`, title: `Filme Breve ${n}`, comingSoon: true, premiere: '2026-12-17', ticketUrl: 'https://example.com/s' });
+    answer.value = { city: { name: 'Campinas' }, films: [playing, soon(1), soon(2), soon(3)] };
+    await i18n.changeLanguage('pt');
+    render(<App />);
+    const label = () => screen.getByText(/^Em (cartaz|breve)$/).textContent;
+    expect(label()).toBe('Em cartaz');
+    await act(async () => { vi.advanceTimersByTime(1500 + SLOT + 100); });
+    expect(label()).toBe('Em breve');
+  });
+
   it('shows one film at a time and turns to the next by itself, every film the same time', async () => {
     vi.useFakeTimers();
     const four = Array.from({ length: 4 }, (_, n) => ({ id: String(n), title: `Filme ${n + 1}`, ticketUrl: `https://example.com/${n}` }));
