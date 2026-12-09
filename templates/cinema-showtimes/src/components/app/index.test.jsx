@@ -76,6 +76,22 @@ describe('App', () => {
     expect(cards).toEqual([true, false, true]);
   });
 
+  it('says "Em breve" only on a page whose films are all coming, and "Em cartaz" on one that has a film playing', async () => {
+    vi.useFakeTimers();
+    const playing = (n) => ({ id: `p${n}`, title: `Cartaz ${n}`, ticketUrl: 'https://example.com/p' });
+    const soon = (n) => ({ id: `s${n}`, title: `Breve ${n}`, comingSoon: true, premiere: '2026-12-17', ticketUrl: 'https://example.com/s' });
+    // 3 a page: [playing, playing, playing], [playing, soon, soon], [soon, soon, soon]
+    answer.value = { city: { name: 'Campinas' }, films: [playing(1), playing(2), playing(3), playing(4), soon(1), soon(2), soon(3), soon(4), soon(5)] };
+    await i18n.changeLanguage('pt');
+    render(<App />);
+    const label = () => screen.getByText(/^Em (cartaz|breve)$/).textContent;
+    expect(label()).toBe('Em cartaz');
+    await act(async () => { vi.advanceTimersByTime(1500 + SLOT + 100); });
+    expect(label()).toBe('Em cartaz');
+    await act(async () => { vi.advanceTimersByTime(SLOT); });
+    expect(label()).toBe('Em breve');
+  });
+
   it('turns the pages by itself, every page the same time, and shows every film in one play', async () => {
     vi.useFakeTimers();
     const eight = Array.from({ length: 8 }, (_, n) => ({ id: String(n), title: `Filme ${n + 1}`, ticketUrl: `https://example.com/${n}` }));

@@ -34,7 +34,7 @@ function PosterPage({ film, cinema, layout }) {
       {backdrop && <div className="main-backdrop" style={{ backgroundImage: `url("${backdrop}")` }} />}
       <header className="main-header">
         <div className="main-title">
-          <span className="main-now">{t(cinema.comingSoon ? 'Coming soon' : 'Now playing')}</span>
+          <span className="main-now">{t(film.comingSoon ? 'Coming soon' : 'Now playing')}</span>
           {cinema.cityName && <span className="main-city">{cinema.cityName}</span>}
         </div>
       </header>

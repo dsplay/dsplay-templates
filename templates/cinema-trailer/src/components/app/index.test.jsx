@@ -90,6 +90,14 @@ describe('App', () => {
     expect(complete).toHaveBeenCalledTimes(1);
   });
 
+  it('says "Em breve" on the poster page of a coming film, even when other films are playing', async () => {
+    vi.useFakeTimers();
+    await setup({ result: { city: { name: 'São Paulo' }, films: [{ id: '9', title: 'Filme Breve', comingSoon: true, premiere: '2026-12-17', ticketUrl: 'https://example.com/s' }, films[0]] } });
+    expect(screen.getByText('Filme Breve')).toBeTruthy();
+    expect(screen.getByText('Em breve')).toBeTruthy();
+    expect(screen.queryByText('Em cartaz')).toBeNull();
+  });
+
   it('waits for a trailer that is still loading, however long, and gives up only on an error or when offline', async () => {
     vi.useFakeTimers();
     await setup();
