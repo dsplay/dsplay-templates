@@ -92,7 +92,8 @@ describe('App', () => {
 
   it('says "Em breve" on the poster page of a coming film, even when other films are playing', async () => {
     vi.useFakeTimers();
-    await setup({ result: { city: { name: 'São Paulo' }, films: [{ id: '9', title: 'Filme Breve', comingSoon: true, premiere: '2026-12-17', ticketUrl: 'https://example.com/s' }, films[0]] } });
+    await setup({ result: { city: { name: 'São Paulo' }, films: [{ id: '9', title: 'Filme Breve', comingSoon: true, premiere: '2026-12-17', ticketUrl: 'https://example.com/s', trailer: trailer(9) }, films[0]] } });
+    act(() => player.props.onError(150));
     expect(screen.getByText('Filme Breve')).toBeTruthy();
     expect(screen.getByText('Em breve')).toBeTruthy();
     expect(screen.queryByText('Em cartaz')).toBeNull();
