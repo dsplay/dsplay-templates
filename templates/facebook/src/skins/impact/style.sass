@@ -1,0 +1,19 @@
+@use "sass:meta"
+
+// Every rule of this skin lives under .style-impact: nothing of it applies to the other style.
+.style-impact
+  font-family: Roboto, sans-serif
+  font-weight: 700
+  @include meta.load-css('components/avatar/style')
+  @include meta.load-css('components/bar-h/style')
+  @include meta.load-css('components/bar-v/style')
+  @include meta.load-css('components/block/style')
+  @include meta.load-css('components/empty/style')
+  @include meta.load-css('components/header/style')
+  @include meta.load-css('components/info/style')
+  @include meta.load-css('components/logo-tile/style')
+  @include meta.load-css('components/media/style')
+  @include meta.load-css('components/metrics/style')
+  @include meta.load-css('components/post-text/style')
+  @include meta.load-css('components/qr-tile/style')
+  @include meta.load-css('components/scene/style')

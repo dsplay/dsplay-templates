@@ -1,0 +1,61 @@
+.style-impact
+  .layer-content,
+  .block
+    position: absolute
+    left: 0
+    top: 0
+    right: 0
+    bottom: 0
+
+  .identity
+    display: flex
+    flex-direction: column
+    justify-content: center
+    overflow: hidden
+    color: #141414
+
+    &.inline
+      flex-direction: row
+      align-items: baseline
+      justify-content: flex-start
+
+  .identity-name
+    font-family: Oswald, 'Arial Narrow', sans-serif
+    font-weight: 700
+    line-height: 1.05
+    overflow: hidden
+    display: -webkit-box
+    -webkit-box-orient: vertical
+    word-wrap: break-word
+    overflow-wrap: break-word
+
+  .identity-handle
+    font-weight: 700
+    line-height: 1.25
+    white-space: nowrap
+    overflow: hidden
+    text-overflow: ellipsis
+
+  .identity.inline
+    .identity-name
+      -webkit-line-clamp: 1
+      display: block
+      white-space: nowrap
+      text-overflow: ellipsis
+      flex: none
+      max-width: 60%
+    .identity-handle
+      margin-left: 1.6rem
+      min-width: 0
+
+  .post-date
+    font-weight: 700
+    line-height: 1.2
+    white-space: nowrap
+    overflow: hidden
+    text-overflow: ellipsis
+    color: #141414
+
+    &.two
+      white-space: normal
+      line-height: 1.1

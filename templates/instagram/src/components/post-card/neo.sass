@@ -1,0 +1,66 @@
+.style-neo
+  .blocks
+    position: absolute
+    left: 0
+    top: 0
+    right: 0
+    bottom: 0
+
+  .text-block
+    box-sizing: border-box
+
+    .text-inner
+      position: absolute
+
+  .footer
+    display: flex
+    align-items: stretch
+    box-sizing: border-box
+
+    .foot-right
+      flex: 1
+      min-width: 0
+      display: flex
+      flex-direction: column
+      padding: 0.4rem 0 3rem
+
+      &.rows-2
+        justify-content: space-between
+
+      &.rows-1
+        justify-content: center
+
+    .row-top
+      display: flex
+      align-items: center
+      justify-content: space-between
+      height: 7rem
+
+      .date
+        flex: 1
+        min-width: 0
+        white-space: nowrap
+        overflow: hidden
+        text-overflow: ellipsis
+        line-height: 1.2
+
+      .logo-tile
+        margin-left: auto
+
+    &.wide-foot
+      flex-direction: column
+      align-items: flex-start
+
+      .date
+        margin-top: 1.4rem
+        white-space: nowrap
+        line-height: 1.2
+
+  .flat-glyph
+    flex: none
+    margin-left: 3rem
+
+  .abs-glyph
+    position: absolute
+    right: 6rem
+    top: 12rem

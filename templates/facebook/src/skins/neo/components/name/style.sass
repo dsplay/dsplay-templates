@@ -1,0 +1,40 @@
+.name-block
+  display: flex
+  flex-direction: column
+  justify-content: center
+  overflow: hidden
+
+  .user-name
+    display: -webkit-box
+    -webkit-box-orient: vertical
+    overflow: hidden
+    font-weight: 700
+    line-height: 1.1
+    word-wrap: break-word
+    overflow-wrap: break-word
+
+  .user-handle
+    margin-top: 0.4rem
+    font-weight: 400
+    line-height: 1.1
+    white-space: nowrap
+    overflow: hidden
+    text-overflow: ellipsis
+
+  &.inline
+    flex-direction: row
+    align-items: baseline
+    justify-content: flex-start
+
+    .user-name
+      display: block
+      flex: 0 1 auto
+      min-width: 0
+      white-space: nowrap
+      text-overflow: ellipsis
+
+    .user-handle
+      flex: 0 1 auto
+      min-width: 0
+      margin-top: 0
+      margin-left: 1.4rem

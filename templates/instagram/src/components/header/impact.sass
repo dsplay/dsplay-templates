@@ -1,0 +1,47 @@
+.style-impact
+  .header
+    display: flex
+    align-items: center
+    box-sizing: border-box
+    width: 100%
+    height: 100%
+    padding: 0 2rem
+
+    .names
+      flex: 1
+      min-width: 0
+      margin: 0 3rem 0 3rem
+
+      .name
+        font-family: Oswald, 'Arial Narrow', sans-serif
+        font-weight: 700
+        text-transform: uppercase
+        line-height: 1.05
+        overflow: hidden
+        text-overflow: ellipsis
+        display: -webkit-box
+        -webkit-box-orient: vertical
+        word-wrap: normal
+
+      .handle
+        font-family: Roboto, sans-serif
+        font-weight: 700
+        line-height: 1.25
+        white-space: nowrap
+        overflow: hidden
+        text-overflow: ellipsis
+
+      &.inline
+        display: flex
+        align-items: baseline
+
+        .name
+          display: block
+          white-space: nowrap
+          flex: 0 1 auto
+          min-width: 0
+
+        .handle
+          flex: 0 8 auto
+          min-width: 0
+          margin-left: 2rem

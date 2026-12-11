@@ -1,0 +1,36 @@
+@import ../../../styles/mixins
+
+.style-neo
+  .media-well
+    box-sizing: border-box
+    border-radius: 2rem
+    padding: 1.6rem
+
+  .media-slot
+    position: relative
+    width: 100%
+    height: 100%
+
+  .media-shot
+    position: absolute
+    left: 0
+    top: 0
+    width: 100%
+    height: 100%
+    display: block
+    border-radius: 1.2rem
+
+    &.soft
+      +transition(opacity 800ms ease)
+
+  .play-tile
+    position: absolute
+    left: 50%
+    top: 50%
+    width: 8rem
+    height: 8rem
+    margin-left: -4rem
+    margin-top: -4rem
+    box-sizing: border-box
+    padding: 1.6rem
+    border-radius: 1.2rem
