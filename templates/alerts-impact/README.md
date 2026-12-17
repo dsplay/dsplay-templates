@@ -32,6 +32,7 @@ npm run zip -- --filter=./templates/alerts-impact      # template.zip, ready for
 ```
 Inside this folder: `npm test`, `npm run linter`; `CHROME=<chrome-headless-shell> node scripts/check-layout.mjs` (needs the dev server running) measures every format and message; `scripts/shot.sh <name> <w> <h> "<query>"` takes a screenshot into `docs/screenshots/`.
 Scenarios by URL: `/?icon=fire&alert_message=Perigo&color_primary=%23D50000&show_holes=false&animation_enabled=false`.
+Media fields by URL: `/?media_icon=fire&media_alert_message=Saia+agora` (the media wins over `icon`/`alert_message`; `media_alert_message=` empty = only the symbol).
 
 ## Notes
 - Oswald **700** (woff2 + woff, SIL OFL, from `@fontsource/oswald` 5.2.5) is embedded; no synthetic bold.

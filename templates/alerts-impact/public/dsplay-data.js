@@ -1,6 +1,9 @@
 // Mock data for local development. Scenarios by URL, e.g.
 //   http://localhost:5182/?icon=fire&alert_message=Perigo&color_primary=%23D50000&show_holes=false&animation_enabled=false
 // Any query parameter becomes a template variable. locale=en_US sets the locale.
+// The alert's own fields live on the media (ALERT form): simulate them with media_icon / media_alert_message
+// (the media wins over icon / alert_message; media_alert_message= empty means "only the symbol"), e.g.
+//   http://localhost:5182/?media_icon=fire&media_alert_message=Saia+agora
 var query = {};
 window.location.search.replace(/^\?/, '').split('&').forEach(function (pair) {
   if (pair) {
@@ -18,6 +21,12 @@ var dsplay_config = {
 var dsplay_media = {
   duration: 30000,
 };
+// ?media_icon= / ?media_alert_message= set the media fields (an empty value stays empty)
+Object.keys(query).forEach(function (key) {
+  if (key.indexOf('media_') === 0) {
+    dsplay_media[key.slice(6)] = query[key];
+  }
+});
 
 var dsplay_template = {
   // template variables (defaults of the CMS: icon 'warning', color_primary '#FFD600', show_holes true, animation_enabled true)
@@ -28,7 +37,7 @@ var dsplay_template = {
   animation_enabled: true,
 };
 Object.keys(query).forEach(function (key) {
-  if (key !== 'locale') {
+  if (key !== 'locale' && key.indexOf('media_') !== 0) {
     dsplay_template[key] = query[key];
   }
 });

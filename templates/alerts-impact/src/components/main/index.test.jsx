@@ -90,4 +90,39 @@ describe('Main', () => {
     expect(c.textContent).not.toMatch(/not found|não encontrado/i);
     expect(c.querySelector('img.icon')).not.toBeNull();
   });
+
+  describe('what the alert says: media, template variables, both, empty media message', () => {
+    const renderBare = () => render(<Main layout="landscape" plate="#FFD600" ink="#141414" remPx={10} />).container;
+    const iconSrc = (c) => c.querySelector('img.icon').getAttribute('src');
+    const iconOf = (name) => {
+      const c = setup('landscape', name, 'x');
+      const src = iconSrc(c);
+      cleanup();
+      return src;
+    };
+
+    it('media only: shows the media icon and message', () => {
+      Object.assign(media, { icon: 'fire', alert_message: 'Saia agora' });
+      const c = renderBare();
+      expect(c.querySelector('[role="alert"] h1').textContent).toBe('Saia agora');
+      expect(iconSrc(c)).toBe(iconOf('fire'));
+    });
+
+    it('template variables only (alert made before the media fields): still shows them', () => {
+      vals.icon = 'chemical';
+      vals.alert_message = 'Vazamento';
+      const c = renderBare();
+      expect(c.querySelector('[role="alert"] h1').textContent).toBe('Vazamento');
+      expect(iconSrc(c)).toBe(iconOf('chemical'));
+    });
+
+    it('empty media message is an answer: only the symbol, even with a template message', () => {
+      vals.alert_message = 'Vazamento';
+      Object.assign(media, { icon: 'fire', alert_message: '' });
+      const c = renderBare();
+      expect(c.querySelector('.alert-panel')).toBeNull();
+      expect(c.querySelector('.alert').classList.contains('no-message')).toBe(true);
+      expect(iconSrc(c)).toBe(iconOf('fire'));
+    });
+  });
 });
