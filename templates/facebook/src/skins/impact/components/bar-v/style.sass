@@ -1,0 +1,76 @@
+.bar-v
+  position: absolute
+  left: 0
+  top: 0
+  width: 100%
+  height: 100%
+  box-sizing: border-box
+  padding: 3rem 0.8rem 3rem 1.1rem
+  display: flex
+  flex-direction: column
+  align-items: center
+  overflow: hidden
+
+  .strip
+    position: absolute
+    left: 0
+    top: 0
+    width: 0.3rem
+    height: 100%
+    background-color: #141414
+
+  .bar-tile
+    display: flex
+    align-items: center
+    justify-content: center
+    width: 8rem
+    height: 8rem
+    background-color: #141414
+
+  .bar-avatar
+    margin-top: 2rem
+
+  .bar-name
+    width: 100%
+    margin-top: 1.5rem
+    font-family: Oswald, 'Arial Narrow', sans-serif
+    font-size: 3rem
+    font-weight: 700
+    text-transform: uppercase
+    line-height: 1.05
+    text-align: center
+    display: -webkit-box
+    -webkit-box-orient: vertical
+    -webkit-line-clamp: 2
+    overflow: hidden
+    word-wrap: break-word
+    overflow-wrap: break-word
+
+  .bar-post
+    box-sizing: border-box
+    width: 100%
+    margin-top: 2.5rem
+    padding: 0.5rem
+    background-color: #FFFFFF
+    color: #141414
+    border: 0.3rem solid #141414
+    font-family: Roboto, sans-serif
+    font-weight: 700
+    line-height: 1.2
+    display: -webkit-box
+    -webkit-box-orient: vertical
+    overflow: hidden
+    // a long word never breaks (it is clipped at the edge instead)
+    word-wrap: normal
+    overflow-wrap: normal
+
+  .bar-metric
+    margin-top: 2rem
+    display: flex
+    align-items: center
+    font-family: Oswald, 'Arial Narrow', sans-serif
+    font-size: 3rem
+    font-weight: 700
+
+    span
+      margin-left: 0.8rem

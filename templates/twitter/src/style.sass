@@ -1,0 +1,90 @@
+@import ./styles/effects
+@import ./styles/mixins
+
+html
+  width: 100%
+  height: 100%
+  margin: 0
+  // fallback until the scale is applied from the window size (all bars are 5.2 rem tall)
+  font-size: 0.5208vw
+
+body
+  box-sizing: border-box
+  margin: 0
+  width: 100%
+  height: 100%
+  overflow: hidden
+  // the color of the style (neo: base; impact: plate) is painted by index.html before the first script and then by .app
+
+#root
+  width: 100%
+  height: 100%
+
+.app
+  position: absolute
+  left: 0
+  top: 0
+  right: 0
+  bottom: 0
+  overflow: hidden
+  display: flex
+  align-items: center
+  justify-content: center
+  background-size: cover
+  background-position: center
+  background-repeat: no-repeat
+
+  .stage
+    position: relative
+    flex: none
+
+// The faces and weights of each style (the other style never draws with the face it did not load: Oswald only in impact, Roboto 400 only in neo)
+.app.style-neo
+  font-family: Roboto, 'Helvetica Neue', Arial, sans-serif
+
+.app.style-impact
+  font-family: Roboto, 'Helvetica Neue', Arial, sans-serif
+  font-weight: 700
+
+// A post is a layer over the static card; the next one fades in while the leaving one fades out (opacity only, 800 ms).
+.layer
+  position: absolute
+  left: 0
+  top: 0
+  right: 0
+  bottom: 0
+  // own compositing layer for the fade (risk to validate on Android 6, C-003)
+  -webkit-transform: translateZ(0)
+  transform: translateZ(0)
+
+.layer.in
+  +animation(fade-in 800ms ease-in-out both)
+
+.layer.out
+  +animation(fade-out 800ms ease-in-out both)
+
+.debug
+  position: absolute
+  left: 0.5rem
+  bottom: 0.2rem
+  font-size: 2rem
+  opacity: 0.6
+
+// The entrance: the blocks of the template fade in one after the other (about 580 ms in total).
+// Started from .dsplay-ready (Loader reveal), never at mount: the template is still hidden then.
+.dsplay-ready .fade-in
+  +animation(fade-in 400ms ease-out both)
+
+.dsplay-ready .fade-in.b2
+  +animation-delay(60ms)
+.dsplay-ready .fade-in.b3
+  +animation-delay(120ms)
+.dsplay-ready .fade-in.b4
+  +animation-delay(180ms)
+
+@media (prefers-reduced-motion: reduce)
+  .dsplay-ready .fade-in,
+  .layer.in,
+  .layer.out
+    -webkit-animation: none
+    animation: none

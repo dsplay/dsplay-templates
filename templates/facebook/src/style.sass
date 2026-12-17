@@ -1,0 +1,37 @@
+@import ./styles/effects
+
+html
+  width: 100%
+  height: 100%
+  margin: 0
+  // fallback until the scale is applied from the window size (all bars are 12 rem tall)
+  font-size: 0.5208vw
+
+body
+  box-sizing: border-box
+  margin: 0
+  width: 100%
+  height: 100%
+  overflow: hidden
+
+#root
+  width: 100%
+  height: 100%
+
+
+// The entrance: the template's own blocks (header, media, text, footer) fade in one after the other (600 ms in total).
+// Started from .dsplay-ready (Loader reveal), never at mount: the template is still hidden then.
+.dsplay-ready .fade-in
+  +animation(fade-in 360ms ease-out both)
+
+.dsplay-ready .d1
+  +animation-delay(80ms)
+.dsplay-ready .d2
+  +animation-delay(160ms)
+.dsplay-ready .d3
+  +animation-delay(240ms)
+
+@media (prefers-reduced-motion: reduce)
+  .dsplay-ready .fade-in
+    -webkit-animation: none
+    animation: none

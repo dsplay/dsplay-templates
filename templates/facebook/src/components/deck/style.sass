@@ -1,0 +1,24 @@
+@import ../../styles/effects
+
+.deck
+  position: absolute
+  left: 0
+  top: 0
+  width: 100%
+  height: 100%
+
+.layer
+  position: absolute
+  left: 0
+  top: 0
+  width: 100%
+  height: 100%
+  // own composited layer for the crossfade (shadows follow the opacity): mitigation for weak Android 6 boxes
+  -webkit-transform: translateZ(0)
+  transform: translateZ(0)
+
+  &.in
+    +animation(fade-in 800ms linear both)
+
+  &.out
+    +animation(fade-out 800ms linear both)

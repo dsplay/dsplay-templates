@@ -1,0 +1,38 @@
+.style-neo
+  .media-well
+    box-sizing: border-box
+    border-radius: 2rem
+    padding: 1.6rem
+
+    .photo-area
+      position: relative
+      width: 100%
+      height: 100%
+
+  .slide
+    position: absolute
+    left: 0
+    top: 0
+    width: 100%
+    height: 100%
+
+    &.fading
+      -webkit-transition: opacity 800ms linear
+      transition: opacity 800ms linear
+
+    img
+      display: block
+      width: 100%
+      height: 100%
+      border-radius: 1.2rem
+
+    .play
+      position: absolute
+      left: 50%
+      top: 50%
+      width: 8rem
+      height: 8rem
+      margin: -4rem 0 0 -4rem
+      border-radius: 50%
+      padding: 2rem
+      box-sizing: border-box

@@ -1,0 +1,18 @@
+@import ../../styles/mixins
+
+.style-neo
+  .layer
+    position: absolute
+    left: 0
+    top: 0
+    right: 0
+    bottom: 0
+    // the layer that fades holds shadows: promote it so the fade is composited (risk of box-shadow under opacity, spec section 9)
+    -webkit-transform: translateZ(0)
+    transform: translateZ(0)
+
+    &.animated.in:not(.first)
+      +animation(fade-in 800ms linear both)
+
+    &.animated.out
+      +animation(fade-out 800ms linear both)
