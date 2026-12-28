@@ -1,0 +1,26 @@
+@import '../../../../horoscope/src/styles/mixins'
+
+// the two elements the western signs do not have, and earth in its own gold
+=glow($color)
+  .neon__kicker, .neon__chip
+    color: $color
+  .neon__square
+    background: $color
+    box-shadow: 0 0 u(12) $color
+  .neon__chip
+    border-color: $color
+    box-shadow: 0 0 u(10) $color
+  .neon__name
+    text-shadow: 0 0 u(6) #fff, 0 0 u(22) $color, 0 0 u(46) $color
+  .neon__number
+    text-shadow: 0 0 u(16) $color
+  .neon__bars .meter__unit.is-on, .neonb__side .meter__unit.is-on
+    background: $color
+    box-shadow: 0 0 u(10) $color
+
+.neon.neon--wood
+  +glow(#6fd08a)
+.neon.neon--earth
+  +glow(#e0b056)
+.neon.neon--metal
+  +glow(#c3cde0)

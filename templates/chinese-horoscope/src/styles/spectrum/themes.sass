@@ -1,0 +1,15 @@
+@import '../../../../horoscope/src/styles/mixins'
+
+// the two elements the western signs do not have, and earth in ochre (green is wood here)
+=theme($from, $to, $ink)
+  background: $to
+  background: linear-gradient(135deg, $from 0%, $to 100%)
+  .spectrum__chip, .spectrum__lucky, .specb__chip
+    color: $ink
+
+.spectrum.spectrum--wood
+  +theme(#6fc45c, #137a55, #0f5f43)
+.spectrum.spectrum--earth
+  +theme(#d9a03c, #8a5216, #744411)
+.spectrum.spectrum--metal
+  +theme(#8d9bb8, #3b4763, #2f3a52)

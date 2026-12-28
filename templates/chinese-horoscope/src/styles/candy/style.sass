@@ -1,0 +1,135 @@
+@import '../../../../horoscope/src/styles/mixins'
+
+// the two elements the western signs do not have
+=element($from, $to, $blob, $chip)
+  background: $blob
+  background: linear-gradient(140deg, $from 0%, $to 100%)
+  .candy__blob-back
+    fill: $blob
+  .candy__chip
+    background: $chip
+  .candy__pill .meter__unit.is-on
+    background: $chip
+
+.candy.candy--wood
+  +element(#e2f6e4, #bde6c6, #7fcf97, #3f9b62)
+
+.candy.candy--metal
+  +element(#eef1f7, #d2d9e8, #aab6d0, #6b7a99)
+
+// Over the western horoscope's Candy: the animal in the blob, the birth years and the longer notices.
+.candy__animal
+  position: relative
+  width: u(300)
+  height: u(300)
+
+.candy__info
+  height: u(620)
+
+.candy__born
+  margin-top: u(10)
+  font-size: u(20)
+  font-weight: 700
+  color: #6a5a86
+
+.candy__meta
+  margin-top: u(6)
+  font-size: u(19)
+
+.candy__body
+  height: u(190)
+  margin-top: u(16)
+
+.candy__pills
+  margin-top: u(12)
+
+.candy__pill
+  white-space: nowrap
+  margin-bottom: u(10)
+  padding: u(7) u(16)
+  font-size: u(17)
+
+.candy__disclaimer
+  padding: 0 u(40)
+  line-height: 1.4
+  bottom: u(12)
+
+.stage--portrait, .stage--square
+  .candy__info
+    height: auto
+
+.stage--portrait
+  .candy__animal
+    width: u(270)
+    height: u(270)
+
+  .candy__body
+    height: u(235)
+
+.stage--square
+  .stage__plate
+    padding: u(28) u(70)
+
+  .candy__art
+    width: u(220)
+    height: u(220)
+
+  .candy__animal
+    width: u(160)
+    height: u(160)
+
+  .candy__tag
+    font-size: u(14)
+
+  .candy__name
+    margin-top: u(4)
+
+  .candy__born, .candy__meta
+    margin-top: u(4)
+    font-size: u(17)
+
+  .candy__body
+    height: u(140)
+    margin-top: u(10)
+
+  .candy__pills
+    margin-top: u(8)
+
+  .candy__pill
+    margin-bottom: u(6)
+    padding: u(5) u(12)
+    font-size: u(15)
+
+  .candy__disclaimer
+    bottom: u(8)
+    font-size: u(12)
+
+.candy__float
+  position: absolute
+  display: block
+  width: u(34)
+  height: u(34)
+  border-radius: 50%
+  background: rgba(255, 255, 255, 0.55)
+
+.candy__float--0
+  left: 4%
+  top: 7%
+
+.candy__float--1
+  left: 93%
+  top: 36%
+  width: u(22)
+  height: u(22)
+
+.candy__float--2
+  left: 37%
+  top: 4%
+  width: u(18)
+  height: u(18)
+
+.candy__float--3
+  left: 7%
+  top: 86%
+  width: u(26)
+  height: u(26)

@@ -1,0 +1,114 @@
+@import '../../../../horoscope/src/styles/mixins'
+
+// Over the western horoscope's Neon Nights: the animal in the ring, the birth years, the lucky facts and the longer notices.
+.neon__art .neon__animal
+  position: absolute
+  left: u(50)
+  top: u(50)
+  width: u(300)
+  height: u(300)
+
+.neon__info
+  top: u(56)
+  height: u(540)
+
+.neon__name
+  margin-top: u(18)
+
+.neon__born
+  margin-top: u(14)
+  font-size: u(19)
+  color: #cdbcf5
+
+.neon__meta
+  margin-top: u(10)
+
+.neon__body
+  margin-top: u(20)
+
+.neon__lucky
+  bottom: u(56)
+
+.neon__facts
+  font-size: u(13)
+
+  span
+    display: block
+    margin-top: u(4)
+
+  b
+    color: #fff
+
+.neon__bars
+  bottom: u(70)
+
+.neon__disclaimer
+  padding: 0 u(40)
+  line-height: 1.4
+  bottom: u(12)
+
+.stage--portrait, .stage--square
+  .neon__art .neon__animal
+    left: u(45)
+    top: u(45)
+    width: u(250)
+    height: u(250)
+
+  .neon__info
+    top: u(420)
+
+  .neon__born
+    text-align: center
+
+  .neon__lucky
+    bottom: u(56)
+
+  .neon__facts
+    display: flex
+    justify-content: center
+
+    span
+      margin: u(4) u(10) 0
+
+  .neon__bars
+    bottom: u(190)
+
+.stage--portrait
+  .neon__info
+    height: u(640)
+
+.stage--square
+  .neon__ring
+    display: block
+
+  .neon__art .neon__animal
+    left: u(35)
+    top: u(35)
+    width: u(190)
+    height: u(190)
+
+  .neon__info
+    top: u(290)
+    height: u(360)
+
+  .neon__name
+    margin-top: u(8)
+
+  .neon__born, .neon__meta
+    margin-top: u(6)
+    font-size: u(17)
+
+  .neon__body
+    margin-top: u(10)
+
+  .neon__bars
+    bottom: u(150)
+
+  .neon__lucky
+    bottom: u(44)
+
+  .neon__number
+    font-size: u(28)
+
+  .neon__disclaimer
+    bottom: u(8)

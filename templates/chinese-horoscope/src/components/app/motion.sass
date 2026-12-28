@@ -1,0 +1,103 @@
+@import ../../../../horoscope/src/styles/mixins
+
+// The entrance and the ambient motion of the eight looks (one is bundled per build, the selectors of the others match nothing). Only opacity and
+// transform, on HTML boxes, prefixed for the old WebViews.
+//
+// Entrance (docs/entrance-style.md): the parts come in one after the other, 300 ms each, at most 300 ms of stagger. The fill is `backwards` only: a
+// part is hidden while it waits for its turn and at no other time, so where the animation does not run everything is simply there.
+
++keyframes(part-rise)
+  from
+    opacity: 0
+    +transform(translateY(u(18)))
+
++keyframes(part-pop)
+  from
+    opacity: 0
+    +transform(scale(0.8))
+
+=step($name, $delay, $parts...)
+  @each $part in $parts
+    .dsplay-ready #{$part}
+      +animation($name 300ms ease-out backwards)
+      +animation-delay($delay)
+
+// header
++step(part-rise, 0ms, '.starry__kicker', '.duo__top', '.daylight__kicker', '.golden__kicker', '.candy__tag', '.neon__kicker', '.gazette__header', '.spectrum__kicker', '.strip__label', '.gazb__header')
+// the animal
++step(part-pop, 60ms, '.starry__art', '.duo__card .duo__animal', '.daylight__tile', '.golden__ring', '.candy__art', '.neon__art', '.gazette__art', '.spectrum .spectrum__animal', '.strip__art', '.gazb__art', '.duob__animal')
+// its name
++step(part-rise, 120ms, '.starry__name', '.duo__name', '.daylight__name', '.golden__name', '.candy__name', '.neon__name', '.gazette__name', '.spectrum__name', '.strip__name')
+// birth years, element and keyword
++step(part-rise, 160ms, '.starry__born', '.starry__meta', '.duo__born', '.duo__chip', '.duo__head', '.daylight__range', '.daylight__chips', '.golden__head', '.golden__keyword', '.candy__born', '.candy__meta', '.neon__born', '.neon__meta', '.gazette__born', '.gazette__meta', '.spectrum__born', '.spectrum__meta', '.strip__born', '.strip__tags', '.gazb__range', '.gazb__keyword', '.duob__born')
+// the text
++step(part-rise, 210ms, '.starry__body', '.duo__body', '.daylight__body', '.golden__body', '.candy__body', '.neon__body', '.gazette__body', '.spectrum__body', '.strip__body', '.gazb__body', '.duob__body')
+// scores and lucky facts
++step(part-rise, 260ms, '.starry__meters', '.starry__facts', '.duo__meters', '.daylight__side', '.daylight__facts', '.golden__scores', '.candy__pills', '.neon__bars', '.neon__lucky', '.gazette__rulers', '.spectrum__facts', '.spectrum__bars', '.strip__side', '.gazb__side')
+// notices
++step(part-rise, 300ms, '.starry__disclaimer', '.starry__strip', '.duo__disclaimer', '.daylight__disclaimer', '.golden__disclaimer', '.candy__disclaimer', '.neon__disclaimer', '.gazette__footer', '.spectrum__disclaimer', '.duob__foot', '.gazb__footer')
+
+// ---- ambient motion while the data is on screen; the drawing's sway, the golden ring, the halos and the lit scores come from the western
+// horoscope's styles/_idle.sass
+
+.twinkle
+  width: u(7)
+  height: u(7)
+
+.animal__move
+  display: block
+  width: 100%
+  height: 100%
+
++keyframes(ambient-pulse)
+  0%, 100%
+    +transform(scale(1))
+  50%
+    +transform(scale(1.07))
+
++keyframes(ambient-fade)
+  0%, 100%
+    opacity: 1
+  50%
+    opacity: 0.6
+
++keyframes(ambient-float)
+  0%, 100%
+    +transform(translateY(0))
+  50%
+    +transform(translateY(u(-24)))
+
+.dsplay-ready
+  // Daylight: the current animal among the twelve
+  .daylight__mini.is-current
+    +animation(ambient-pulse 3.2s ease-in-out 1s infinite)
+  // Gazette: the red seal
+  .gazette-seal
+    +animation(ambient-pulse 4s ease-in-out 1s infinite)
+  // Neon Nights: the square beside the heading and the lucky number
+  .neon__square
+    +animation(ambient-fade 1.8s ease-in-out 1s infinite)
+  .neon__number
+    +animation(ambient-pulse 3s ease-in-out 1s infinite)
+  // Spectrum: the score bars and the lucky box
+  .meter__fill
+    +animation(ambient-fade 3.4s ease-in-out 1s infinite)
+  .spectrum__lucky
+    +animation(ambient-pulse 4.5s ease-in-out 1s infinite)
+  // Duo: the dot of the screen being shown
+  .duo__page.is-current
+    +animation(ambient-fade 2.4s ease-in-out 1s infinite)
+  // Candy: the bubbles going up and down
+  .candy__float
+    +animation(ambient-float 6s ease-in-out infinite)
+  .candy__float--1
+    +animation-delay(1.5s)
+  .candy__float--2
+    +animation-delay(3s)
+  .candy__float--3
+    +animation-delay(4.5s)
+
+@media (prefers-reduced-motion: reduce)
+  .dsplay-ready *
+    -webkit-animation: none !important
+    animation: none !important
