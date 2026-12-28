@@ -6,6 +6,7 @@ import FittedText from '@horoscope/components/fitted-text';
 import { bannerText, fitLine, rem } from '@horoscope/lib/layout';
 import { animalView, headingOf } from '../../lib/view';
 import Notes from '../notes';
+import { ElementMark, YearMark } from '../hanzi';
 import './style.sass';
 
 /**
@@ -36,13 +37,13 @@ function Strip({
     <Stage className={stage}>
       {background}
       <div className={`${p} ${p}--${vertical ? 'v' : 'h'} strip${compact ? ' strip--compact' : ''}`}>
-        <div className="strip__label">{headingOf(reading)}</div>
+        <div className="strip__label">{headingOf(reading)}<YearMark year={reading.chineseYear} /></div>
         <div className={`${p}__art strip__art`} style={vertical ? undefined : { width: rem(widths.art) }}>{art(view, 'strip__drawing')}</div>
         <div className={`${p}__who strip__who`} style={vertical ? undefined : { width: rem(widths.who) }}>
           <h1 className={`${nameClass} ${p}__name strip__name`} style={{ fontSize: rem(fitLine({ text: view.name, width: vertical ? 208 : widths.who, max: nameMax[vertical ? 1 : 0], min: 24, charWidth: nameWidth })) }}>{view.name}</h1>
           <div className={`${p}__range strip__born`}>{view.born}</div>
           <div className="strip__tags">
-            <span className={`${p}__chip strip__chip`}>{view.elementName}</span>
+            <span className={`${p}__chip strip__chip`}><ElementMark element={animal.element} />{view.elementName}</span>
             {view.keyword && <span className={`${p}__chip strip__chip`}>{view.keyword}</span>}
           </div>
         </div>

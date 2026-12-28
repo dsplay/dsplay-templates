@@ -14,6 +14,7 @@ import '@horoscope/styles/neon-nights/fonts.sass';
 import '@horoscope/styles/neon-nights/style.sass';
 import './themes.sass';
 import './style.sass';
+import { ElementMark, YearMark } from '../../components/hanzi';
 
 export const PER_SCREEN = 1;
 export const FONTS = [{ family: 'Orbitron', weight: 600 }, { family: 'Orbitron', weight: 800 }, { family: 'Space Grotesk', weight: 500 }];
@@ -42,14 +43,14 @@ function NeonNights({ animals: [animal], reading }) {
           <circle cx="200" cy="200" r="190" fill="none" stroke="#ff2fb3" strokeWidth="2" opacity="0.5" />
           <circle cx="200" cy="200" r="150" fill="#ff2fb3" opacity="0.08" />
         </svg></span>
-        <Animal id={animal.id} className="neon__animal" idle stroke={neon} strokeWidth={1.6} ink="#fff" glow={neon} label={view.name} />
+        <Animal id={animal.id} className="neon__animal" idle stroke={neon} strokeWidth={1.6} ink="#fff" glow={neon} label={view.name} tint={neon} />
       </div>
       <div className="neon__info">
-        <div className="neon__kicker"><span className="neon__square" />{headingOf(reading)}</div>
+        <div className="neon__kicker"><span className="neon__square" />{headingOf(reading)}<YearMark year={reading.chineseYear} /></div>
         <h1 className="neon__name" style={{ fontSize: rem(fitLine({ text: view.name, width: box.name, max: box.nameMax, min: 36, charWidth: 0.8 })) }}>{view.name}</h1>
         <div className="neon__born">{view.born}</div>
         <div className="neon__meta">
-          <span>{view.elementLine}</span>
+          <span><ElementMark element={animal.element} tint={neon} />{view.elementLine}</span>
           {view.keyword && <span className="neon__chip">{view.keyword}</span>}
         </div>
         <div className="neon__body">

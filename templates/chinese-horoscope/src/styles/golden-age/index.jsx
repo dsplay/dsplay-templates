@@ -12,6 +12,7 @@ import Banner from './banner';
 import '@horoscope/styles/golden-age/fonts.sass';
 import '@horoscope/styles/golden-age/style.sass';
 import './style.sass';
+import { ElementMark, YearMark } from '../../components/hanzi';
 
 export const PER_SCREEN = 1;
 export const FONTS = [{ family: 'Cinzel', weight: 500 }, { family: 'Cinzel', weight: 700 }, { family: 'Cormorant Garamond', weight: 500 }, { family: 'Inter', weight: 500 }];
@@ -59,7 +60,7 @@ function GoldenAge({ animals: [animal], reading }) {
     <Stage className="golden">
       <Frame w={plate.w} h={plate.h} />
       <Twinkles color="#f1d68a" />
-      <div className="golden__kicker">{headingOf(reading)}</div>
+      <div className="golden__kicker">{headingOf(reading)}<YearMark year={reading.chineseYear} /></div>
       <div className="golden__ring">
         <span className="golden__circles idle-ring"><svg viewBox="0 0 360 360" aria-hidden="true">
           <circle cx="180" cy="180" r="170" fill="none" stroke={GOLD} strokeWidth="2" />
@@ -70,7 +71,7 @@ function GoldenAge({ animals: [animal], reading }) {
       <div className="golden__info">
         <div className="golden__head"><span className="golden__range">{view.born}</span></div>
         <h1 className="golden__name" style={{ fontSize: rem(fitLine({ text: view.name.toUpperCase(), width: box.name, max: box.nameMax, min: 36, charWidth: 0.78 })) }}>{view.name}</h1>
-        <div className="golden__keyword">{view.keyword ? `${view.elementLine} · ${view.keyword}` : view.elementLine}</div>
+        <div className="golden__keyword"><ElementMark element={animal.element} />{view.keyword ? `${view.elementLine} · ${view.keyword}` : view.elementLine}</div>
         <div className="golden__rule" />
         <div className="golden__body">
           <FittedText text={view.text} width={box.text.w} height={box.text.h} max={box.max} min={box.min} charWidth={0.44} lineHeight={1.34} className="golden__text" />

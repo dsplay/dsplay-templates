@@ -1,4 +1,5 @@
 import Strip from '../../../components/strip';
+import { GRADIENT } from '../../../lib/animals';
 import Animal from '../../../components/animal';
 import '@horoscope/styles/spectrum/banner/style.sass';
 import '../themes.sass';
@@ -21,7 +22,7 @@ function SpectrumBanner({ animal, reading }) {
       nameMax={[64, 56]}
       nameWidth={0.62}
       textClass="spectrum__text"
-      art={(view, className) => <Animal id={animal.id} className={className} idle stroke="#fff" strokeWidth={2.4} label={view.name} />}
+      art={(view, className) => <Animal id={animal.id} className={className} idle stroke="#fff" strokeWidth={2.4} label={view.name} tint={GRADIENT[animal.element][1]} />}
     />
   );
 }

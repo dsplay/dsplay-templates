@@ -9,6 +9,7 @@ import { ACCENT } from '../../../lib/animals';
 import { animalView, headingOf } from '../../../lib/view';
 import '@horoscope/styles/duo/banner/style.sass';
 import './style.sass';
+import { ElementMark, YearMark } from '../../../components/hanzi';
 
 function Card({ animal, plate }) {
   const { t } = useTranslation();
@@ -21,10 +22,10 @@ function Card({ animal, plate }) {
   return (
     <section className="duob__card">
       <div className="duob__who">
-        <Animal id={animal.id} className="duob__animal" idle stroke={accent} strokeWidth={3} ink="#eef1fb" label={view.name} />
+        <Animal id={animal.id} className="duob__animal" idle stroke={accent} strokeWidth={3} ink="#eef1fb" label={view.name} tint={accent} />
         <div className="duob__id">
           <h2 className="duo__name duob__name" style={{ fontSize: rem(fitLine({ text: view.name, width: vertical ? 120 : 130, max: vertical ? 40 : 40, min: 22, charWidth: 0.5 })) }}>{view.name}</h2>
-          <span className="duo__range duob__range">{view.elementName}</span>
+          <span className="duo__range duob__range"><ElementMark element={animal.element} tint={accent} />{view.elementName}</span>
           <span className="duob__born">{view.born}</span>
         </div>
       </div>
@@ -49,7 +50,7 @@ function DuoBanner({
         </div>
         <div className="duob__foot">
           <div className="duob__texts">
-            <div className="duob__reading">{headingOf(reading)}</div>
+            <div className="duob__reading">{headingOf(reading)}<YearMark year={reading.chineseYear} /></div>
             <Notes className="duob__notice" short />
           </div>
           <span className="duo__pages" role="img" aria-label={t('Screen {{current}} of {{total}}', { current: screen + 1, total: screens })}>

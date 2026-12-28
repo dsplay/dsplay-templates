@@ -12,6 +12,7 @@ import Banner from './banner';
 import '@horoscope/styles/daylight/fonts.sass';
 import '@horoscope/styles/daylight/style.sass';
 import './style.sass';
+import { ElementMark, YearMark } from '../../components/hanzi';
 
 export const PER_SCREEN = 1;
 export const FONTS = [{ family: 'Fraunces', weight: 700 }, { family: 'Inter', weight: 500 }, { family: 'Inter', weight: 600 }];
@@ -36,16 +37,16 @@ function Daylight({ animals: [animal], reading }) {
   return (
     <Stage className="daylight">
       <div className="daylight__main">
-        <div className="daylight__kicker">{headingOf(reading)}</div>
+        <div className="daylight__kicker">{headingOf(reading)}<YearMark year={reading.chineseYear} /></div>
         <div className="daylight__hero">
-          <span className="daylight__tile" style={tileStyle(animal.element)}><Animal id={animal.id} className="daylight__animal" idle stroke="#fff" strokeWidth={2.4} label={view.name} /></span>
+          <span className="daylight__tile" style={tileStyle(animal.element)}><Animal id={animal.id} className="daylight__animal" idle stroke="#fff" strokeWidth={2.4} label={view.name} tint={GRADIENT[animal.element][1]} /></span>
           <div className="daylight__who">
             <h1 className="daylight__name" style={{ fontSize: rem(fitLine({ text: view.name, width: box.name, max: box.nameMax, min: 36, charWidth: 0.55 })) }}>{view.name}</h1>
             <div className="daylight__range">{view.born}</div>
           </div>
         </div>
         <div className="daylight__chips">
-          <span className="daylight__chip daylight__chip--element" style={{ color: accent, borderColor: accent }}>{view.elementLine}</span>
+          <span className="daylight__chip daylight__chip--element" style={{ color: accent, borderColor: accent }}><ElementMark element={animal.element} />{view.elementLine}</span>
           {view.keyword && <span className="daylight__chip" style={{ backgroundColor: accent }}>{view.keyword}</span>}
         </div>
         <div className="daylight__body">

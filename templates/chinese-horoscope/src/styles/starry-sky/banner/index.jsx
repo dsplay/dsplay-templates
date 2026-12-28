@@ -30,7 +30,7 @@ function StarryBanner({ animal, reading }) {
       nameClass="starry__name"
       nameWidth={0.5}
       textClass="starry__text"
-      art={(view, className) => <Animal id={animal.id} className={className} idle stroke={accent} strokeWidth={1.4} ink="#eef1fb" glow={accent} label={view.name} />}
+      art={(view, className) => <Animal id={animal.id} className={className} idle stroke={accent} strokeWidth={1.4} ink="#eef1fb" glow={accent} label={view.name} tint={accent} />}
       background={(
         <>
           <svg className="starry__field" viewBox={`0 0 ${plate.w} ${plate.h}`} aria-hidden="true">

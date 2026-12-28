@@ -4,6 +4,7 @@ import usePlate from '@horoscope/components/stage/use-plate';
 import Meter from '@horoscope/components/meter';
 import FittedText from '@horoscope/components/fitted-text';
 import { fitLine, isBanner, rem } from '@horoscope/lib/layout';
+import { GRADIENT } from '../../lib/animals';
 import Animal from '../../components/animal';
 import Notes from '../../components/notes';
 import { animalView, headingOf } from '../../lib/view';
@@ -11,6 +12,7 @@ import Banner from './banner';
 import '@horoscope/styles/candy/fonts.sass';
 import '@horoscope/styles/candy/style.sass';
 import './style.sass';
+import { ElementMark, YearMark } from '../../components/hanzi';
 
 export const PER_SCREEN = 1;
 export const FONTS = [{ family: 'Nunito', weight: 700 }, { family: 'Nunito', weight: 800 }, { family: 'Fredoka', weight: 700 }];
@@ -44,14 +46,14 @@ function Candy({ animals: [animal], reading }) {
           <path className="candy__blob-back" d="M210 12c88 0 188 62 192 168 4 112-86 232-196 228C108 404 14 320 18 206 22 104 118 12 210 12z" />
           <path d="M210 40c70 0 150 50 154 134 3 90-70 188-156 185C130 356 52 288 56 204 60 122 138 40 210 40z" fill="#fff" opacity="0.45" />
         </svg>
-        <Animal id={animal.id} className="candy__animal" idle stroke={INK} strokeWidth={2} fill="#fff" label={view.name} />
+        <Animal id={animal.id} className="candy__animal" idle stroke={INK} strokeWidth={2} fill="#fff" label={view.name} tint={GRADIENT[animal.element][1]} />
       </div>
       <div className="candy__info">
-        <div className="candy__tag">{headingOf(reading)}</div>
+        <div className="candy__tag">{headingOf(reading)}<YearMark year={reading.chineseYear} /></div>
         <h1 className="candy__name" style={{ fontSize: rem(fitLine({ text: view.name, width: box.name, max: box.nameMax, min: 40, charWidth: 0.52 })) }}>{view.name}</h1>
         <div className="candy__born">{view.born}</div>
         <div className="candy__meta">
-          <span className="candy__element">{view.elementLine}</span>
+          <span className="candy__element"><ElementMark element={animal.element} />{view.elementLine}</span>
           {view.keyword && <span className="candy__chip">{view.keyword}</span>}
         </div>
         <div className="candy__body">

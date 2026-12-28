@@ -13,6 +13,7 @@ import '@horoscope/styles/gazette/fonts.sass';
 import '@horoscope/styles/gazette/style.sass';
 import Seal from './seal';
 import './style.sass';
+import { ElementMark, YearMark } from '../../components/hanzi';
 
 export const PER_SCREEN = 1;
 export const FONTS = [{ family: 'Playfair Display', weight: 500 }, { family: 'Playfair Display', weight: 700 }, { family: 'Inter', weight: 600 }];
@@ -52,16 +53,16 @@ function Gazette({ animals: [animal], reading }) {
       <Rules w={plate.w} h={plate.h} landscape={kind === 'landscape'} />
       <div className="gazette__header">
         <span className="gazette__section">{reading.title}</span>
-        <span className="gazette__date">{reading.detail}</span>
+        <span className="gazette__date">{reading.detail}<YearMark year={reading.chineseYear} /></span>
         <span className="gazette__section">{`${number} / 12`}</span>
       </div>
       <div className="gazette__art">
-        <Animal id={animal.id} className="gazette__animal" idle stroke={INK} strokeWidth={1.3} label={view.name} />
+        <Animal id={animal.id} className="gazette__animal" idle stroke={INK} strokeWidth={1.3} label={view.name} seal={false} />
         <Seal id={animal.id} className="gazette__stamp" />
       </div>
       <div className="gazette__info">
         <h1 className="gazette__name" style={{ fontSize: rem(fitLine({ text: view.name, width: box.name, max: box.nameMax, min: 40, charWidth: 0.55 })) }}>{view.name}</h1>
-        <div className="gazette__born">{`${view.born} · ${view.elementLine}`}</div>
+        <div className="gazette__born">{`${view.born} · `}<ElementMark element={animal.element} />{view.elementLine}</div>
         {view.keyword && <div className="gazette__meta"><span className="gazette__keyword">{view.keyword}</span></div>}
         <div className="gazette__body">
           <FittedText text={view.text} width={box.text.w} height={box.text.h} max={box.max} min={box.min} charWidth={0.5} lineHeight={1.36} className="gazette__text" />

@@ -4,6 +4,7 @@ import usePlate from '@horoscope/components/stage/use-plate';
 import Meter from '@horoscope/components/meter';
 import FittedText from '@horoscope/components/fitted-text';
 import { fitLine, isBanner, rem } from '@horoscope/lib/layout';
+import { GRADIENT } from '../../lib/animals';
 import Animal from '../../components/animal';
 import Notes from '../../components/notes';
 import { animalView, headingOf } from '../../lib/view';
@@ -12,6 +13,7 @@ import '@horoscope/styles/spectrum/fonts.sass';
 import '@horoscope/styles/spectrum/style.sass';
 import './themes.sass';
 import './style.sass';
+import { ElementMark, YearMark } from '../../components/hanzi';
 
 export const PER_SCREEN = 1;
 export const FONTS = [{ family: 'Poppins', weight: 600 }, { family: 'Poppins', weight: 700 }, { family: 'Poppins', weight: 800 }];
@@ -33,13 +35,13 @@ function Spectrum({ animals: [animal], reading }) {
   return (
     <Stage className={`spectrum spectrum--${animal.element}`}>
       <Animal id={animal.id} className="spectrum__watermark" idle stroke="#fff" strokeWidth={1} />
-      <Animal id={animal.id} className="spectrum__animal" idle stroke="#fff" strokeWidth={2} label={view.name} />
+      <Animal id={animal.id} className="spectrum__animal" idle stroke="#fff" strokeWidth={2} label={view.name} tint={GRADIENT[animal.element][1]} />
       <div className="spectrum__content">
-        <div className="spectrum__kicker">{headingOf(reading)}</div>
+        <div className="spectrum__kicker">{headingOf(reading)}<YearMark year={reading.chineseYear} /></div>
         <h1 className="spectrum__name" style={{ fontSize: rem(fitLine({ text: view.name, width: box.name, max: box.nameMax, min: 44, charWidth: 0.62 })) }}>{view.name}</h1>
         <div className="spectrum__born">{view.born}</div>
         <div className="spectrum__meta">
-          <span>{view.elementLine}</span>
+          <span><ElementMark element={animal.element} />{view.elementLine}</span>
           {view.keyword && <span className="spectrum__chip">{view.keyword}</span>}
         </div>
         <div className="spectrum__body">
