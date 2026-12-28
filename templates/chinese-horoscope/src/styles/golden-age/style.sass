@@ -1,0 +1,83 @@
+@import '../../../../horoscope/src/styles/mixins'
+
+// Over the western horoscope's Golden Age: the animal in the ring, the birth years and a second line of scores.
+.golden__kicker
+  font-size: u(16)
+  letter-spacing: 0.24em
+
+.golden__ring .golden__animal
+  position: absolute
+  left: 15%
+  top: 15%
+  width: 70%
+  height: 70%
+
+.golden__range
+  letter-spacing: 0.1em
+
+.golden__keyword
+  font-size: u(27)
+
+.golden__rule
+  margin: u(16) 0
+
+.golden__scores
+  flex-wrap: wrap
+  justify-content: center
+  left: u(60)
+  right: u(60)
+  bottom: u(90)
+
+  > .meter, > .golden__lucky
+    margin: u(4) u(18)
+    white-space: nowrap
+
+.golden__disclaimer
+  padding: 0 u(60)
+  line-height: 1.4
+  bottom: u(50)
+
+.stage--portrait
+  .golden__kicker
+    padding: 0 u(60)
+    font-size: u(16)
+    letter-spacing: 0.16em
+    line-height: 1.5
+    top: u(60)
+
+  .golden__info
+    height: u(520)
+
+  .golden__scores
+    bottom: u(108)
+
+  .golden__disclaimer
+    bottom: u(52)
+
+.stage--square
+  .golden__kicker
+    top: u(62)
+    font-size: u(14)
+    letter-spacing: 0.14em
+
+  .golden__ring
+    top: u(92)
+    width: u(220)
+    height: u(220)
+    margin-left: u(-110)
+
+  .golden__info
+    top: u(322)
+    height: u(380)
+
+  .golden__name
+    margin-top: u(6)
+
+  .golden__rule
+    margin: u(10) 0
+
+  .golden__scores
+    bottom: u(88)
+
+  .golden__disclaimer
+    bottom: u(48)

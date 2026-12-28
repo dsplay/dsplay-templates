@@ -1,0 +1,64 @@
+@import '../../../../horoscope/src/styles/mixins'
+
+// Over the western horoscope's Daylight: the animal in the tile, the element and keyword chips and the longer notices.
+.daylight__animal
+  width: u(122)
+  height: u(122)
+
+.daylight__range
+  font-size: u(18)
+
+.daylight__chips
+  display: flex
+  flex-wrap: wrap
+  margin-top: u(20)
+
+.daylight__chips .daylight__chip
+  margin: 0 u(10) 0 0
+  border: u(2) solid transparent
+
+.daylight__chips .daylight__chip--element
+  background: #fff
+
+.daylight__body
+  margin-top: u(16)
+
+.daylight__facts
+  flex-wrap: wrap
+
+.daylight__mini-animal
+  width: u(48)
+  height: u(48)
+
+.daylight__disclaimer
+  padding: 0 u(40)
+  line-height: 1.4
+
+.stage--portrait
+  .daylight__animal
+    width: u(100)
+    height: u(100)
+
+  .daylight__disclaimer
+    bottom: u(14)
+
+.stage--square
+  .daylight__animal
+    width: u(82)
+    height: u(82)
+
+  .daylight__range
+    font-size: u(15)
+
+  .daylight__mini-animal
+    width: u(42)
+    height: u(42)
+
+  .daylight__facts
+    font-size: u(15)
+
+    > span
+      margin-right: u(18)
+
+  .daylight__disclaimer
+    bottom: u(10)

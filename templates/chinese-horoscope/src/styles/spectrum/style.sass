@@ -1,0 +1,130 @@
+@import '../../../../horoscope/src/styles/mixins'
+
+// Over the western horoscope's Spectrum: the animal beside the name, the birth years, the lucky colour and match, and the longer notices.
+.spectrum .spectrum__animal
+  position: absolute
+  right: u(64)
+  top: u(80)
+  width: u(340)
+  height: u(340)
+
+.spectrum__content
+  top: u(48)
+  bottom: u(66)
+
+.spectrum__kicker, .spectrum__born, .spectrum__meta, .spectrum__body
+  width: u(760)
+
+.spectrum__born
+  margin-top: u(14)
+  font-size: u(21)
+  font-weight: 600
+
+.spectrum__meta
+  margin-top: u(8)
+  font-size: u(21)
+
+.spectrum__body
+  margin-top: u(18)
+
+.spectrum__facts
+  display: flex
+  font-size: u(18)
+  font-weight: 600
+
+  span
+    display: flex
+    align-items: center
+    margin-right: u(28)
+
+  b
+    margin-left: u(8)
+
+.spectrum__swatch
+  display: block
+  width: u(20)
+  height: u(20)
+  margin-left: u(8)
+  border: u(2) solid #fff
+  border-radius: 50%
+
+.spectrum__bars
+  margin-top: u(10)
+
+  .meter
+    padding: u(10) u(16)
+
+.spectrum__number
+  font-size: u(36)
+
+.spectrum__disclaimer
+  padding: 0 u(40)
+  line-height: 1.4
+  bottom: u(14)
+
+.stage--portrait, .stage--square
+  .spectrum__kicker, .spectrum__born, .spectrum__meta, .spectrum__body
+    width: auto
+
+  .spectrum__facts
+    flex-wrap: wrap
+
+.stage--portrait
+  .spectrum__animal.glyph-box
+    right: u(52)
+    top: u(100)
+    width: u(280)
+    height: u(280)
+
+  .spectrum__content
+    top: u(52)
+
+  .spectrum__kicker
+    line-height: 1.6
+
+  .spectrum__name
+    margin-top: u(300)
+
+  .spectrum__bars .meter
+    margin-bottom: u(10)
+
+  .spectrum__lucky
+    margin-bottom: 0
+
+.stage--square
+  .spectrum__animal.glyph-box
+    right: u(52)
+    top: u(92)
+    width: u(200)
+    height: u(200)
+
+  .spectrum__content
+    top: u(36)
+    bottom: u(54)
+
+  .spectrum__born
+    width: u(560)
+    font-size: u(18)
+
+  .spectrum__meta
+    width: u(560)
+    font-size: u(18)
+
+  .spectrum__body
+    margin-top: u(14)
+
+  .spectrum__bars
+    flex-wrap: nowrap
+
+    .meter
+      min-width: 0
+      margin-bottom: 0
+
+  .spectrum__lucky
+    margin-bottom: 0
+
+  .spectrum__disclaimer
+    bottom: u(8)
+
+.spectrum .spectrum__watermark
+  position: absolute

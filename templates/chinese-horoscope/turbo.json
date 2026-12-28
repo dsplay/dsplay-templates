@@ -1,0 +1,19 @@
+{
+  "$schema": "https://turbo.build/schema.json",
+  "extends": ["//"],
+  "tasks": {
+    "build": {
+      "inputs": ["$TURBO_DEFAULT$", "../horoscope/src/**", "../horoscope/scripts/**"]
+    },
+    "linter": {
+      "inputs": ["$TURBO_DEFAULT$", "../horoscope/src/**"]
+    },
+    "test": {
+      "inputs": ["$TURBO_DEFAULT$", "../horoscope/src/**"]
+    },
+    "zip": {
+      "inputs": ["$TURBO_DEFAULT$", "../horoscope/src/**", "../horoscope/scripts/**"],
+      "outputs": ["zips/**"]
+    }
+  }
+}

@@ -1,0 +1,106 @@
+@import '../../../../horoscope/src/styles/mixins'
+
+// Over the western horoscope's Starry Sky: the animal in a halo where the constellation was, the birth years and the longer notices.
+.starry__halo
+  position: absolute
+  left: 50%
+  top: 50%
+  width: 92%
+  padding-top: 92%
+  margin: -46% 0 0 -46%
+  border: u(1) solid
+  border-radius: 50%
+  opacity: 0.22
+
+.starry__art .starry__halo
+  width: u(480)
+  height: u(480)
+  padding: 0
+  margin: u(-240) 0 0 u(-240)
+
+.starry__animal
+  position: relative
+  width: u(400)
+  height: u(400)
+
+.starry__born
+  margin-top: u(10)
+  font-size: u(19)
+  color: #c7cdea
+  white-space: nowrap
+
+.starry__meta
+  margin-top: u(8)
+
+.starry__chip
+  white-space: nowrap
+
+.starry__body
+  margin-top: u(18)
+
+.starry__match
+  width: u(28)
+  height: u(28)
+  margin-left: u(8)
+
+.stage .starry__disclaimer
+  padding: 0 u(40)
+  line-height: 1.4
+
+.stage--portrait, .stage--square
+  .starry__born
+    text-align: center
+
+.stage--portrait
+  .starry__art
+    height: u(360)
+
+  .starry__art .starry__halo
+    width: u(380)
+    height: u(380)
+    margin: u(-190) 0 0 u(-190)
+
+  .starry__animal
+    width: u(320)
+    height: u(320)
+
+  .starry__body
+    margin-top: u(22)
+
+  .starry__strip-animal
+    width: u(42)
+    height: u(42)
+    margin: 0 u(5)
+
+  .starry__disclaimer
+    bottom: u(22)
+
+.stage--square
+  .starry__art
+    height: u(230)
+    margin-top: u(8)
+
+  .starry__art .starry__halo
+    width: u(240)
+    height: u(240)
+    margin: u(-120) 0 0 u(-120)
+
+  .starry__animal
+    width: u(210)
+    height: u(210)
+
+  .starry__born
+    margin-top: u(6)
+
+  .starry__meta
+    margin-top: u(4)
+
+  .starry__body
+    margin-top: u(10)
+
+  .starry__facts
+    margin-top: u(8)
+    padding-top: u(8)
+
+  .starry__disclaimer
+    bottom: u(10)

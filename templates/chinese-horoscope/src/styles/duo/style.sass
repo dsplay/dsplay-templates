@@ -1,0 +1,49 @@
+@import '../../../../horoscope/src/styles/mixins'
+
+// Over the western horoscope's Duo: the animal where the constellation was, and the birth years.
+.duo__card .duo__animal
+  position: absolute
+  right: u(22)
+  top: u(20)
+  width: u(140)
+  height: u(140)
+
+.duo__head .duo__range
+  font-size: u(14)
+
+.duo__born
+  margin-top: u(8)
+  font-size: u(15)
+  color: #c7cdea
+  white-space: nowrap
+
+.duo__title
+  white-space: nowrap
+
+.duo__disclaimer
+  line-height: 1.4
+
+.stage--portrait
+  .duo__card .duo__animal
+    width: u(150)
+    height: u(150)
+
+  .duo__body
+    margin-top: u(10)
+
+.stage--square
+  .duo__card .duo__animal
+    width: u(96)
+    height: u(96)
+    right: u(14)
+    top: u(14)
+
+  .duo__born
+    white-space: normal
+    font-size: u(14)
+
+  .duo__title
+    font-size: u(30)
+
+.stage--portrait .duo__title
+  font-size: u(34)

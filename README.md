@@ -39,6 +39,7 @@ The templates (each has its own README with its variables and screen formats):
 | [`flight-information`](templates/flight-information/) | Flight Information Template |
 | [`horizontal-info-bar`](templates/horizontal-info-bar/) | Horizontal Information Bar |
 | [`horoscope`](templates/horoscope/) | Daily Horoscope: eight styles, one zip each |
+| [`chinese-horoscope`](templates/chinese-horoscope/) | Chinese Horoscope: the same eight styles for the twelve animals |
 | [`hotel-rates`](templates/hotel-rates/) | Hotel Rates Template |
 | [`image`](templates/image/) | Image Template |
 | [`instagram-basic`](templates/instagram-basic/) | Instagram Basic Template |

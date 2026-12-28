@@ -1,0 +1,107 @@
+@import '../../../../horoscope/src/styles/mixins'
+
+// Over the western horoscope's Gazette: the animal and its red seal, the birth years and a footer on two lines.
+.gazette__header
+  white-space: nowrap
+  font-size: u(14)
+  letter-spacing: 0.14em
+
+.gazette__animal
+  width: u(380)
+  height: u(380)
+
+.gazette-seal
+  display: block
+  border-radius: u(14)
+  padding: u(8)
+
+.gazette-seal .gazette-seal__animal
+  display: block
+  width: 100%
+  height: 100%
+
+.gazette__stamp.gazette-seal
+  width: u(84)
+  height: u(84)
+  right: 0
+  bottom: 0
+
+// beside the drawing, not over it
+.stage--portrait .gazette__stamp.gazette-seal
+  right: u(90)
+
+.stage--square .gazette__stamp.gazette-seal
+  right: u(216)
+
+.gazette__born
+  margin-top: u(12)
+  font-size: u(18)
+  font-weight: 600
+
+.gazette__meta
+  margin-top: u(4)
+
+.gazette__keyword
+  margin-left: 0
+
+.gazette__body
+  margin-top: u(16)
+
+.gazette__footer
+  flex-direction: column
+  align-items: center
+  bottom: u(8)
+  font-size: u(14)
+
+.gazette__lucky span
+  margin: 0 u(10)
+
+.gazette__disclaimer
+  margin: u(2) 0 0
+  text-align: center
+  font-size: u(12)
+
+.stage--portrait, .stage--square
+  .gazette__header
+    flex-wrap: wrap
+    justify-content: center
+    top: u(22)
+    white-space: normal
+    text-align: center
+
+    > span
+      margin: 0 u(8)
+
+  .gazette__born
+    text-align: left
+
+.stage--portrait
+  .gazette__animal
+    width: u(320)
+    height: u(320)
+
+  .gazette__info
+    top: u(520)
+    height: u(650)
+
+.stage--square
+  .gazette__animal
+    width: u(230)
+    height: u(230)
+
+  .gazette__info
+    top: u(385)
+    height: u(440)
+
+  .gazette__born
+    margin-top: u(6)
+    font-size: u(16)
+
+  .gazette__keyword
+    font-size: u(24)
+
+  .gazette__body
+    margin-top: u(8)
+
+  .gazette__lucky
+    font-size: u(13)
