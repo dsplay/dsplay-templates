@@ -55,7 +55,7 @@ function StarryPlate({ animals: [animal], reading }) {
       {kind !== 'landscape' && kicker}
       <div className="starry__art">
         <span className="starry__halo idle-breathe" style={{ borderColor: accent }} />
-        <Animal id={animal.id} className="starry__animal" idle stroke={accent} strokeWidth={0.9} ink="#eef1fb" glow={accent} stars="#ffffff" label={view.name} />
+        <Animal id={animal.id} className="starry__animal" idle stroke={accent} strokeWidth={0.9} ink="#eef1fb" glow={accent} stars="#ffffff" label={view.name} tint={accent} />
       </div>
 
       <div className="starry__info">
@@ -63,7 +63,7 @@ function StarryPlate({ animals: [animal], reading }) {
         <h1 className="starry__name" style={{ fontSize: rem(fitLine({ text: view.name, width: box.name, max: box.nameMax, min: 40, charWidth: 0.5 })) }}>{view.name}</h1>
         <div className="starry__born">{view.born}</div>
         <div className="starry__meta">
-          <span><ElementMark element={animal.element} />{view.elementLine}</span>
+          <span><ElementMark element={animal.element} tint={accent} />{view.elementLine}</span>
           {view.keyword && <span className="starry__chip" style={{ color: accent, borderColor: accent }}>{view.keyword}</span>}
         </div>
         <div className="starry__body">

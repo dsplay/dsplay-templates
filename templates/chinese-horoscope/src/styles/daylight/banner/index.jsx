@@ -22,7 +22,7 @@ function DaylightBanner({ animal, reading }) {
       textClass="daylight__text"
       art={(view) => (
         <span className="dayb__tile" style={{ background: `linear-gradient(145deg, ${from}, ${to})` }}>
-          <Animal id={animal.id} className="dayb__animal" idle stroke="#fff" strokeWidth={2.6} label={view.name} />
+          <Animal id={animal.id} className="dayb__animal" idle stroke="#fff" strokeWidth={2.6} label={view.name} tint={GRADIENT[animal.element][1]} />
         </span>
       )}
     />

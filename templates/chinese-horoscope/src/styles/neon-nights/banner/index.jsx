@@ -27,7 +27,7 @@ function NeonBanner({ animal, reading }) {
       textClass="neon__text"
       charWidth={[0.6, 0.66]}
       background={<Grid w={w} h={h} />}
-      art={(view, className) => <Animal id={animal.id} className={className} idle stroke={neon} strokeWidth={2} ink="#fff" glow={neon} label={view.name} />}
+      art={(view, className) => <Animal id={animal.id} className={className} idle stroke={neon} strokeWidth={2} ink="#fff" glow={neon} label={view.name} tint={neon} />}
     />
   );
 }

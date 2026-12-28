@@ -39,7 +39,7 @@ function Daylight({ animals: [animal], reading }) {
       <div className="daylight__main">
         <div className="daylight__kicker">{headingOf(reading)}<YearMark year={reading.chineseYear} /></div>
         <div className="daylight__hero">
-          <span className="daylight__tile" style={tileStyle(animal.element)}><Animal id={animal.id} className="daylight__animal" idle stroke="#fff" strokeWidth={2.4} label={view.name} /></span>
+          <span className="daylight__tile" style={tileStyle(animal.element)}><Animal id={animal.id} className="daylight__animal" idle stroke="#fff" strokeWidth={2.4} label={view.name} tint={GRADIENT[animal.element][1]} /></span>
           <div className="daylight__who">
             <h1 className="daylight__name" style={{ fontSize: rem(fitLine({ text: view.name, width: box.name, max: box.nameMax, min: 36, charWidth: 0.55 })) }}>{view.name}</h1>
             <div className="daylight__range">{view.born}</div>

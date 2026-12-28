@@ -32,9 +32,9 @@ function Card({ animal, kind }) {
   const box = BOX[kind];
   return (
     <section className="duo__card">
-      <Animal id={animal.id} className="duo__animal" idle stroke={accent} strokeWidth={1.3} ink="#eef1fb" glow={accent} label={view.name} />
+      <Animal id={animal.id} className="duo__animal" idle stroke={accent} strokeWidth={1.3} ink="#eef1fb" glow={accent} label={view.name} tint={accent} />
       <div className="duo__head">
-        <span className="duo__range"><ElementMark element={animal.element} />{view.elementLine}</span>
+        <span className="duo__range"><ElementMark element={animal.element} tint={accent} />{view.elementLine}</span>
       </div>
       <h2 className="duo__name" style={{ fontSize: rem(fitLine({ text: view.name, width: box.name, max: box.nameMax, min: 30, charWidth: 0.5 })) }}>{view.name}</h2>
       <div className="duo__born">{view.born}</div>

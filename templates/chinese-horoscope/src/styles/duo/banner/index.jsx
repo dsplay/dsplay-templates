@@ -22,10 +22,10 @@ function Card({ animal, plate }) {
   return (
     <section className="duob__card">
       <div className="duob__who">
-        <Animal id={animal.id} className="duob__animal" idle stroke={accent} strokeWidth={3} ink="#eef1fb" label={view.name} />
+        <Animal id={animal.id} className="duob__animal" idle stroke={accent} strokeWidth={3} ink="#eef1fb" label={view.name} tint={accent} />
         <div className="duob__id">
           <h2 className="duo__name duob__name" style={{ fontSize: rem(fitLine({ text: view.name, width: vertical ? 120 : 130, max: vertical ? 40 : 40, min: 22, charWidth: 0.5 })) }}>{view.name}</h2>
-          <span className="duo__range duob__range"><ElementMark element={animal.element} />{view.elementName}</span>
+          <span className="duo__range duob__range"><ElementMark element={animal.element} tint={accent} />{view.elementName}</span>
           <span className="duob__born">{view.born}</span>
         </div>
       </div>

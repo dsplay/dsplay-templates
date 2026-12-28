@@ -7,7 +7,7 @@ import { ART } from './art';
  * the idle motion moves the HTML box around it (see the western horoscope's styles/_idle.sass).
  */
 function Animal({
-  id, className = '', seal = true, idle = false, stroke = 'currentColor', strokeWidth = 2, fill = 'none', ink, glow, stars, label,
+  id, className = '', seal = true, tint, idle = false, stroke = 'currentColor', strokeWidth = 2, fill = 'none', ink, glow, stars, label,
 }) {
   const art = ART[id];
   const detail = ink || stroke;
@@ -51,7 +51,7 @@ function Animal({
         </svg>
       </span>
       {/* the chop goes on the drawings that are read out, the big ones; the little ones have no label */}
-      {label && seal && <AnimalSeal id={id} />}
+      {label && seal && <AnimalSeal id={id} tint={tint} />}
       </span>
     </span>
   );

@@ -1,4 +1,5 @@
 import Strip from '../../../components/strip';
+import { GRADIENT } from '../../../lib/animals';
 import Animal from '../../../components/animal';
 import '@horoscope/styles/candy/banner/style.sass';
 import './style.sass';
@@ -23,7 +24,7 @@ function CandyBanner({ animal, reading }) {
       panel
       art={(view, className) => (
         <span className="candyb__round">
-          <Animal id={animal.id} className={className} idle stroke="#3a2f4d" strokeWidth={2.4} fill="#fff" label={view.name} />
+          <Animal id={animal.id} className={className} idle stroke="#3a2f4d" strokeWidth={2.4} fill="#fff" label={view.name} tint={GRADIENT[animal.element][1]} />
         </span>
       )}
     />
