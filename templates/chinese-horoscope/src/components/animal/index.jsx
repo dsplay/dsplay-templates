@@ -1,3 +1,4 @@
+import { AnimalSeal } from '../hanzi';
 import { ART } from './art';
 
 /**
@@ -6,12 +7,13 @@ import { ART } from './art';
  * the idle motion moves the HTML box around it (see the western horoscope's styles/_idle.sass).
  */
 function Animal({
-  id, className = '', idle = false, stroke = 'currentColor', strokeWidth = 2, fill = 'none', ink, glow, stars, label,
+  id, className = '', seal = true, idle = false, stroke = 'currentColor', strokeWidth = 2, fill = 'none', ink, glow, stars, label,
 }) {
   const art = ART[id];
   const detail = ink || stroke;
   return (
     <span className={`glyph-box ${className}`}>
+      <span className="animal__stage">
       {/* the idle motion is on a box of its own, so that the entrance can move the outer one */}
       <span className={`animal__move${idle ? ' idle-glyph' : ''}`}>
         <svg
@@ -47,6 +49,9 @@ function Animal({
             </g>
           )}
         </svg>
+      </span>
+      {/* the chop goes on the drawings that are read out, the big ones; the little ones have no label */}
+      {label && seal && <AnimalSeal id={id} />}
       </span>
     </span>
   );

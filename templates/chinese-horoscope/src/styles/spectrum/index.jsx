@@ -12,6 +12,7 @@ import '@horoscope/styles/spectrum/fonts.sass';
 import '@horoscope/styles/spectrum/style.sass';
 import './themes.sass';
 import './style.sass';
+import { ElementMark, YearMark } from '../../components/hanzi';
 
 export const PER_SCREEN = 1;
 export const FONTS = [{ family: 'Poppins', weight: 600 }, { family: 'Poppins', weight: 700 }, { family: 'Poppins', weight: 800 }];
@@ -35,11 +36,11 @@ function Spectrum({ animals: [animal], reading }) {
       <Animal id={animal.id} className="spectrum__watermark" idle stroke="#fff" strokeWidth={1} />
       <Animal id={animal.id} className="spectrum__animal" idle stroke="#fff" strokeWidth={2} label={view.name} />
       <div className="spectrum__content">
-        <div className="spectrum__kicker">{headingOf(reading)}</div>
+        <div className="spectrum__kicker">{headingOf(reading)}<YearMark year={reading.chineseYear} /></div>
         <h1 className="spectrum__name" style={{ fontSize: rem(fitLine({ text: view.name, width: box.name, max: box.nameMax, min: 44, charWidth: 0.62 })) }}>{view.name}</h1>
         <div className="spectrum__born">{view.born}</div>
         <div className="spectrum__meta">
-          <span>{view.elementLine}</span>
+          <span><ElementMark element={animal.element} />{view.elementLine}</span>
           {view.keyword && <span className="spectrum__chip">{view.keyword}</span>}
         </div>
         <div className="spectrum__body">

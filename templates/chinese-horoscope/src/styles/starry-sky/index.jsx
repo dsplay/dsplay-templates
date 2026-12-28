@@ -14,6 +14,7 @@ import Banner from './banner';
 import '@horoscope/styles/starry-sky/fonts.sass';
 import '@horoscope/styles/starry-sky/style.sass';
 import './style.sass';
+import { ElementMark, YearMark } from '../../components/hanzi';
 
 export const PER_SCREEN = 1;
 export const FONTS = [{ family: 'Cormorant Garamond', weight: 700 }, { family: 'Inter', weight: 500 }, { family: 'Inter', weight: 600 }];
@@ -42,7 +43,7 @@ function StarryPlate({ animals: [animal], reading }) {
     o: 0.2 + (i % 5) * 0.12,
   })), [plate.w, plate.h]);
 
-  const kicker = <div className="starry__kicker"><span className="starry__rule" style={{ backgroundColor: accent }} />{headingOf(reading)}</div>;
+  const kicker = <div className="starry__kicker"><span className="starry__rule" style={{ backgroundColor: accent }} />{headingOf(reading)}<YearMark year={reading.chineseYear} /></div>;
 
   return (
     <Stage className="starry">
@@ -62,7 +63,7 @@ function StarryPlate({ animals: [animal], reading }) {
         <h1 className="starry__name" style={{ fontSize: rem(fitLine({ text: view.name, width: box.name, max: box.nameMax, min: 40, charWidth: 0.5 })) }}>{view.name}</h1>
         <div className="starry__born">{view.born}</div>
         <div className="starry__meta">
-          <span>{view.elementLine}</span>
+          <span><ElementMark element={animal.element} />{view.elementLine}</span>
           {view.keyword && <span className="starry__chip" style={{ color: accent, borderColor: accent }}>{view.keyword}</span>}
         </div>
         <div className="starry__body">

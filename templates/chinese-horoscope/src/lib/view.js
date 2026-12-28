@@ -25,10 +25,12 @@ export function animalView(animal, t, yearCount = 6) {
  * name of the year, "Year of the Fire Goat").
  */
 export function readingOf(result, today, t) {
-  if (periodOf(result) === 'daily') return { period: 'daily', title: t('Daily Chinese horoscope'), detail: shortDate(today, t) };
+  const { year: chineseYear } = readYear(result);
+  if (periodOf(result) === 'daily') return { period: 'daily', chineseYear, title: t('Daily Chinese horoscope'), detail: shortDate(today, t) };
   const { year, animal, element } = readYear(result);
   return {
     period: 'yearly',
+    chineseYear,
     title: year ? t('Chinese horoscope {{year}}', { year }) : t('Yearly Chinese horoscope'),
     detail: animal && element ? t(YEAR_TITLE[animal], { element: t(YEAR_ELEMENT_LABEL[element]) }) : '',
   };

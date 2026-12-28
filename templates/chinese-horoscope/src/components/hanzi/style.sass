@@ -1,0 +1,40 @@
+.hanzi
+  display: block
+
+.hanzi--inline, .hanzi--year
+  display: inline-block
+  height: 1.15em
+  vertical-align: -0.2em
+
+.hanzi--inline
+  width: 1.15em
+  margin-right: 0.35em
+
+// three characters
+.hanzi--year
+  width: 3.45em
+  margin-left: 0.7em
+
+.animal__stage
+  display: block
+  position: relative
+  width: 100%
+  height: 100%
+
+// a square of 30% of the drawing (the padding keeps it square where aspect-ratio does not exist)
+.hanzi-seal
+  position: absolute
+  right: -3%
+  bottom: -3%
+  width: 30%
+  padding-top: 30%
+  border-radius: 14%
+  color: #fff6e8
+  background-color: #b8321f
+
+  .hanzi
+    position: absolute
+    left: 9%
+    top: 9%
+    width: 82%
+    height: 82%

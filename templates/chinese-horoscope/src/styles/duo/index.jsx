@@ -13,6 +13,7 @@ import Banner from './banner';
 import '@horoscope/styles/duo/fonts.sass';
 import '@horoscope/styles/duo/style.sass';
 import './style.sass';
+import { ElementMark, YearMark } from '../../components/hanzi';
 
 export const PER_SCREEN = 2;
 export const FONTS = [{ family: 'Cormorant Garamond', weight: 700 }, { family: 'Inter', weight: 500 }, { family: 'Inter', weight: 600 }];
@@ -33,7 +34,7 @@ function Card({ animal, kind }) {
     <section className="duo__card">
       <Animal id={animal.id} className="duo__animal" idle stroke={accent} strokeWidth={1.3} ink="#eef1fb" glow={accent} label={view.name} />
       <div className="duo__head">
-        <span className="duo__range">{view.elementLine}</span>
+        <span className="duo__range"><ElementMark element={animal.element} />{view.elementLine}</span>
       </div>
       <h2 className="duo__name" style={{ fontSize: rem(fitLine({ text: view.name, width: box.name, max: box.nameMax, min: 30, charWidth: 0.5 })) }}>{view.name}</h2>
       <div className="duo__born">{view.born}</div>
@@ -61,7 +62,7 @@ function Duo({
     <Stage className="duo">
       <Twinkles />
       <div className="duo__top">
-        <div className="duo__title"><span>{reading.title}</span><span className="duo__date">{reading.detail}</span></div>
+        <div className="duo__title"><span>{reading.title}</span><span className="duo__date">{reading.detail}</span><YearMark year={reading.chineseYear} /></div>
         <div className="duo__pages" role="img" aria-label={t('Screen {{current}} of {{total}}', { current: screen + 1, total: screens })}>
           {Array.from({ length: screens }, (_, i) => <span key={i} className={`duo__page${i === screen ? ' is-current' : ''}`} />)}
         </div>

@@ -11,6 +11,7 @@ import Banner from './banner';
 import '@horoscope/styles/candy/fonts.sass';
 import '@horoscope/styles/candy/style.sass';
 import './style.sass';
+import { ElementMark, YearMark } from '../../components/hanzi';
 
 export const PER_SCREEN = 1;
 export const FONTS = [{ family: 'Nunito', weight: 700 }, { family: 'Nunito', weight: 800 }, { family: 'Fredoka', weight: 700 }];
@@ -47,11 +48,11 @@ function Candy({ animals: [animal], reading }) {
         <Animal id={animal.id} className="candy__animal" idle stroke={INK} strokeWidth={2} fill="#fff" label={view.name} />
       </div>
       <div className="candy__info">
-        <div className="candy__tag">{headingOf(reading)}</div>
+        <div className="candy__tag">{headingOf(reading)}<YearMark year={reading.chineseYear} /></div>
         <h1 className="candy__name" style={{ fontSize: rem(fitLine({ text: view.name, width: box.name, max: box.nameMax, min: 40, charWidth: 0.52 })) }}>{view.name}</h1>
         <div className="candy__born">{view.born}</div>
         <div className="candy__meta">
-          <span className="candy__element">{view.elementLine}</span>
+          <span className="candy__element"><ElementMark element={animal.element} />{view.elementLine}</span>
           {view.keyword && <span className="candy__chip">{view.keyword}</span>}
         </div>
         <div className="candy__body">
