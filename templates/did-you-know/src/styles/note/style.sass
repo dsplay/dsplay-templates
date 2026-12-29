@@ -1,0 +1,57 @@
+@use '../../styles/mixins' as *
+
+.board
+  font-family: 'Fredoka', sans-serif
+  background: #2f6f68
+  color: #2b2413
+
+.board__title, .board__fact
+  font-family: 'Fredoka', sans-serif
+
+.board__title, .lamp
+  color: #d9480f
+
+.board__chip, .board__detail
+  color: #5a4a22
+
+.board__bar-fill
+  background: #d9480f
+
+.lamp__glow
+  background: -webkit-radial-gradient(center, circle, rgba(217, 72, 15, 0.4) 0%, rgba(0, 0, 0, 0) 68%)
+  background: radial-gradient(circle at center, rgba(217, 72, 15, 0.4) 0%, rgba(0, 0, 0, 0) 68%)
+
+.orb--a
+  background: -webkit-radial-gradient(center, circle, #4a9288 0%, rgba(0, 0, 0, 0) 70%)
+  background: radial-gradient(circle at center, #4a9288 0%, rgba(0, 0, 0, 0) 70%)
+
+.orb--b
+  background: -webkit-radial-gradient(center, circle, #1f4f4a 0%, rgba(0, 0, 0, 0) 70%)
+  background: radial-gradient(circle at center, #1f4f4a 0%, rgba(0, 0, 0, 0) 70%)
+
+// two classes, so these win over the board's own `display: none`
+.board .board__note
+  display: block
+  background: #ffe680
+  +transform(rotate(-1.2deg))
+
+.board.board--column .board__note
+  +transform(none)
+
+// a strip is all paper
+.board.board--strip
+  background: #ffe680
+
+  .board__note, .orb
+    display: none
+
+.board__content
+  +animation(float 6s ease-in-out infinite)
+
++keyframes(float)
+  0%
+    +transform(translateY(0))
+  50%
+    +transform(translateY(-1.2%))
+  100%
+    +transform(translateY(0))
