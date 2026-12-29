@@ -1,0 +1,47 @@
+.board
+  font-family: 'Space Grotesk', sans-serif
+  background: #07070d
+  color: #f4f7ff
+
+.board__title, .board__fact
+  font-family: 'Space Grotesk', sans-serif
+
+.board__title, .lamp
+  color: #53f0ff
+
+.board__chip, .board__detail
+  color: #b7c2e0
+
+.board__bar-fill
+  background: #53f0ff
+
+.lamp__glow
+  background: -webkit-radial-gradient(center, circle, rgba(83, 240, 255, 0.4) 0%, rgba(0, 0, 0, 0) 68%)
+  background: radial-gradient(circle at center, rgba(83, 240, 255, 0.4) 0%, rgba(0, 0, 0, 0) 68%)
+
+.orb--a
+  background: -webkit-radial-gradient(center, circle, #3a1c6e 0%, rgba(0, 0, 0, 0) 70%)
+  background: radial-gradient(circle at center, #3a1c6e 0%, rgba(0, 0, 0, 0) 70%)
+
+.orb--b
+  background: -webkit-radial-gradient(center, circle, #064d63 0%, rgba(0, 0, 0, 0) 70%)
+  background: radial-gradient(circle at center, #064d63 0%, rgba(0, 0, 0, 0) 70%)
+
+.board__title, .lamp
+  text-shadow: 0 0 0.35em rgba(83, 240, 255, 0.7)
+
+.board__fact
+  text-shadow: 0 0 0.3em rgba(255, 79, 216, 0.55)
+
+// the framed card: two classes, so these win over the board's own `display: none`
+.board .board__note
+  display: block
+  box-sizing: border-box
+  background: #0e0e1a
+  border: 2px solid #ff4fd8
+
+.board.board--strip
+  background: #0e0e1a
+
+  .board__note, .orb
+    display: none
