@@ -1,0 +1,47 @@
+@use '../../styles/mixins' as *
+
+.board
+  font-family: 'Fredoka', sans-serif
+  background: #1f3a5f
+  color: #23201c
+
+.board__chip, .board__detail, .history__name, .board__source
+  color: #5a544c
+
+.orb--a
+  background: -webkit-radial-gradient(center, circle, #35598a 0%, rgba(0, 0, 0, 0) 70%)
+  background: radial-gradient(circle at center, #35598a 0%, rgba(0, 0, 0, 0) 70%)
+
+.orb--b
+  background: -webkit-radial-gradient(center, circle, #132a48 0%, rgba(0, 0, 0, 0) 70%)
+  background: radial-gradient(circle at center, #132a48 0%, rgba(0, 0, 0, 0) 70%)
+
+// two classes, so these win over the board's own `display: none`
+.board .board__note
+  display: block
+  background: #fffaf0
+  +transform(rotate(-1deg))
+
+.board.board--column .board__note
+  +transform(none)
+
+// a strip is all paper
+.board.board--strip
+  background: #fffaf0
+
+  .board__note, .orb
+    display: none
+
+.board__title
+  color: #1f3a5f
+
+.board__content
+  +animation(float 6s ease-in-out infinite)
+
++keyframes(float)
+  0%
+    +transform(translateY(0))
+  50%
+    +transform(translateY(-1.2%))
+  100%
+    +transform(translateY(0))
