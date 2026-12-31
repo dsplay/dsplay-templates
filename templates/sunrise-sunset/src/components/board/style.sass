@@ -1,0 +1,139 @@
+@use '../../styles/mixins' as *
+
+.board
+  position: relative
+  overflow: hidden
+
+.board__stage
+  position: absolute
+  left: 0
+  top: 0
+  +transform-origin(0 0)
+
+.orb
+  position: absolute
+  border-radius: 50%
+
+.orb--a
+  left: -15%
+  top: -25%
+  +animation(drift 17s ease-in-out infinite)
+
+.orb--b
+  left: 55%
+  top: 45%
+  +animation(drift 23s ease-in-out infinite reverse)
+
+.spark
+  position: absolute
+  border-radius: 50%
+  background: #ffffff
+  opacity: 0.8
+  +animation(twinkle 3s ease-in-out infinite)
+
+.cell, .sky, .card, .rays
+  position: absolute
+
+.rays
+  +animation(turn 60s linear infinite)
+
+.sky svg, .rays svg
+  display: block
+
+.cell__inner
+  display: table-cell
+  vertical-align: middle
+  text-align: left
+  line-height: 1.15
+  white-space: nowrap
+
+.board--tall .cell__inner, .board--column .cell__inner
+  text-align: center
+
+.board--land .title .cell__inner, .board--land .date .cell__inner, .board--land .length .cell__inner
+  text-align: center
+
+.title, .card__time
+  font-weight: 700
+
+.date
+  letter-spacing: 0.08em
+
+.card__inner
+  display: table
+  border-style: solid
+
+.card__content
+  display: table-cell
+  vertical-align: middle
+  text-align: center
+  line-height: 1.15
+  white-space: nowrap
+
+.board__bar
+  position: absolute
+  overflow: hidden
+  background: rgba(128, 128, 128, 0.28)
+
+.board__bar-fill
+  width: 100%
+  height: 100%
+  +transform(scaleX(0))
+  +transform-origin(0 50%)
+
+// the entrance and the time bar start when the template is on screen, not when it mounts (docs/entrance-style.md)
+.dsplay-ready .board__bar-fill
+  +animation(progress linear)
+  +animation-fill(forwards)
+
+.dsplay-ready .enter
+  +animation(rise 0.6s ease-out)
+  +animation-fill(both)
+
+@for $i from 1 through 4
+  .dsplay-ready .enter--#{$i}
+    +animation-delay(#{$i * 0.2}s)
+
+@media (prefers-reduced-motion: reduce)
+  .orb, .spark, .rays, .dsplay-ready .enter
+    -webkit-animation: none !important
+    animation: none !important
+
++keyframes(twinkle)
+  0%
+    opacity: 0.15
+    +transform(scale(0.6))
+  50%
+    opacity: 1
+    +transform(scale(1.2))
+  100%
+    opacity: 0.15
+    +transform(scale(0.6))
+
++keyframes(turn)
+  0%
+    +transform(rotate(0deg))
+  100%
+    +transform(rotate(360deg))
++keyframes(rise)
+  0%
+    opacity: 0
+    +transform(translateY(34%) scale(0.95))
+  100%
+    opacity: 1
+    +transform(translateY(0) scale(1))
+
++keyframes(progress)
+  0%
+    +transform(scaleX(0))
+  100%
+    +transform(scaleX(1))
+
++keyframes(drift)
+  0%
+    +transform(translate(-12%, -8%) scale(1))
+  50%
+    +transform(translate(14%, 10%) scale(1.3))
+  100%
+    +transform(translate(-12%, -8%) scale(1))
+
