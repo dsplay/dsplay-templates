@@ -34,6 +34,18 @@ describe('Main', () => {
     expect(container.querySelector('.board__bar-fill').style.animationDuration).toBe('15000ms');
   });
 
+  it('credits Google Maps only for a place Google named', () => {
+    const result = { ...exampleResult(), placeSource: 'google' };
+    player.media = { result, duration: 15000 };
+    renderMain();
+    const credit = screen.getByText('Google Maps');
+    expect(credit).toHaveAttribute('translate', 'no');
+    cleanup();
+    player.media = { result: exampleResult(), duration: 15000 };
+    renderMain();
+    expect(screen.queryByText('Google Maps')).toBeNull();
+  });
+
   it('says so when there is no day', () => {
     player.media = { result: {}, duration: 15000 };
     renderMain();

@@ -26,7 +26,8 @@ const readDay = (day) => {
 export function readSun(result) {
   const days = (result && Array.isArray(result.days) ? result.days : []).map(readDay).filter(Boolean);
   if (!days.length) return null;
-  return { place: typeof result.place === 'string' ? result.place : '', days };
+  const place = typeof result.place === 'string' ? result.place : '';
+  return { place, google: !!place && result.placeSource === 'google', days };
 }
 
 /**
