@@ -5,8 +5,8 @@ import LanguageDetector from 'i18next-browser-languagedetector';
 // The tip and its detail come from the answer of the gateway, in its own language; these are only the words around them.
 // Each row is [key, pt, es, fr, de, it]; the English text is the key.
 const ROWS = [
-  ['Safety tip', 'Dica de segurança', 'Consejo de seguridad', 'Conseil de sécurité', 'Sicherheitstipp', 'Consiglio di sicurezza'],
-  ['Safety at work', 'Segurança do trabalho', 'Seguridad laboral', 'Sécurité au travail', 'Arbeitssicherheit', 'Sicurezza sul lavoro'],
+  ['Workplace safety', 'Segurança no trabalho', 'Seguridad en el trabajo', 'Sécurité au travail', 'Arbeitssicherheit', 'Sicurezza sul lavoro'],
+  ['Everyday prevention', 'Prevenção no dia a dia', 'Prevención diaria', 'Prévention au quotidien', 'Vorbeugung im Alltag', 'Prevenzione quotidiana'],
   ['Protective equipment', 'EPI', 'Equipo de protección', 'Équipement de protection', 'Schutzausrüstung', 'Dispositivi di protezione'],
   ['Ergonomics', 'Ergonomia', 'Ergonomía', 'Ergonomie', 'Ergonomie', 'Ergonomia'],
   ['Fire', 'Incêndio', 'Incendios', 'Incendie', 'Brandschutz', 'Incendio'],

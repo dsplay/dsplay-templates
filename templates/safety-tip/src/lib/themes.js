@@ -1,6 +1,6 @@
 // The theme of the media as the gateway names it (`result.theme`) -> the i18n key of its name.
 const THEMES = {
-  general: 'Safety at work',
+  general: 'Everyday prevention',
   ppe: 'Protective equipment',
   ergonomics: 'Ergonomics',
   fire: 'Fire',

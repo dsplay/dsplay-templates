@@ -24,7 +24,7 @@ function Board({
 }) {
   const { t } = useTranslation();
   const stage = stageOf(width, height);
-  const title = t('Safety tip');
+  const title = t('Workplace safety');
   const chip = theme ? t(theme) : '';
   const type = typeOf(stage, { title, chip, tip });
   const short = Math.min(stage.width, stage.height);
