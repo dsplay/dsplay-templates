@@ -112,8 +112,8 @@ function Board({
   const titleSize = oneLine(title, stage.title.w, Math.min(titleMax, stage.title.h * 0.83));
   const date = longDate(lng, today.day, t(MONTHS[today.month - 1]));
   const when = (sun.place ? `${sun.place} · ${date}` : date).toUpperCase();
-  // A city named by Google carries its attribution, at 12 to 16px, never wrapped, translated or recased (Google Maps Platform policies).
-  const credit = stage.date && sun.google ? Math.min(16, Math.max(12, stage.date.h * 0.45)) : 0;
+  // A city named by Google carries its attribution, here at the smallest size and grey they allow, never wrapped, translated or recased (Google Maps Platform policies).
+  const credit = stage.date && sun.google ? 12 : 0;
   // Beside the line where there is room, under it in a narrow box, so the city's name is not squeezed.
   const below = !!stage.date && stage.date.w < 560;
   const dateSize = stage.date ? oneLine(when, stage.date.w - (below ? 0 : credit * 8), stage.date.h * 0.7, 0.72) : 0;
