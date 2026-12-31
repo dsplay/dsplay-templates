@@ -1,0 +1,52 @@
+@use '../../styles/mixins' as *
+
+.board
+  font-family: 'Poppins', sans-serif
+  background: #d9c7a7
+  color: #2b2118
+
+.board__title, .board__word
+  font-family: 'Playfair Display', serif
+  font-weight: 700
+
+.board__title, .mark, .board__word
+  color: #8a2846
+
+.board__chip, .board__meta, .board__translation
+  color: #5c4d3a
+
+.board__bar-fill
+  background: #8a2846
+
+.mark__glow
+  background: -webkit-radial-gradient(center, circle, rgba(138,40,70, 0.35) 0%, rgba(0, 0, 0, 0) 68%)
+  background: radial-gradient(circle at center, rgba(138,40,70, 0.35) 0%, rgba(0, 0, 0, 0) 68%)
+
+.orb--a
+  background: -webkit-radial-gradient(center, circle, #efe2c6 0%, rgba(0, 0, 0, 0) 70%)
+  background: radial-gradient(circle at center, #efe2c6 0%, rgba(0, 0, 0, 0) 70%)
+
+.orb--b
+  background: -webkit-radial-gradient(center, circle, #c4ad85 0%, rgba(0, 0, 0, 0) 70%)
+  background: radial-gradient(circle at center, #c4ad85 0%, rgba(0, 0, 0, 0) 70%)
+
+.board__example
+  font-family: 'Playfair Display', serif
+  font-style: italic
+  font-weight: 500
+
+// two classes, so these win over the board's own `display: none`
+.board .board__note
+  display: block
+  background: #fdf8ec
+  +transform(rotate(-0.6deg))
+
+.board.board--column .board__note
+  +transform(none)
+
+// a strip is all paper
+.board.board--strip
+  background: #fdf8ec
+
+  .board__note, .orb
+    display: none
