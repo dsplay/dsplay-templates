@@ -42,10 +42,10 @@ function boxes(w, h, kind) {
     const rest = w - x - p;
     return {
       sky: box(p, h * 0.14, s, h * 0.72),
-      title: box(x, h * 0.07, rest, h * 0.15),
-      date: box(x, h * 0.22, rest, h * 0.16),
-      rise: box(x, h * 0.42, rest / 2 - p * 0.3, h * 0.31),
-      set: box(x + rest / 2 + p * 0.3, h * 0.42, rest / 2 - p * 0.3, h * 0.31),
+      title: box(x, h * 0.1, rest, h * 0.15),
+      date: box(x, h * 0.25, rest, h * 0.09),
+      rise: box(x, h * 0.39, rest / 2 - p * 0.3, h * 0.32),
+      set: box(x + rest / 2 + p * 0.3, h * 0.39, rest / 2 - p * 0.3, h * 0.32),
       length: box(x, h * 0.77, rest, h * 0.09),
       bar: box(x, h * 0.92, rest, h * 0.018),
     };
@@ -54,9 +54,9 @@ function boxes(w, h, kind) {
     const p = Math.min(w, h) * 0.07;
     const card = w * 0.34;
     return {
-      sky: box(w * 0.2, h * 0.3, w * 0.6, h * 0.34),
+      sky: box(w * 0.2, h * 0.27, w * 0.6, h * 0.37),
       title: box(p, h * 0.06, w - p * 2, h * 0.11),
-      date: box(p, h * 0.168, w - p * 2, h * 0.125),
+      date: box(p, h * 0.175, w - p * 2, h * 0.075),
       rise: box(p, h * 0.67, card, h * 0.21),
       set: box(w - p - card, h * 0.67, card, h * 0.21),
       length: box(p + card, h * 0.72, w - p * 2 - card * 2, h * 0.11),
@@ -66,12 +66,12 @@ function boxes(w, h, kind) {
   const p = w * 0.08;
   const full = w - p * 2;
   const sky = Math.min(full * 0.62, h * 0.24);
-  const top = h * 0.19 + sky;
+  const top = h * 0.18 + sky;
   const card = (h * 0.86 - top - h * 0.02) / 2;
   return {
-    sky: box(p, h * 0.168, full, sky),
+    sky: box(p, h * 0.158, full, sky),
     title: box(p, h * 0.03, full, h * 0.065),
-    date: box(p, h * 0.093, full, h * 0.07),
+    date: box(p, h * 0.098, full, h * 0.05),
     rise: box(p, top, full, card),
     set: box(p, top + card + h * 0.02, full, card),
     length: box(p, h * 0.88, full, h * 0.05),

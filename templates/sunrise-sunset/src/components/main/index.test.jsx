@@ -28,7 +28,8 @@ describe('Main', () => {
     expect(screen.getByText('Sun today')).toBeInTheDocument();
     expect(screen.getByText('07:54')).toBeInTheDocument();
     expect(screen.getByText('17:24')).toBeInTheDocument();
-    expect(screen.getByText('9 h 30 min of daylight')).toBeInTheDocument();
+    expect(container.querySelector('.length')).toHaveTextContent(/9 h 30 min of daylight/);
+    expect(container.querySelector('.length').textContent).toMatch(/\d/);
     expect(screen.getByText('LISBOA')).toBeInTheDocument();
     expect(container.querySelector('.card__inner--on')).toHaveTextContent('17:24');
     expect(container.querySelector('.board__bar-fill').style.animationDuration).toBe('15000ms');
@@ -42,10 +43,12 @@ describe('Main', () => {
     const { container } = renderMain();
     const clock = () => container.querySelector('.clock');
     expect(clock()).toHaveTextContent('08:54');
-    const before = clock().getAttribute('transform');
+    const spot = () => `${clock().style.left} ${clock().style.top}`;
+    const before = spot();
     act(() => { vi.advanceTimersByTime(2 * 3600000 + 60000); });
     expect(clock()).toHaveTextContent('10:55');
-    expect(clock().getAttribute('transform')).not.toBe(before);
+    expect(spot()).not.toBe(before);
+    expect(container.querySelector('.sun__body')).not.toBeNull();
   });
 
   it('credits Google Maps only for a place Google named', () => {

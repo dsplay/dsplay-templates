@@ -3,7 +3,7 @@ import { LOOK } from '@style';
 import './style.sass';
 import Sky from './sun';
 import {
-  clockSpot, oneLine, onArc, onScreen, stageOf,
+  oneLine, onArc, onScreen, stageOf,
 } from '../../lib/layout';
 import { clockAt, momentAt } from '../../lib/model';
 import { longDate, MONTHS } from '../../lib/texts';
@@ -111,15 +111,26 @@ function Board({
   const titleMax = strip ? stage.height * 0.36 : kind === 'column' ? stage.width * 0.15 : short * 0.09;
   const titleSize = oneLine(title, stage.title.w, Math.min(titleMax, stage.title.h * 0.83));
   const date = longDate(lng, today.day, t(MONTHS[today.month - 1]));
-  const day = date.toUpperCase();
   const city = sun.place.toUpperCase();
-  // The date, then the city on a line of its own.
-  const line = stage.date ? Math.min(stage.date.h * 0.36, stage.date.w / 13) : 0;
+  // Beside the city's name where there is room, under it in a narrow box.
+  const stacked = !!stage.date && stage.date.w < 360;
+  const citySize = stage.date ? Math.min(stage.date.h * (stacked ? 0.46 : 0.7), stage.date.w / (stacked ? 9 : 16), oneLine(city, stage.date.w - (sun.google && !stacked ? 90 : 0), stage.date.h, 0.75)) : 0;
 
   const messages = {
     after: t('The sun has set'), polarDay: t('The sun does not set today'), polarNight: t('The sun does not rise today'),
   };
   const length = messages[phase] || t('{{hours}} h {{minutes}} min of daylight', { hours: Math.floor(today.minutes / 60), minutes: today.minutes % 60 });
+  // The date goes with the daylight, at the foot: on one line where it can be read, on two otherwise. A strip has no room for it.
+  const day = strip ? '' : date;
+  let footSize = 0;
+  let oneFoot = true;
+  if (stage.length) {
+    const both = day ? `${day} · ${length}` : length;
+    oneFoot = strip || stage.length.w / (both.length * 0.55) >= Math.max(16, Math.min(stage.length.h * 0.5, short * 0.032));
+    footSize = oneFoot
+      ? oneLine(both, stage.length.w, stage.length.h * (strip ? 0.4 : 0.55), 0.57)
+      : oneLine(length, stage.length.w, stage.length.h * 0.36, 0.57);
+  }
 
   const point = onArc(progress);
   const where = strip
@@ -165,19 +176,21 @@ function Board({
         <Rays x={where.x} y={where.y} size={strip ? stage.height * 2.4 : big * 0.9} faded={night} />
         <div className="sky enter enter--0" style={at(stage.sky)}>
           <Sky
+            width={stage.sky.w}
+            height={stage.sky.h}
             point={point}
+            progress={progress}
             arc={!strip}
             faded={night}
-            clock={strip ? null : { time: clockAt(sun.days, today, now), ...clockSpot(progress) }}
+            time={strip ? '' : clockAt(sun.days, today, now)}
           />
         </div>
         <Cell className="title enter enter--1" box={stage.title} size={titleSize} color={LOOK.accent}>{title}</Cell>
-        {stage.date && (
-          <Cell className="date enter enter--2" box={stage.date} color={LOOK.sub}>
-            <div className="date__day" style={{ fontSize: oneLine(day, stage.date.w, line * 0.88, 0.72) }}>{day}</div>
-            {city && <div className="date__city" style={{ fontSize: oneLine(city, stage.date.w, line, 0.75), color: LOOK.fg }}>{city}</div>}
+        {stage.date && city && (
+          <Cell className="place enter enter--2" box={stage.date} size={citySize} color={LOOK.fg}>
+            <span className="place__name">{city}</span>
             {/* A city named by Google carries its attribution right by it, at the smallest size and grey they allow, never wrapped, translated or recased (Google Maps Platform policies). */}
-            {sun.google && <div className="credit" translate="no">Google Maps</div>}
+            {sun.google && <span className={stacked ? 'credit credit--below' : 'credit'} translate="no">Google Maps</span>}
           </Cell>
         )}
         <Card
@@ -191,7 +204,11 @@ function Board({
         />
         <Card className="card--set enter enter--3" box={stage.set} label={t('Sunset')} time={today.set || '—'} on={phase === 'up'} strip={strip} short={short} />
         {stage.length && (
-          <Cell className="length enter enter--4" box={stage.length} size={oneLine(length, stage.length.w, stage.length.h * (strip ? 0.4 : 0.62), 0.55)} color={LOOK.sub}>{length}</Cell>
+          <Cell className="length enter enter--4" box={stage.length} size={footSize} color={LOOK.sub}>
+            {day && <span className={oneFoot ? '' : 'length__line'}>{day}</span>}
+            {day && oneFoot && ' · '}
+            <span className={oneFoot ? '' : 'length__line'}>{length}</span>
+          </Cell>
         )}
         <div className="board__bar" style={{ ...at(stage.bar), borderRadius: stage.bar.h }}>
           <div className="board__bar-fill" style={{ ...lasting(time), backgroundColor: LOOK.accent }} />
