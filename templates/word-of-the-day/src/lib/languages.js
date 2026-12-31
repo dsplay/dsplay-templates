@@ -6,6 +6,9 @@ const LANGUAGES = {
   fr: 'French',
   de: 'German',
   it: 'Italian',
+  ja: 'Japanese',
+  zh: 'Chinese',
+  ar: 'Arabic',
 };
 
 export default LANGUAGES;

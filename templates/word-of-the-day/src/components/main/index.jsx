@@ -17,7 +17,7 @@ function Main() {
 
   if (!day) return <Empty />;
   // the key replays the entrance when the day turns
-  return <Board key={day.date} day={day} language={LANGUAGES[result.wordLang]} time={barMs(duration)} width={w} height={h} />;
+  return <Board key={day.date} day={day} language={LANGUAGES[result.wordLang]} wordLang={result.wordLang} time={barMs(duration)} width={w} height={h} />;
 }
 
 export default Main;

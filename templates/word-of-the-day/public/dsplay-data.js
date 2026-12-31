@@ -47,6 +47,19 @@ var dsplay_template = {
         result.foreign = true;
         result.days = [{ date: '2026-01-01', word: 'Deadline', pron: '/ˈded.laɪn/', cls: 'substantivo', meaning: 'Prazo final', example: 'The deadline for the report is Friday.', translation: 'O prazo do relatório é sexta-feira.' }];
     }
+    // ?study=ja, zh or ar: words of another script
+    var study = /[?&]study=(ja|zh|ar)/.exec(query);
+    if (study) {
+        var samples = {
+            ja: ['勉強', 'benkyō', '毎朝、三十分日本語を勉強してから仕事に行きます。'],
+            zh: ['爱', 'ài', '我们全家人都很爱喝这种茶，每天早上都要喝一杯。'],
+            ar: ['مكتبة', 'maktaba', 'أذهب إلى المكتبة كل يوم لأقرأ كتابا جديدا مع أصدقائي.'],
+        };
+        var sample = samples[study[1]];
+        result.wordLang = study[1];
+        result.foreign = true;
+        result.days = [{ date: '2026-01-01', word: sample[0], pron: sample[1], cls: 'substantivo', meaning: 'Significado de exemplo', example: sample[2], translation: 'Tradução de exemplo da frase.' }];
+    }
     if (/[?&]long=1/.test(query)) {
         result.days[0].word = 'Responsabilidade';
         result.days[0].pron = 'res·pon·sa·bi·li·da·de';

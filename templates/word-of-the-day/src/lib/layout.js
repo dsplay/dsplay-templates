@@ -103,26 +103,37 @@ export function stageOf(w, h) {
 
 export const LINE_HEIGHT = 1.22;
 
+/** Japanese and Chinese characters and their punctuation: as wide as the font size, and a line may break after any of them. */
+const WIDE = '\\u3000-\\u30ff\\u3400-\\u9fff\\uf900-\\ufaff\\uff00-\\uffef';
+const PIECES = new RegExp(`[${WIDE}]|[^\\s${WIDE}]+|\\s+`, 'g');
+const IS_WIDE = new RegExp(`^[${WIDE}]$`);
+
 /** The largest font size at which `text` wraps inside a box. */
 export function fitFont(text, width, height, max, charWidth = 0.57) {
-  const words = text.split(' ');
+  const pieces = text.match(PIECES) || [];
   let size = Math.min(max, height / LINE_HEIGHT);
   for (; size > 6; size -= 0.5) {
     const cw = size * charWidth;
     let lines = 1;
     let current = 0;
+    let space = 0;
     let fits = true;
-    for (let i = 0; i < words.length; i += 1) {
-      const length = words[i].length * cw;
-      if (length > width) {
-        fits = false;
-        break;
-      }
-      if (current && current + cw + length > width) {
-        lines += 1;
-        current = length;
+    for (let i = 0; i < pieces.length; i += 1) {
+      if (/^\s/.test(pieces[i])) {
+        space = cw;
       } else {
-        current += (current ? cw : 0) + length;
+        const length = IS_WIDE.test(pieces[i]) ? size * 1.05 : pieces[i].length * cw;
+        if (length > width) {
+          fits = false;
+          break;
+        }
+        if (current && current + space + length > width) {
+          lines += 1;
+          current = length;
+        } else {
+          current += space + length;
+        }
+        space = 0;
       }
     }
     if (fits && lines * size * LINE_HEIGHT <= height) break;

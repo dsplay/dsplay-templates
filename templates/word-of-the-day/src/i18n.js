@@ -12,6 +12,9 @@ const ROWS = [
   ['French', 'Francês', 'Francés', 'Français', 'Französisch', 'Francese'],
   ['German', 'Alemão', 'Alemán', 'Allemand', 'Deutsch', 'Tedesco'],
   ['Italian', 'Italiano', 'Italiano', 'Italien', 'Italienisch', 'Italiano'],
+  ['Japanese', 'Japonês', 'Japonés', 'Japonais', 'Japanisch', 'Giapponese'],
+  ['Chinese', 'Chinês', 'Chino', 'Chinois', 'Chinesisch', 'Cinese'],
+  ['Arabic', 'Árabe', 'Árabe', 'Arabe', 'Arabisch', 'Arabo'],
   ['No word available', 'Palavra indisponível', 'Palabra no disponible', 'Mot indisponible', 'Kein Wort verfügbar', 'Parola non disponibile'],
 ];
 
