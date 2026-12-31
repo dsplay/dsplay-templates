@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import {
-  barMs, lngOf, momentAt, readSun,
+  barMs, clockAt, lngOf, momentAt, readSun,
 } from './model';
 import { exampleResult } from '../test-support/fixture';
 
@@ -19,6 +19,23 @@ describe('readSun', () => {
     expect(readSun({})).toBeNull();
     expect(readSun({ days: [{ date: 'today', until: 1 }] })).toBeNull();
     expect(readSun({ days: [{ date: '2026-12-31', until: 1 }] })).toBeNull();
+  });
+});
+
+describe('clockAt', () => {
+  // a sunrise at 05:24 in a place three hours behind UTC, whatever zone this machine is in
+  const riseAt = Date.UTC(2026, 11, 31, 8, 24, 10);
+  const day = { polar: null, rise: '05:24', riseAt };
+
+  it('writes the time on the clock of the place', () => {
+    expect(clockAt([day], day, riseAt)).toBe('05:24');
+    expect(clockAt([day], day, riseAt + 10 * HOUR)).toBe('15:24');
+    expect(clockAt([day], day, riseAt + 20 * HOUR)).toBe('01:24');
+  });
+
+  it('borrows the difference from another day when today has no sunrise', () => {
+    const polar = { polar: 'day' };
+    expect(clockAt([polar, day], polar, riseAt)).toBe('05:24');
   });
 });
 

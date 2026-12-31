@@ -3,9 +3,9 @@ import { LOOK } from '@style';
 import './style.sass';
 import Sky from './sun';
 import {
-  oneLine, onArc, onScreen, stageOf,
+  clockSpot, oneLine, onArc, onScreen, stageOf,
 } from '../../lib/layout';
-import { momentAt } from '../../lib/model';
+import { clockAt, momentAt } from '../../lib/model';
 import { longDate, MONTHS } from '../../lib/texts';
 
 const at = (b) => ({
@@ -111,12 +111,10 @@ function Board({
   const titleMax = strip ? stage.height * 0.36 : kind === 'column' ? stage.width * 0.15 : short * 0.09;
   const titleSize = oneLine(title, stage.title.w, Math.min(titleMax, stage.title.h * 0.83));
   const date = longDate(lng, today.day, t(MONTHS[today.month - 1]));
-  const when = (sun.place ? `${sun.place} · ${date}` : date).toUpperCase();
-  // A city named by Google carries its attribution, here at the smallest size and grey they allow, never wrapped, translated or recased (Google Maps Platform policies).
-  const credit = stage.date && sun.google ? 12 : 0;
-  // Beside the line where there is room, under it in a narrow box, so the city's name is not squeezed.
-  const below = !!stage.date && stage.date.w < 560;
-  const dateSize = stage.date ? oneLine(when, stage.date.w - (below ? 0 : credit * 8), stage.date.h * 0.7, 0.72) : 0;
+  const day = date.toUpperCase();
+  const city = sun.place.toUpperCase();
+  // The date, then the city on a line of its own.
+  const line = stage.date ? Math.min(stage.date.h * 0.36, stage.date.w / 13) : 0;
 
   const messages = {
     after: t('The sun has set'), polarDay: t('The sun does not set today'), polarNight: t('The sun does not rise today'),
@@ -166,13 +164,20 @@ function Board({
       >
         <Rays x={where.x} y={where.y} size={strip ? stage.height * 2.4 : big * 0.9} faded={night} />
         <div className="sky enter enter--0" style={at(stage.sky)}>
-          <Sky point={point} arc={!strip} faded={night} />
+          <Sky
+            point={point}
+            arc={!strip}
+            faded={night}
+            clock={strip ? null : { time: clockAt(sun.days, today, now), ...clockSpot(progress) }}
+          />
         </div>
         <Cell className="title enter enter--1" box={stage.title} size={titleSize} color={LOOK.accent}>{title}</Cell>
         {stage.date && (
-          <Cell className="date enter enter--2" box={stage.date} size={dateSize} color={LOOK.sub}>
-            {when}
-            {credit > 0 && <span className={below ? 'credit credit--below' : 'credit'} translate="no" style={{ fontSize: credit }}>Google Maps</span>}
+          <Cell className="date enter enter--2" box={stage.date} color={LOOK.sub}>
+            <div className="date__day" style={{ fontSize: oneLine(day, stage.date.w, line * 0.88, 0.72) }}>{day}</div>
+            {city && <div className="date__city" style={{ fontSize: oneLine(city, stage.date.w, line, 0.75), color: LOOK.fg }}>{city}</div>}
+            {/* A city named by Google carries its attribution right by it, at the smallest size and grey they allow, never wrapped, translated or recased (Google Maps Platform policies). */}
+            {sun.google && <div className="credit" translate="no">Google Maps</div>}
           </Cell>
         )}
         <Card

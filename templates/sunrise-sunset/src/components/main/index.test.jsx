@@ -1,7 +1,7 @@
 import {
   describe, it, expect, afterEach, vi,
 } from 'vitest';
-import { render, screen, cleanup } from '@testing-library/react';
+import { act, render, screen, cleanup } from '@testing-library/react';
 
 vi.mock('@dsplay/react-template-utils', async () => (await import('../../test-support/mock-utils')).mockUtils());
 
@@ -29,9 +29,23 @@ describe('Main', () => {
     expect(screen.getByText('07:54')).toBeInTheDocument();
     expect(screen.getByText('17:24')).toBeInTheDocument();
     expect(screen.getByText('9 h 30 min of daylight')).toBeInTheDocument();
-    expect(screen.getByText(/LISBOA · /)).toBeInTheDocument();
+    expect(screen.getByText('LISBOA')).toBeInTheDocument();
     expect(container.querySelector('.card__inner--on')).toHaveTextContent('17:24');
     expect(container.querySelector('.board__bar-fill').style.animationDuration).toBe('15000ms');
+  });
+
+  it('moves the clock and the sun while the media stays on screen', () => {
+    const result = exampleResult();
+    vi.useFakeTimers({ toFake: ['Date', 'setInterval', 'clearInterval'] });
+    vi.setSystemTime(result.days[0].riseAt + 3600000);
+    player.media = { result, duration: 3 * 3600000 };
+    const { container } = renderMain();
+    const clock = () => container.querySelector('.clock');
+    expect(clock()).toHaveTextContent('08:54');
+    const before = clock().getAttribute('transform');
+    act(() => { vi.advanceTimersByTime(2 * 3600000 + 60000); });
+    expect(clock()).toHaveTextContent('10:55');
+    expect(clock().getAttribute('transform')).not.toBe(before);
   });
 
   it('credits Google Maps only for a place Google named', () => {
