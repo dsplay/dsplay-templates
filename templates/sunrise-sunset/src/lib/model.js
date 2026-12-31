@@ -55,6 +55,26 @@ export function momentAt(days, now) {
   };
 }
 
+const DAY_MINUTES = 1440;
+const two = (n) => (n < 10 ? `0${n}` : `${n}`);
+
+/**
+ * The time at the place (HH:MM), so it agrees with the sunrise and sunset written beside it, whatever zone the player is set to. The difference to
+ * UTC is read from a sunrise, which the answer gives both as an instant and on the place's clock; with no sunrise (polar days), the player's clock.
+ */
+export function clockAt(days, today, now) {
+  const dated = today.polar ? days.find((day) => !day.polar) : today;
+  let offset = -new Date(now).getTimezoneOffset();
+  if (dated) {
+    const [hours, minutes] = dated.rise.split(':').map(Number);
+    const utc = Math.round(dated.riseAt / 60000) % DAY_MINUTES;
+    // every time zone is a multiple of 15 minutes
+    offset = Math.round((hours * 60 + minutes - utc) / 15) * 15;
+  }
+  const local = (((Math.floor(now / 60000) + offset) % DAY_MINUTES) + DAY_MINUTES) % DAY_MINUTES;
+  return `${two(Math.floor(local / 60))}:${two(local % 60)}`;
+}
+
 export const DEFAULT_DURATION_MS = 15000;
 
 /** How long the time bar takes: the media's duration, 15 seconds when it is unknown. */

@@ -25,9 +25,9 @@ function Disc({ x, y, r }) {
   );
 }
 
-/** The sky: the arc of the day, the part already covered and the sun on it. On a strip only the sun is drawn. */
+/** The sky: the arc of the day, the part already covered, the sun on it and the time now. On a strip only the sun is drawn. */
 function Sky({
-  point, arc, faded,
+  point, arc, faded, clock,
 }) {
   if (!arc) {
     return (
@@ -42,6 +42,12 @@ function Sky({
       <path d={`M10 100 A90 90 0 0 1 ${point.x.toFixed(1)} ${point.y.toFixed(1)}`} fill="none" stroke={LOOK.accent} strokeWidth="3" strokeLinecap="round" />
       <path d="M-2 100 H202" stroke={LOOK.line} strokeWidth="2" strokeLinecap="round" />
       <g opacity={faded ? 0.55 : 1}><Disc x={point.x} y={point.y} r={12} /></g>
+      {clock && (
+        <g className="clock" transform={`translate(${clock.x.toFixed(1)} ${clock.y.toFixed(1)})`}>
+          <rect x="-29" y="-13" width="58" height="26" rx="13" fill={LOOK.card} stroke={LOOK.accent} strokeWidth="1.4" />
+          <text x="0" y="6.2" textAnchor="middle" fontSize="18" fontWeight="700" fill={LOOK.accent}>{clock.time}</text>
+        </g>
+      )}
     </svg>
   );
 }
