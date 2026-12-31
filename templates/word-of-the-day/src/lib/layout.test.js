@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { stageOf, typeOf } from './layout';
+import { fitFont, stageOf, typeOf } from './layout';
 import { readDays } from './model';
 import { exampleResult } from '../test-support/fixture';
 
@@ -36,5 +36,10 @@ describe('layout', () => {
     const texts = (h) => typeOf(stageOf(1920, h), { title: 'T', chip: '', day: { word: 'W', meaning: 'M', pron: 'p', cls: 'c', example: 'e' } });
     expect(texts(120)).toMatchObject({ headline: 'W = M', meta: '' });
     expect(texts(1080)).toMatchObject({ headline: 'W', meta: 'p · c' });
+  });
+
+  it('wraps a sentence with no spaces between its characters', () => {
+    const sentence = '毎朝三十分日本語を勉強してから仕事に行きます';
+    expect(fitFont(sentence, 400, 200, 60)).toBeGreaterThan(30);
   });
 });

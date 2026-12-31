@@ -10,17 +10,19 @@ const spin = (value) => ({ WebkitTransform: value, transform: value });
 const lasting = (ms) => ({ WebkitAnimationDuration: `${ms}ms`, animationDuration: `${ms}ms` });
 
 /** A block of text in the middle of its box (a table cell: old WebViews have no reliable flex). */
-function Cell({ className, box, size, children }) {
+function Cell({
+  className, box, size, lang, dir, children,
+}) {
   return (
     <div className={`cell ${className}`} style={{ ...at(box), fontSize: size }}>
-      <div className="cell__inner" style={{ width: box.w, height: box.h }}>{children}</div>
+      <div className="cell__inner" lang={lang} dir={dir} style={{ width: box.w, height: box.h }}>{children}</div>
     </div>
   );
 }
 
 /** One word on screen: balloons, heading, language, the word with its pronunciation, meaning and example, and the time bar. Looks are the style's sass. */
 function Board({
-  day, language, time, width, height,
+  day, language, wordLang, time, width, height,
 }) {
   const { t } = useTranslation();
   const stage = stageOf(width, height);
@@ -52,12 +54,12 @@ function Board({
           <Mark style={at(stage.mark)} />
           <Cell className="board__title enter enter--0" box={stage.title} size={type.title}>{title}</Cell>
           {stage.chip && chip && <Cell className="board__chip enter enter--1" box={stage.chip} size={type.chip}>{chip}</Cell>}
-          <Cell className="board__word enter enter--2" box={stage.word} size={type.word}>{type.headline}</Cell>
+          <Cell className="board__word enter enter--2" box={stage.word} size={type.word} lang={wordLang} dir={stage.meaning ? 'auto' : undefined}>{type.headline}</Cell>
           {stage.meta && type.meta && <Cell className="board__meta enter enter--3" box={stage.meta} size={type.metaSize}>{type.meta}</Cell>}
           {stage.meaning && <Cell className="board__meaning enter enter--4" box={stage.meaning} size={type.meaning}>{day.meaning}</Cell>}
           {stage.example && day.example && (
             <Cell className="board__example enter enter--5" box={stage.example} size={type.example}>
-              <div>{`“${day.example}”`}</div>
+              <div lang={wordLang} dir="auto">{`“${day.example}”`}</div>
               {day.translation && <div className="board__translation" style={{ fontSize: type.translation, marginTop: type.translation * 0.4 }}>{day.translation}</div>}
             </Cell>
           )}
