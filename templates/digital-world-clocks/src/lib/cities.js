@@ -1,0 +1,30 @@
+/** The city names the CMS stores (the same list as the analog world clocks) and their IANA time zones. `Local` is the screen's own. */
+export const LOCAL_CITY = 'Local';
+
+export const ZONES = {
+  'Cairo': 'Africa/Cairo',
+  'Johannesburg': 'Africa/Johannesburg',
+  'Buenos Aires': 'America/Argentina/Buenos_Aires',
+  'Asuncion': 'America/Asuncion',
+  'Bogota': 'America/Bogota',
+  'Chicago': 'America/Chicago',
+  'Lima': 'America/Lima',
+  'New York': 'America/New_York',
+  'Recife': 'America/Recife',
+  'São Paulo': 'America/Sao_Paulo',
+  'Dubai': 'Asia/Dubai',
+  'Hong Kong': 'Asia/Hong_Kong',
+  'Tokyo': 'Asia/Tokyo',
+  'Cape Verde': 'Atlantic/Cape_Verde',
+  'Amsterdam': 'Europe/Amsterdam',
+  'Berlin': 'Europe/Berlin',
+  'Dublin': 'Europe/Dublin',
+  'Lisbon': 'Europe/Lisbon',
+  'London': 'Europe/London',
+  'Luxembourg': 'Europe/Luxembourg',
+  'Madrid': 'Europe/Madrid',
+  'Moscow': 'Europe/Moscow',
+  'Paris': 'Europe/Paris',
+  'Rome': 'Europe/Rome',
+  'Zurich': 'Europe/Zurich',
+};
