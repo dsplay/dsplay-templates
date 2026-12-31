@@ -9,13 +9,16 @@ var dsplay_config = {
 
 var dsplay_media = {
     // What the DSPLAY player gateway answers for a "Sunrise and sunset" media ("dsplay.sunrise-sunset/1"); the player puts it here as `result`, with
-    // how long the media stays on screen (`duration`, ms). The sample days are today and tomorrow, built below.
+    // how long the media stays on screen (`duration`, ms). On the dev server the sample days are today and tomorrow, built below.
     // From the dev server: ?moment=before (up, after), ?duration=30000, ?locale=en (es, fr, de, it), ?place=, ?empty=1.
     duration: 15000,
     result: {
         schema: 'dsplay.sunrise-sunset/1',
         place: 'Lisboa',
-        days: []
+        // Written out, not computed: the CMS reads this object without running the code below, and draws its previews from it (the sun halfway, for years).
+        days: [
+            { date: '2027-01-01', until: 4102444800000, riseAt: 1000000000000, setAt: 2600000000000, rise: '07:54', set: '17:24', minutes: 570 }
+        ]
     }
 };
 
