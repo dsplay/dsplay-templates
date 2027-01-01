@@ -32,12 +32,14 @@ export default function viewOf(result, t, lng, index = 0) {
   const alerts = alertsOf(result);
   const checked = clock(result && result.checkedAt, lng, t);
   if (!alerts || !checked) return null;
+  const place = text(result.place);
   const base = {
+    // a name that came from Google carries its credit right by it
+    google: !!place && result.placeSource === 'google',
     title: t('Weather alerts'),
     chart: null,
     credit: t('Source: National Weather Service'),
   };
-  const place = text(result.place);
   const alert = alerts[index % (alerts.length || 1)];
   if (!alert) {
     return {
