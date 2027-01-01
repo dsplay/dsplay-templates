@@ -1,0 +1,174 @@
+@use '../../styles/mixins' as *
+
+.board
+  position: relative
+  overflow: hidden
+
+.head, .ring, .dots, .big, .card, .strip
+  position: absolute
+
+.text
+  text-align: center
+  white-space: nowrap
+  font-weight: 700
+
+.info
+  font-weight: 500
+
+.ring svg, .dots svg
+  display: block
+
+.ring__text, .big
+  display: -webkit-flex
+  display: flex
+  -webkit-flex-direction: column
+  flex-direction: column
+  -webkit-justify-content: center
+  justify-content: center
+
+.ring__text
+  position: absolute
+  top: 0
+  right: 0
+  bottom: 0
+  left: 0
+
+.ring__fill, .bar__fill
+  +animation(breathe 2.4s ease-in-out infinite)
+
+.dots__today
+  position: absolute
+  border-radius: 50%
+  +animation(glow 1.6s ease-in-out infinite)
+
+.percent
+  line-height: 1.1
+
+.big__bar, .cells
+  position: relative
+  margin-top: 3%
+
+.cell
+  position: absolute
+  top: 0
+  bottom: 0
+
+.cell--next
+  +animation(blink 1.6s ease-in-out infinite)
+
+.bar
+  position: relative
+  overflow: hidden
+
+.bar__fill
+  height: 100%
+
+.card
+  overflow: hidden
+
+.card__body
+  position: absolute
+  top: 50%
+  +transform(translateY(-50%))
+
+.card__head
+  display: -webkit-flex
+  display: flex
+  -webkit-justify-content: space-between
+  justify-content: space-between
+  -webkit-align-items: baseline
+  align-items: baseline
+  white-space: nowrap
+
+.card__label
+  font-weight: 500
+
+.card__value
+  font-weight: 700
+
+.strip
+  top: 0
+  bottom: 0
+  display: -webkit-flex
+  display: flex
+  -webkit-align-items: center
+  align-items: center
+  white-space: nowrap
+
+.strip__year, .strip__percent
+  font-weight: 700
+
+.strip__bar
+  -webkit-flex: 1
+  flex: 1
+  margin: 0 2%
+
+.strip__left
+  margin-left: 2%
+
+.board__bar
+  position: absolute
+  overflow: hidden
+  background: rgba(128, 128, 128, 0.28)
+
+.board__bar-fill
+  width: 100%
+  height: 100%
+  +transform(scaleX(0))
+  +transform-origin(0 50%)
+
+// the entrance and the time bar start when the template is on screen, not when it mounts (docs/entrance-style.md)
+.dsplay-ready .board__bar-fill
+  +animation(progress linear)
+  +animation-fill(forwards)
+
+.dsplay-ready .enter
+  +animation(rise 0.6s ease-out)
+  +animation-fill(both)
+
+@for $i from 1 through 4
+  .dsplay-ready .enter--#{$i}
+    +animation-delay(#{$i * 0.12}s)
+
+@media (prefers-reduced-motion: reduce)
+  .ring__fill, .bar__fill, .dots__today, .cell--next, .dsplay-ready .enter
+    -webkit-animation: none !important
+    animation: none !important
+
++keyframes(glow)
+  0%
+    +transform(scale(1))
+  50%
+    +transform(scale(1.18))
+  100%
+    +transform(scale(1))
+
++keyframes(rise)
+  0%
+    opacity: 0
+    +transform(translateY(20px))
+  100%
+    opacity: 1
+    +transform(translateY(0))
+
++keyframes(progress)
+  0%
+    +transform(scaleX(0))
+  100%
+    +transform(scaleX(1))
+
++keyframes(breathe)
+  0%
+    opacity: 1
+  50%
+    opacity: 0.68
+  100%
+    opacity: 1
+
++keyframes(blink)
+  0%
+    opacity: 1
+  50%
+    opacity: 0.35
+  100%
+    opacity: 1
