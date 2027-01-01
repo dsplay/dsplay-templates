@@ -34,7 +34,10 @@ function Board({
           if (!b.text) return <div key={key} className={`block ${b.cls}${enter}`} style={style} />;
           return (
             <div key={key} className={`block cell ${b.cls}${enter}`} style={{ ...style, fontSize: b.size, color: b.color }}>
-              <div className="cell__inner" dir="auto" translate={b.text === 'Google Maps' ? 'no' : undefined} style={{ width: b.box.w, height: b.box.h }}>{b.text}</div>
+              <div className="cell__inner" dir="auto" translate={b.text === 'Google Maps' ? 'no' : undefined} style={{ width: b.box.w, height: b.box.h }}>
+                {b.text}
+                {b.credit && <span className="attribution attribution--beside" translate="no">Google Maps</span>}
+              </div>
             </div>
           );
         })}
