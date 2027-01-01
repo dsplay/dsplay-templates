@@ -33,6 +33,15 @@ describe('Main', () => {
     expect(screen.getByText('Checked at 9:30 AM')).toBeInTheDocument();
   });
 
+  it('credits Google only for a city name that came from it', async () => {
+    await i18n.changeLanguage('en');
+    renderMain({ ...exampleResult(), place: 'Miami' });
+    expect(screen.queryByText('Google Maps')).not.toBeInTheDocument();
+    cleanup();
+    renderMain({ ...exampleResult(), place: 'Miami', placeSource: 'google' });
+    expect(screen.getByText('Google Maps')).toBeInTheDocument();
+  });
+
   it('says so when there is nothing usable', async () => {
     await i18n.changeLanguage('en');
     renderMain({});

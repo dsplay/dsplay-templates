@@ -51,8 +51,12 @@ const inkOn = (color) => (color === '#f2b705' || color === '#f76707' ? '#1d1300'
 
 const BOLD = 0.64;
 
+/** Google's smallest allowed size for its credit, and the line it takes. */
+const GOOGLE_SIZE = 12;
+const GOOGLE_LINE = GOOGLE_SIZE * LINE_HEIGHT;
+
 /**
- * `view`: { title, place, value, color, note, detail, tip, credit, chart: null | { type: 'columns' | 'bars', title, rows: [{ label, value, text, color }] } }.
+ * `view`: { title, place, google, value, color, note, detail, tip, credit, chart: null | { type: 'columns' | 'bars', title, rows: [{ label, value, text, color }] } }.
  * `chipDark` draws the level chip in the text colour (for a background as loud as the level).
  */
 export function layoutBlocks(view, width, height, chipDark = false) {
@@ -130,7 +134,9 @@ export function layoutBlocks(view, width, height, chipDark = false) {
     const creditW = Math.min(w * 0.22, creditSize * view.credit.length * 0.57);
     const x = p * 2 + side;
     const headW = w * 0.22;
-    add('accent strong', box(x, 0, headW, h), head, fitFont(head, headW, h * 0.86, h * 0.3, BOLD), 1);
+    const headH = view.google ? h - GOOGLE_LINE - p * 0.5 : h;
+    add('accent strong', box(x, 0, headW, headH), head, fitFont(head, headW, headH * 0.86, h * 0.3, BOLD), 1);
+    if (view.google) add('muted attribution', box(x, headH, headW, GOOGLE_LINE), 'Google Maps', GOOGLE_SIZE, 1);
     const valueW = w * 0.2;
     chip(box(x + headW + p, h * 0.08, valueW, h * 0.84), view.value, h * 0.46, true);
     const noteX = x + headW + valueW + p * 3;
@@ -146,11 +152,16 @@ export function layoutBlocks(view, width, height, chipDark = false) {
     const side = Math.min(headH * 0.72, m * 0.09);
     icon = box(pad, pad * 0.7 + (headH - side) / 2, side, side);
     const textW = w - pad * 2 - side * 1.4;
-    const titleSize = fitFont(view.title, textW, headH * 0.55, m * 0.045, 0.66);
-    const placeSize = fitFont(view.place, textW, headH * 0.42, m * 0.036 * k, 0.6);
-    const headY = pad * 0.7 + (headH - (titleSize + placeSize) * LINE_HEIGHT) / 2;
+    // the gap keeps the name's descenders off the credit on large screens
+    const gap = view.google ? m * 0.006 : 0;
+    const creditLine = view.google ? GOOGLE_LINE + gap : 0;
+    const nameH = headH - creditLine;
+    const titleSize = fitFont(view.title, textW, nameH * 0.55, m * 0.045, 0.66);
+    const placeSize = fitFont(view.place, textW, nameH * 0.42, m * 0.036 * k, 0.6);
+    const headY = pad * 0.7 + (headH - (titleSize + placeSize) * LINE_HEIGHT - creditLine) / 2;
     add('accent strong', box(pad + side * 1.4, headY, textW, titleSize * LINE_HEIGHT), view.title, titleSize, 1);
     add('muted', box(pad + side * 1.4, headY + titleSize * LINE_HEIGHT, textW, placeSize * LINE_HEIGHT), view.place, placeSize, 1);
+    if (view.google) add('muted attribution', box(pad + side * 1.4, headY + (titleSize + placeSize) * LINE_HEIGHT + gap, textW, GOOGLE_LINE), 'Google Maps', GOOGLE_SIZE, 1);
     const top = pad * 0.7 + headH + pad * 0.5;
     const full = h - creditH - pad * 0.6 - top;
     let hero;
