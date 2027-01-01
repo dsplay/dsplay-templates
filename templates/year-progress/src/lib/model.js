@@ -1,7 +1,8 @@
 const DAY = 86400000;
 
 const dayNumber = (year, month, day) => Date.UTC(year, month, day) / DAY;
-const clamp = (value) => Math.min(100, Math.max(0, Math.floor(value)));
+// one decimal, rounded down: whole numbers would leave the year at 0% until January 4th
+const clamp = (value) => Math.min(100, Math.max(0, Math.floor(value * 10) / 10));
 
 export const MONTH_NAMES = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 
@@ -43,6 +44,12 @@ export function progressAt(instant) {
     week: { number: isoWeek(year, month, day), percent: between(monday, monday + 7) },
   };
 }
+
+/** The number as the screen's language writes it: English with a point, the others with a comma. */
+export const percentText = (value, lng) => {
+  const text = `${value.toFixed(1)}%`;
+  return lng === 'en' ? text : text.replace('.', ',');
+};
 
 /** A switch of the media: on unless it says no, however the player writes it. */
 export const isOn = (value) => !(value === false || value === 'false' || value === 0 || value === '0');

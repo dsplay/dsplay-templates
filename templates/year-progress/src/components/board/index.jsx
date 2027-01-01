@@ -3,7 +3,7 @@ import { LOOK } from '@style';
 import {
   boardOf, dotsIn, isStrip, oneLine,
 } from '../../lib/layout';
-import { MONTH_NAMES } from '../../lib/model';
+import { lngOf, MONTH_NAMES, percentText } from '../../lib/model';
 import './style.sass';
 
 const box = (rect) => ({
@@ -27,7 +27,9 @@ function Text({
   return <div className={`text ${className}`} style={{ fontSize: oneLine(value, width, size), color: color || LOOK.fg, fontFamily: LOOK.font }}>{value}</div>;
 }
 
-function Ring({ rect, percent, label }) {
+function Ring({
+  rect, percent, text, label,
+}) {
   const size = Math.min(rect.w, rect.h);
   const radius = 43;
   const length = 2 * Math.PI * radius;
@@ -42,7 +44,7 @@ function Ring({ rect, percent, label }) {
         {percent > 0 ? <circle className="ring__fill" cx="50" cy="50" r={radius} fill="none" stroke={LOOK.accent} strokeWidth="9" strokeLinecap="round" strokeDasharray={`${(length * percent) / 100} ${length}`} transform="rotate(-90 50 50)" /> : null}
       </svg>
       <div className="ring__text">
-        <Text className="percent" value={`${percent}%`} width={size * 0.66} size={size * 0.25} />
+        <Text className="percent" value={text} width={size * 0.66} size={size * 0.25} />
         <Text value={label} width={size * 0.6} size={size * 0.09} color={LOOK.sub} />
       </div>
     </div>
@@ -73,13 +75,15 @@ function Dots({ rect, day, total }) {
 }
 
 /** A large percentage over a wide bar, or over a meter of blocks. */
-function Big({ rect, percent, cells }) {
+function Big({
+  rect, percent, text, cells,
+}) {
   const size = Math.min(rect.h * 0.66, rect.w * 0.3);
   const height = Math.max(8, Math.min(rect.h * 0.16, size * 0.4));
   const full = Math.floor(percent / (100 / CELLS));
   return (
     <div className="big enter enter--2" style={box(rect)}>
-      <Text className="percent" value={`${percent}%`} width={rect.w} size={size} color={cells ? LOOK.accent : LOOK.fg} />
+      <Text className="percent" value={text} width={rect.w} size={size} color={cells ? LOOK.accent : LOOK.fg} />
       {cells ? (
         <div className="cells" style={{ height }}>
           {Array.from({ length: CELLS }, (unused, i) => (
@@ -98,16 +102,16 @@ function Big({ rect, percent, cells }) {
 }
 
 function Card({
-  rect, label, percent, className,
+  rect, label, percent, text, className,
 }) {
-  const size = Math.max(9, Math.min(rect.h * 0.24, rect.w * 0.085));
+  const size = Math.max(9, Math.min(rect.h * 0.24, rect.w * 0.076));
   const side = rect.w * 0.06;
   return (
     <div className={`card ${className}`} style={{ ...box(rect), background: LOOK.card, borderRadius: Math.min(rect.w, rect.h) * 0.12 }}>
       <div className="card__body" style={{ left: side, right: side }}>
         <div className="card__head" style={{ marginBottom: rect.h * 0.1 }}>
-          <span className="card__label" style={{ fontSize: oneLine(label, rect.w * 0.6, size), color: LOOK.sub, fontFamily: LOOK.font }}>{label}</span>
-          <span className="card__value" style={{ fontSize: size * 1.15, color: LOOK.fg, fontFamily: LOOK.font }}>{`${percent}%`}</span>
+          <span className="card__label" style={{ fontSize: oneLine(label, rect.w * 0.52, size), color: LOOK.sub, fontFamily: LOOK.font }}>{label}</span>
+          <span className="card__value" style={{ fontSize: size * 1.15, color: LOOK.fg, fontFamily: LOOK.font }}>{text}</span>
         </div>
         <Bar percent={percent} height={Math.max(4, rect.h * 0.09)} />
       </div>
@@ -118,7 +122,8 @@ function Card({
 function Board({
   progress, show, time, width, height,
 }) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  const shown = (value) => percentText(value, lngOf(i18n.language));
   const {
     year, day, total, left, percent,
   } = progress;
@@ -133,7 +138,7 @@ function Board({
         <div className="strip enter" style={{ left: height * 0.2, right: height * 0.2 }}>
           <span className="strip__year" style={{ fontSize: size, color: LOOK.fg, fontFamily: LOOK.font }}>{year}</span>
           <div className="strip__bar"><Bar percent={percent} height={Math.max(6, height * 0.16)} /></div>
-          <span className="strip__percent percent" style={{ fontSize: size, color: LOOK.fg, fontFamily: LOOK.font }}>{`${percent}%`}</span>
+          <span className="strip__percent percent" style={{ fontSize: size, color: LOOK.fg, fontFamily: LOOK.font }}>{shown(percent)}</span>
           {width / height >= 8 ? <span className="strip__left" style={{ fontSize: size * 0.6, color: LOOK.sub, fontFamily: LOOK.font }}>{remaining}</span> : null}
         </div>
       </div>
@@ -151,9 +156,9 @@ function Board({
   const lines = board.narrow ? [dayOf, remaining] : [`${dayOf} · ${remaining}`];
 
   let main;
-  if (LOOK.main === 'ring') main = <Ring rect={board.main} percent={percent} label={t('of {{year}}', { year })} />;
+  if (LOOK.main === 'ring') main = <Ring rect={board.main} percent={percent} text={shown(percent)} label={t('of {{year}}', { year })} />;
   else if (LOOK.main === 'dots') main = <Dots rect={board.main} day={day} total={total} />;
-  else main = <Big rect={board.main} percent={percent} cells={LOOK.main === 'cells'} />;
+  else main = <Big rect={board.main} percent={percent} text={shown(percent)} cells={LOOK.main === 'cells'} />;
 
   return (
     <div className="board" style={{ width, height, backgroundColor: LOOK.bg }}>
@@ -164,7 +169,7 @@ function Board({
         {lines.map((line) => <Text key={line} className="info" value={line} width={board.info.w} size={(board.info.h / lines.length) * 0.7} color={LOOK.sub} />)}
       </div>
       {main}
-      {periods.map((period, i) => <Card key={period.key} rect={board.cards[i]} label={period.label} percent={period.percent} className={`enter enter--${i + 2}`} />)}
+      {periods.map((period, i) => <Card key={period.key} rect={board.cards[i]} label={period.label} percent={period.percent} text={shown(period.percent)} className={`enter enter--${i + 2}`} />)}
       <div className="board__bar" style={{ left: board.pad, top: height - board.pad * 0.5, width: width - board.pad * 2, height: Math.max(3, board.pad * 0.14) }}>
         <div className="board__bar-fill" style={{ background: LOOK.accent, animationDuration: `${time}ms`, WebkitAnimationDuration: `${time}ms` }} />
       </div>
