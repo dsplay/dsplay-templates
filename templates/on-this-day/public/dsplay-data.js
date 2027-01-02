@@ -15,6 +15,8 @@ var dsplay_media = {
     duration: 20000,
     result: {
         "schema": "on-this-day/1",
+        // only this file says so: the facts are shown on any date, as an example
+        "sample": true,
         "topic": "general",
         "lang": "pt",
         "generatedAt": "2027-01-01T00:05:00Z",

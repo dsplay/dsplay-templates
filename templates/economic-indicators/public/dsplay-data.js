@@ -12,25 +12,80 @@ var dsplay_media = {
     // ticked; the player puts it here as `result`, with how long the media stays on screen (`duration`, ms). From the dev server:
     // ?show=selic (ipca, ipca12, cdi, or several separated by commas), ?duration=30000, ?locale=en (es, fr, de, it), ?empty=1.
     duration: 15000,
-    result: (function () {
-        function series(id, firstYear, firstMonth, values) {
-            var history = values.map(function (value, i) {
-                var m = firstMonth - 1 + i;
-                var month = (m % 12) + 1;
-                return { month: (firstYear + Math.floor(m / 12)) + '-' + (month < 10 ? '0' : '') + month, value: value };
-            });
-            return { id: id, value: values[values.length - 1], month: history[history.length - 1].month, history: history };
-        }
-        return {
-            schema: 'dsplay.economic-indicators/1',
-            indicators: [
-                series('selic', 2026, 1, [15, 15, 14.75, 14.5, 14.5, 14.25, 14.25, 14, 13.75, 13.75, 13.75, 13.75]),
-                series('ipca', 2025, 12, [0.33, 0.33, 0.7, 0.88, 0.67, 0.58, 0.16, 0.07, -0.32, 0.82, 0.14, 0.36]),
-                series('ipca12', 2025, 12, [4.26, 4.44, 3.81, 4.14, 4.39, 4.72, 4.64, 4.44, 4.22, 4.58, 4.63, 4.82]),
-                series('cdi', 2026, 1, [14.9, 14.9, 14.65, 14.4, 14.4, 14.15, 14.15, 13.9, 13.65, 13.65, 13.65, 13.65])
-            ]
-        };
-    })()
+    // Written out, not computed: the CMS reads this object without running any code, and draws its previews from it.
+    result: {
+        "schema": "dsplay.economic-indicators/1",
+        "indicators": [
+            {
+                "id": "selic", "value": 13.75, "month": "2026-12",
+                "history": [
+                    { "month": "2026-01", "value": 15 },
+                    { "month": "2026-02", "value": 15 },
+                    { "month": "2026-03", "value": 14.75 },
+                    { "month": "2026-04", "value": 14.5 },
+                    { "month": "2026-05", "value": 14.5 },
+                    { "month": "2026-06", "value": 14.25 },
+                    { "month": "2026-07", "value": 14.25 },
+                    { "month": "2026-08", "value": 14 },
+                    { "month": "2026-09", "value": 13.75 },
+                    { "month": "2026-10", "value": 13.75 },
+                    { "month": "2026-11", "value": 13.75 },
+                    { "month": "2026-12", "value": 13.75 }
+                ]
+            },
+            {
+                "id": "ipca", "value": 0.36, "month": "2026-11",
+                "history": [
+                    { "month": "2025-12", "value": 0.33 },
+                    { "month": "2026-01", "value": 0.33 },
+                    { "month": "2026-02", "value": 0.7 },
+                    { "month": "2026-03", "value": 0.88 },
+                    { "month": "2026-04", "value": 0.67 },
+                    { "month": "2026-05", "value": 0.58 },
+                    { "month": "2026-06", "value": 0.16 },
+                    { "month": "2026-07", "value": 0.07 },
+                    { "month": "2026-08", "value": -0.32 },
+                    { "month": "2026-09", "value": 0.82 },
+                    { "month": "2026-10", "value": 0.14 },
+                    { "month": "2026-11", "value": 0.36 }
+                ]
+            },
+            {
+                "id": "ipca12", "value": 4.82, "month": "2026-11",
+                "history": [
+                    { "month": "2025-12", "value": 4.26 },
+                    { "month": "2026-01", "value": 4.44 },
+                    { "month": "2026-02", "value": 3.81 },
+                    { "month": "2026-03", "value": 4.14 },
+                    { "month": "2026-04", "value": 4.39 },
+                    { "month": "2026-05", "value": 4.72 },
+                    { "month": "2026-06", "value": 4.64 },
+                    { "month": "2026-07", "value": 4.44 },
+                    { "month": "2026-08", "value": 4.22 },
+                    { "month": "2026-09", "value": 4.58 },
+                    { "month": "2026-10", "value": 4.63 },
+                    { "month": "2026-11", "value": 4.82 }
+                ]
+            },
+            {
+                "id": "cdi", "value": 13.65, "month": "2026-12",
+                "history": [
+                    { "month": "2026-01", "value": 14.9 },
+                    { "month": "2026-02", "value": 14.9 },
+                    { "month": "2026-03", "value": 14.65 },
+                    { "month": "2026-04", "value": 14.4 },
+                    { "month": "2026-05", "value": 14.4 },
+                    { "month": "2026-06", "value": 14.15 },
+                    { "month": "2026-07", "value": 14.15 },
+                    { "month": "2026-08", "value": 13.9 },
+                    { "month": "2026-09", "value": 13.65 },
+                    { "month": "2026-10", "value": 13.65 },
+                    { "month": "2026-11", "value": 13.65 },
+                    { "month": "2026-12", "value": 13.65 }
+                ]
+            }
+        ]
+    }
 };
 
 var dsplay_template = {

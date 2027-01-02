@@ -15,6 +15,9 @@ describe('model', () => {
     const days = [{ date: '2027-01-02' }];
     expect(pickDay(days, '2027-01-02')).toBe(days[0]);
     expect(pickDay(days, '2027-01-03')).toBeNull();
+    // the CMS preview draws the template's own sample, on whatever date it is
+    expect(pickDay(days, '2027-01-03', true)).toBe(days[0]);
+    expect(pickDay([], '2027-01-03', true)).toBeNull();
   });
 
   it('says the day as the language does', () => {
