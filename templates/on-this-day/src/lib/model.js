@@ -27,8 +27,11 @@ const two = (n) => (n < 10 ? `0${n}` : `${n}`);
 /** The date on the screen's own clock, `YYYY-MM-DD`. */
 export const dateOf = (now) => `${now.getFullYear()}-${two(now.getMonth() + 1)}-${two(now.getDate())}`;
 
-/** The facts of the screen's date only: another day's facts would be false under today's date. */
-export const pickDay = (days, date) => days.find((day) => day.date === date) || null;
+/**
+ * The facts of the screen's date only: another day's facts would be false under today's date. The CMS preview draws the template's own sample, marked as one and
+ * written for a fixed date, so a sample shows its first day (under that day's own date).
+ */
+export const pickDay = (days, date, sample) => days.find((day) => day.date === date) || (sample === true && days[0]) || null;
 
 const MONTHS = {
   en: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'],

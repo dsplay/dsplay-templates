@@ -11,7 +11,7 @@ import { barMs, pickDay, readDays } from '../../lib/model';
 function Main() {
   const { result, duration } = useMedia();
   const days = useMemo(() => readDays(result), [result]);
-  const day = pickDay(days, useToday());
+  const day = pickDay(days, useToday(), result && result.sample);
   const { w, h } = useWindowSize();
 
   if (!day) return <Empty />;
